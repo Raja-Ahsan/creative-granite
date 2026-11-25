@@ -135,6 +135,7 @@ export type ServicesPageContent = {
 
 export type ServiceDetail = Service;
 export type ProcessStep = { n: string; t: string; d: string };
+export type FaqItem = { question: string; answer: string };
 export type Testimonial = { q: string; a: string; r: string };
 export type NavLink = readonly [label: string, href: string];
 export type SiteSocialLink = { label: string; url: string };
@@ -169,4 +170,7 @@ export type SectionContent = {
   secondaryImage?: string | null;
   buttonLabel?: string | null;
   buttonUrl?: string | null;
+  secondaryButtonLabel?: string | null;
+  secondaryButtonUrl?: string | null;
+  appointmentLabel?: string | null;
 };

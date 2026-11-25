@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\EdgeProfile;
+use App\Models\Faq;
 use App\Models\Remnant;
 use App\Models\GalleryAlbum;
 use App\Models\GalleryAlbumImage;
@@ -17,6 +18,7 @@ use App\Models\ProductCategory;
 use App\Models\ProductImage;
 use App\Models\ProjectType;
 use App\Models\Service;
+use App\Models\ServiceGuide;
 use App\Models\ServicePageSection;
 use App\Models\ServicePageSectionImage;
 use App\Models\SiteSetting;
@@ -30,6 +32,11 @@ class SiteContentService
 
     public function getPayload(): array
     {
+        // Local/dev: always rebuild so admin edits appear immediately on the website.
+        if (app()->environment(['local', 'development'])) {
+            return $this->buildPayload();
+        }
+
         return Cache::remember(self::CACHE_KEY, now()->addDay(), fn () => $this->buildPayload());
     }
 
@@ -49,7 +56,7 @@ class SiteContentService
                 'logo' => $settings['logo_path'] ?? '/images/site/update-logo.png',
                 'favicon' => filled($settings['favicon_path'] ?? null)
                     ? $settings['favicon_path']
-                    : '/favicon.ico',
+                    : '/favicon.png',
                 'aboutStoneBath' => $settings['about_image_path'] ?? '/images/site/LakeLine-20.jpg',
                 'instagramUrl' => $settings['instagram_url']
                     ?: (config('services.instagram.profile_url') ?: 'https://www.instagram.com/creativegraniteanddesign/'),
@@ -250,6 +257,22 @@ class SiteContentService
                 ])
                 ->values()
                 ->all(),
+            'serviceGuides' => Schema::hasTable('service_guides')
+                ? ServiceGuide::query()
+                    ->where('is_active', true)
+                    ->where('show_in_nav', true)
+                    ->where('is_service_area', false)
+                    ->orderBy('sort_order')
+                    ->orderBy('id')
+                    ->get()
+                    ->map(fn (ServiceGuide $guide) => [
+                        'title' => $guide->title,
+                        'slug' => $guide->slug,
+                        'href' => '/services/'.$guide->slug,
+                    ])
+                    ->values()
+                    ->all()
+                : [],
             'servicesPage' => $this->resolveServicesPage($settings),
             'edgeProfiles' => Schema::hasTable('edge_profiles')
                 ? EdgeProfile::query()
@@ -306,6 +329,18 @@ class SiteContentService
                 ])
                 ->values()
                 ->all(),
+            'faqs' => Schema::hasTable('faqs')
+                ? Faq::query()
+                    ->active()
+                    ->ordered()
+                    ->get()
+                    ->map(fn (Faq $faq) => [
+                        'question' => $faq->question,
+                        'answer' => $faq->answer,
+                    ])
+                    ->values()
+                    ->all()
+                : [],
             'testimonials' => $this->staticTestimonials(),
             'navLeft' => $this->staticNavLeft(),
             'navRight' => $this->staticNavRight(),
@@ -494,6 +529,7 @@ natasha “Natasha”'],
         ];
     }
 
+
     private function staticFooterNavLinks(): array
     {
         return [
@@ -524,12 +560,14 @@ natasha “Natasha”'],
 
         $sections = [
             'hero-intro' => [
-                'eyebrow' => 'Welcome to creative granite and design',
-                'heading' => 'Crafting Custom Stone for Inspired Spaces',
-                'subheading' => 'Serving homeowners, builders, and multifamily projects across Utah',
-                'body' => 'Premium granite, quartz, marble and quartzite. Hand fabricated in Utah for builders, designers and homeowners who care about the details no one is supposed to notice.',
+                'eyebrow' => $settings['hero_intro_eyebrow'] ?? 'Welcome to creative granite and design',
+                'heading' => $settings['hero_intro_heading'] ?? "Countertop Installation Salt Lake City, UT —\nCustom Stone for Inspired Spaces",
+                'subheading' => $settings['hero_intro_subheading'] ?? 'Serving homeowners, builders, and multifamily projects across Utah',
+                'body' => $settings['hero_intro_body'] ?? 'Premium granite, quartz, marble and quartzite. Hand fabricated in Utah for builders, designers and homeowners who care about the details no one is supposed to notice.',
                 'highlightText' => '',
                 'image' => '',
+                'buttonLabel' => $settings['hero_intro_button_label'] ?? 'Get an Estimate',
+                'buttonUrl' => $settings['hero_intro_button_url'] ?? '#estimate',
             ],
             'who-we-are' => [
                 'eyebrow' => $settings['who_we_are_eyebrow'] ?? 'Who we are',
@@ -566,6 +604,18 @@ natasha “Natasha”'],
                 'buttonLabel' => $settings['materials_callout_button_label'] ?? 'Contact Us',
                 'buttonUrl' => $settings['materials_callout_button_url'] ?? '/contact',
             ],
+            'materials-help' => [
+                'eyebrow' => $settings['materials_help_eyebrow'] ?? 'Need help choosing?',
+                'heading' => $settings['materials_help_heading'] ?? 'Not sure which material is right for your project?',
+                'subheading' => '',
+                'body' => $settings['materials_help_body'] ?? 'The right surface depends on more than appearance. How the space will be used, maintenance expectations, application, design direction, and the characteristics of the individual material all matter. Our team can help you explore your options, understand the differences, and select a surface that works beautifully for your project.',
+                'highlightText' => '',
+                'image' => '',
+                'buttonLabel' => $settings['materials_help_primary_label'] ?? 'Start Your Project',
+                'buttonUrl' => $settings['materials_help_primary_url'] ?? '#estimate',
+                'secondaryButtonLabel' => $settings['materials_help_secondary_label'] ?? 'Visit the Showroom',
+                'secondaryButtonUrl' => $settings['materials_help_secondary_url'] ?? '',
+            ],
             'edge-profiles' => [
                 'eyebrow' => $settings['edge_profiles_eyebrow'] ?? '',
                 'heading' => $settings['edge_profiles_heading'] ?? 'Edge Profiles',
@@ -584,9 +634,9 @@ natasha “Natasha”'],
                 'image' => '',
             ],
             'work' => [
-                'eyebrow' => 'Our work',
-                'heading' => 'Fabricated with precision. installed with intention.',
-                'subheading' => 'A selection of completed spaces, material details, and in between moments each reflecting our approach to stone, design, and execution.',
+                'eyebrow' => $settings['work_eyebrow'] ?? 'Our work',
+                'heading' => $settings['work_heading'] ?? 'Fabricated with precision. installed with intention.',
+                'subheading' => $settings['work_subheading'] ?? 'A selection of completed spaces, material details, and in between moments each reflecting our approach to stone, design, and execution.',
                 'body' => '',
                 'highlightText' => '',
                 'image' => '',
@@ -660,10 +710,23 @@ natasha “Natasha”'],
                 'image' => '',
             ],
             'cta' => [
-                'eyebrow' => 'Final Call to Action',
-                'heading' => 'Start your project',
+                'eyebrow' => $settings['cta_eyebrow'] ?? 'Final Call to Action',
+                'heading' => $settings['cta_heading'] ?? 'Start your project',
                 'subheading' => '',
-                'body' => 'Whether you\'re building a custom home, planning a remodel, or managing a multifamily or commercial project, our team is here to help bring it to life.',
+                'body' => $settings['cta_body'] ?? 'Whether you\'re building a custom home, planning a remodel, or managing a multifamily or commercial project, our team is here to help bring it to life.',
+                'highlightText' => '',
+                'image' => '',
+                'buttonLabel' => $settings['cta_button_label'] ?? 'Get an Estimate',
+                'buttonUrl' => $settings['cta_button_url'] ?? '#estimate',
+                'secondaryButtonLabel' => $settings['cta_showroom_label'] ?? 'Visit our showroom',
+                'secondaryButtonUrl' => $settings['cta_appointment_url'] ?? '/contact',
+                'appointmentLabel' => $settings['cta_appointment_label'] ?? 'Or book an appointment',
+            ],
+            'faq' => [
+                'eyebrow' => $settings['faq_eyebrow'] ?? 'FAQ',
+                'heading' => $settings['faq_heading'] ?? 'Frequently asked questions',
+                'subheading' => $settings['faq_subheading'] ?? 'Answers to common questions about materials, timelines, and working with our team.',
+                'body' => '',
                 'highlightText' => '',
                 'image' => '',
             ],
