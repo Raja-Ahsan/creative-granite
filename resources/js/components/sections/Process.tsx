@@ -1,3 +1,4 @@
+import { CmsHeading } from "@/components/site/CmsHeading";
 import { Reveal } from "@/components/site/Reveal";
 import { useSection, useSiteContent } from "@/contexts/SiteContentContext";
 import { bodyCopySmall, sectionHeadingLight } from "@/utils/typography";
@@ -16,7 +17,9 @@ export function Process() {
             <span className="h-px w-12 bg-foreground/40" />
             <span className="eyebrow">{section.eyebrow}</span>
           </div>
-          <h2 className={`mt-6 max-w-3xl ${sectionHeadingLight}`}>{section.heading}</h2>
+          <CmsHeading tag={section.headingTag} fallback="h2" className={`mt-6 max-w-3xl ${sectionHeadingLight}`}>
+            {section.heading}
+          </CmsHeading>
         </Reveal>
 
         <div className="mt-20 grid grid-cols-1 gap-px overflow-hidden bg-foreground/15 sm:grid-cols-2 lg:grid-cols-3">

@@ -1,3 +1,4 @@
+import { CmsHeading } from "@/components/site/CmsHeading";
 import { Reveal } from "@/components/site/Reveal";
 import { useSection, useSiteContent } from "@/contexts/SiteContentContext";
 import { bodyCopyLight, sectionHeadingLight } from "@/utils/typography";
@@ -35,12 +36,12 @@ export function WhoWeAre() {
             </Reveal>
 
             <Reveal delay={80}>
-              <h2 className={`mt-5 max-w-xl md:mt-6 ${sectionHeadingLight}`}>
+              <CmsHeading tag={section.headingTag} fallback="h2" className={`mt-5 max-w-xl md:mt-6 ${sectionHeadingLight}`}>
                 {section.heading}{" "}
                 <span className="font-heading font-normal tracking-[-0.005em] text-black">
                   {founded}
                 </span>
-              </h2>
+              </CmsHeading>
             </Reveal>
 
             <Reveal delay={140}>

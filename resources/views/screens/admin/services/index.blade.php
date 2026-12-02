@@ -31,6 +31,7 @@
                     :rows="2"
                     placeholder="Built for builders. Tailored for homes."
                 />
+                <x-admin.heading-tag name="homepage_services_heading_tag" :value="old('homepage_services_heading_tag', $sectionValues['homepage_services_heading_tag'] ?? 'h2')" />
                 <p class="text-xs text-ink-soft">Shown under the Services label, above the numbered list.</p>
 
                 <div class="pt-2">

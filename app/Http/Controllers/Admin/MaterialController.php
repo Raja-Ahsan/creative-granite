@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\Concerns\HandlesImageUpload;
 use App\Http\Controllers\Controller;
 use App\Models\Material;
 use App\Models\MaterialImage;
+use App\Support\HeadingTag;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
@@ -150,6 +151,7 @@ class MaterialController extends Controller
             'tagline' => ['nullable', 'string', 'max:255'],
             'intro' => ['nullable', 'string'],
             'why_choose_heading' => ['nullable', 'string', 'max:255'],
+            'why_choose_heading_tag' => HeadingTag::rule(),
             'what_to_know' => ['nullable', 'string'],
             'best_for' => ['nullable', 'string'],
             'care_guide' => ['nullable', 'file', 'mimes:pdf', 'max:20480'],
@@ -159,6 +161,7 @@ class MaterialController extends Controller
             'meta_description' => ['nullable', 'string', 'max:500'],
             'cta_eyebrow' => ['nullable', 'string', 'max:120'],
             'cta_heading' => ['nullable', 'string', 'max:255'],
+            'cta_heading_tag' => HeadingTag::rule(),
             'cta_body' => ['nullable', 'string'],
             'cta_primary_label' => ['nullable', 'string', 'max:120'],
             'cta_secondary_label' => ['nullable', 'string', 'max:120'],

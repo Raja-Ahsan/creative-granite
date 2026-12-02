@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Footer, Header } from "@/components/sections";
+import { CmsHeading } from "@/components/site/CmsHeading";
 import { Reveal } from "@/components/site/Reveal";
 import { useEstimateModal } from "@/contexts/EstimateModalContext";
 import { SiteLayout } from "@/layouts/SiteLayout";
@@ -12,6 +13,7 @@ type GuideStep = { number?: string | null; title: string; body: string };
 
 export type ServiceGuidePayload = {
   title: string;
+  titleHeadingTag?: string | null;
   slug: string;
   metaTitle?: string | null;
   heroImage?: string | null;
@@ -19,32 +21,39 @@ export type ServiceGuidePayload = {
   heroButtons?: GuideButton[];
   processEyebrow?: string | null;
   processHeading?: string | null;
+  processHeadingTag?: string | null;
   processBody?: string | null;
   processImage?: string | null;
   processSteps?: GuideStep[];
   processButtons?: GuideButton[];
   workEyebrow?: string | null;
   workHeading?: string | null;
+  workHeadingTag?: string | null;
   workBody?: string | null;
   workImage?: string | null;
   workButtons?: GuideButton[];
   materialsEyebrow?: string | null;
   materialsHeading?: string | null;
+  materialsHeadingTag?: string | null;
   materialsIntro?: string | null;
   materials: GuideMaterial[];
   additionalEyebrow?: string | null;
   additionalHeading?: string | null;
+  additionalHeadingTag?: string | null;
   additionalBody?: string | null;
   additionalHelpText?: string | null;
   additionalImage?: string | null;
   additionalButtons: GuideButton[];
   advantagesHeading?: string | null;
+  advantagesHeadingTag?: string | null;
   advantagesBody?: string | null;
   advantagesImage?: string | null;
   advantagesButtons?: GuideButton[];
   faqHeading?: string | null;
+  faqHeadingTag?: string | null;
   faqs: GuideFaq[];
   ctaHeading?: string | null;
+  ctaHeadingTag?: string | null;
   ctaBody?: string | null;
   ctaButtons: GuideButton[];
 };
@@ -168,7 +177,13 @@ export function ServiceGuidePage() {
                 <span className="h-px w-12 bg-foreground/40" />
                 <span className="eyebrow">Services</span>
               </div>
-              <h1 className={`mt-6 max-w-4xl ${sectionHeadingLight}`}>{guide.title}</h1>
+              <CmsHeading
+                tag={guide.titleHeadingTag}
+                fallback="h1"
+                className={`mt-6 max-w-4xl ${sectionHeadingLight}`}
+              >
+                {guide.title}
+              </CmsHeading>
               {guide.heroBody && (
                 <p className={`mt-8 max-w-3xl whitespace-pre-line ${bodyCopyLight}`}>{guide.heroBody}</p>
               )}
@@ -197,53 +212,77 @@ export function ServiceGuidePage() {
           <section className="relative overflow-hidden bg-ink py-24 text-cream md:py-32">
             <div className="pointer-events-none absolute inset-0 grain opacity-40" />
             <div className="relative mx-auto max-w-[1400px] px-6 md:px-10">
-              <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14">
-                <Reveal className="lg:col-span-5">
-                  <div className="flex items-center gap-3 text-cream/60">
-                    <span className="h-px w-12 bg-cream/40" />
-                    <span className="eyebrow text-cream/60">{guide.processEyebrow}</span>
-                  </div>
-                  {guide.processHeading && (
-                    <h2 className={`mt-6 max-w-3xl ${sectionHeadingDark}`}>{guide.processHeading}</h2>
-                  )}
-                  {guide.processBody && (
-                    <p className={`mt-8 max-w-2xl whitespace-pre-line ${bodyCopyDark}`}>{guide.processBody}</p>
-                  )}
+              <Reveal>
+                <div className="flex items-center gap-3 text-cream/60">
+                  <span className="h-px w-12 bg-cream/40" />
+                  <span className="eyebrow text-cream/60">{guide.processEyebrow}</span>
+                </div>
+                {guide.processHeading && (
+                  <CmsHeading
+                    tag={guide.processHeadingTag}
+                    fallback="h2"
+                    className={`mt-6 max-w-3xl ${sectionHeadingDark}`}
+                  >
+                    {guide.processHeading}
+                  </CmsHeading>
+                )}
+                {guide.processBody && (
+                  <p className={`mt-8 max-w-2xl whitespace-pre-line ${bodyCopyDark}`}>{guide.processBody}</p>
+                )}
+              </Reveal>
+
+              {(guide.processImage || processSteps.length > 0) && (
+                <div className="mt-12 grid grid-cols-1 gap-10 lg:mt-14 lg:grid-cols-12 lg:items-stretch lg:gap-12">
                   {guide.processImage && (
-                    <div className="mt-10 aspect-[4/5] overflow-hidden bg-bone md:aspect-[5/6]">
+                    <Reveal
+                      className={`relative aspect-[4/3] h-full overflow-hidden bg-bone lg:aspect-auto lg:min-h-[360px] ${
+                        processSteps.length > 0 ? "lg:col-span-5" : "lg:col-span-7"
+                      }`}
+                    >
                       <img
                         src={guide.processImage}
                         alt={guide.processHeading || guide.title}
-                        className="h-full w-full object-cover"
+                        className="absolute inset-0 h-full w-full object-cover"
                         loading="lazy"
                         decoding="async"
                       />
+                    </Reveal>
+                  )}
+
+                  {processSteps.length > 0 && (
+                    <div
+                      className={`flex h-full flex-col justify-between gap-8 ${
+                        guide.processImage ? "lg:col-span-7" : "lg:col-span-10"
+                      }`}
+                    >
+                      {processSteps.map((step, index) => (
+                        <Reveal key={`${step.title}-${index}`} delay={Math.min(index * 80, 240)}>
+                          <div
+                            className={
+                              index === 0
+                                ? "pt-0"
+                                : "border-t border-cream/15 pt-8"
+                            }
+                          >
+                            <div className="flex items-baseline gap-4">
+                              <span className="font-mono text-xs tracking-[0.2em] text-cream/50">
+                                {step.number || String(index + 1).padStart(2, "0")}
+                              </span>
+                              <h3 className="font-display text-2xl text-cream md:text-3xl">{step.title}</h3>
+                            </div>
+                            {step.body && (
+                              <p className={`mt-4 max-w-2xl ${bodyCopyDark}`}>{step.body}</p>
+                            )}
+                          </div>
+                        </Reveal>
+                      ))}
                     </div>
                   )}
-                  <div className="flex justify-start">
-                    <GuideButtons buttons={processButtons} dark align="start" />
-                  </div>
-                </Reveal>
+                </div>
+              )}
 
-                {processSteps.length > 0 && (
-                  <div className="space-y-8 lg:col-span-7">
-                    {processSteps.map((step, index) => (
-                      <Reveal key={`${step.title}-${index}`} delay={Math.min(index * 80, 240)}>
-                        <div className="border-t border-cream/15 pt-8">
-                          <div className="flex items-baseline gap-4">
-                            <span className="font-mono text-xs tracking-[0.2em] text-cream/50">
-                              {step.number || String(index + 1).padStart(2, "0")}
-                            </span>
-                            <h3 className="font-display text-2xl text-cream md:text-3xl">{step.title}</h3>
-                          </div>
-                          {step.body && (
-                            <p className={`mt-4 max-w-2xl ${bodyCopyDark}`}>{step.body}</p>
-                          )}
-                        </div>
-                      </Reveal>
-                    ))}
-                  </div>
-                )}
+              <div className="flex justify-start">
+                <GuideButtons buttons={processButtons} dark align="start" />
               </div>
             </div>
           </section>
@@ -260,7 +299,13 @@ export function ServiceGuidePage() {
                     <span className="eyebrow">{guide.workEyebrow}</span>
                   </div>
                   {guide.workHeading && (
-                    <h2 className={`mt-6 max-w-3xl ${sectionHeadingLight}`}>{guide.workHeading}</h2>
+                    <CmsHeading
+                      tag={guide.workHeadingTag}
+                      fallback="h2"
+                      className={`mt-6 max-w-3xl ${sectionHeadingLight}`}
+                    >
+                      {guide.workHeading}
+                    </CmsHeading>
                   )}
                   {guide.workBody && (
                     <p className={`mt-8 max-w-2xl ${bodyCopyLight}`}>{guide.workBody}</p>
@@ -294,7 +339,13 @@ export function ServiceGuidePage() {
                 <span className="h-px w-12 bg-foreground/40" />
                 <span className="eyebrow">{guide.materialsEyebrow}</span>
               </div>
-              <h2 className={`mt-6 max-w-4xl ${sectionHeadingLight}`}>{guide.materialsHeading}</h2>
+              <CmsHeading
+                tag={guide.materialsHeadingTag}
+                fallback="h2"
+                className={`mt-6 max-w-4xl ${sectionHeadingLight}`}
+              >
+                {guide.materialsHeading}
+              </CmsHeading>
               {guide.materialsIntro && (
                 <p className={`mt-8 max-w-3xl ${bodyCopyLight}`}>{guide.materialsIntro}</p>
               )}
@@ -355,7 +406,13 @@ export function ServiceGuidePage() {
                   <span className="h-px w-12 bg-cream/40" />
                   <span className="eyebrow text-cream/60">{guide.additionalEyebrow}</span>
                 </div>
-                <h2 className={`mt-6 max-w-3xl ${sectionHeadingDark}`}>{guide.additionalHeading}</h2>
+                <CmsHeading
+                  tag={guide.additionalHeadingTag}
+                  fallback="h2"
+                  className={`mt-6 max-w-3xl ${sectionHeadingDark}`}
+                >
+                  {guide.additionalHeading}
+                </CmsHeading>
                 {guide.additionalBody && (
                   <p className={`mt-8 max-w-2xl ${bodyCopyDark}`}>{guide.additionalBody}</p>
                 )}
@@ -401,7 +458,13 @@ export function ServiceGuidePage() {
                 </Reveal>
               )}
               <Reveal className={`order-1 lg:order-2 ${guide.advantagesImage ? "lg:col-span-7" : "lg:col-span-12"}`}>
-                <h2 className={`max-w-3xl ${sectionHeadingLight}`}>{guide.advantagesHeading}</h2>
+                <CmsHeading
+                  tag={guide.advantagesHeadingTag}
+                  fallback="h2"
+                  className={`max-w-3xl ${sectionHeadingLight}`}
+                >
+                  {guide.advantagesHeading}
+                </CmsHeading>
                 {guide.advantagesBody && (
                   <p className={`mt-8 max-w-2xl ${bodyCopyLight}`}>{guide.advantagesBody}</p>
                 )}
@@ -418,7 +481,13 @@ export function ServiceGuidePage() {
             <div className="pointer-events-none absolute inset-0 grain opacity-40" />
             <div className="relative mx-auto max-w-[1200px] px-6 md:px-10">
               <Reveal>
-                <h2 className={`text-center ${sectionHeadingDark}`}>{guide.faqHeading}</h2>
+                <CmsHeading
+                  tag={guide.faqHeadingTag}
+                  fallback="h2"
+                  className={`text-center ${sectionHeadingDark}`}
+                >
+                  {guide.faqHeading}
+                </CmsHeading>
               </Reveal>
               <div className="mt-14 divide-y divide-cream/15 border-y border-cream/15 bg-cream/[0.03]">
                 {guide.faqs.map((item, index) => {
@@ -468,7 +537,13 @@ export function ServiceGuidePage() {
           <div className="pointer-events-none absolute inset-0 noise-overlay" />
           <div className="relative mx-auto max-w-[1400px] px-6 text-center md:px-10">
             <Reveal>
-              <h2 className={`mx-auto max-w-4xl ${sectionHeadingLight}`}>{guide.ctaHeading}</h2>
+              <CmsHeading
+                tag={guide.ctaHeadingTag}
+                fallback="h2"
+                className={`mx-auto max-w-4xl ${sectionHeadingLight}`}
+              >
+                {guide.ctaHeading}
+              </CmsHeading>
               {guide.ctaBody && (
                 <p className={`mx-auto mt-8 max-w-3xl whitespace-pre-line ${bodyCopyLight}`}>
                   {guide.ctaBody}

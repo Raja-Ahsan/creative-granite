@@ -15,6 +15,7 @@
                         <x-admin.input label="Eyebrow" name="services_page_eyebrow" :value="old('services_page_eyebrow', $values['services_page_eyebrow'])" />
                         <x-admin.input label="Heading" name="services_page_heading" :value="old('services_page_heading', $values['services_page_heading'])" />
                     </div>
+                    <x-admin.heading-tag name="services_page_heading_tag" :value="old('services_page_heading_tag', $values['services_page_heading_tag'] ?? 'h1')" />
                     <div class="mt-4">
                         <label class="block text-sm font-medium text-gray-700">Body</label>
                         <textarea name="services_page_body" rows="3" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">{{ old('services_page_body', $values['services_page_body']) }}</textarea>
@@ -35,6 +36,7 @@
                         <x-admin.input label="Eyebrow" name="services_page_repairs_eyebrow" :value="old('services_page_repairs_eyebrow', $values['services_page_repairs_eyebrow'])" />
                         <x-admin.input label="Heading" name="services_page_repairs_heading" :value="old('services_page_repairs_heading', $values['services_page_repairs_heading'])" />
                     </div>
+                    <x-admin.heading-tag name="services_page_repairs_heading_tag" :value="old('services_page_repairs_heading_tag', $values['services_page_repairs_heading_tag'] ?? 'h2')" />
                     <div class="mt-4">
                         <label class="block text-sm font-medium text-gray-700">Body</label>
                         <textarea name="services_page_repairs_body" rows="3" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">{{ old('services_page_repairs_body', $values['services_page_repairs_body']) }}</textarea>
@@ -76,6 +78,7 @@
                     <h3 class="text-sm font-semibold uppercase tracking-wider text-gray-500">Final CTA</h3>
                     <div class="mt-4">
                         <x-admin.input label="Heading" name="services_page_cta_heading" :value="old('services_page_cta_heading', $values['services_page_cta_heading'])" />
+                        <x-admin.heading-tag name="services_page_cta_heading_tag" :value="old('services_page_cta_heading_tag', $values['services_page_cta_heading_tag'] ?? 'h2')" />
                         <label class="mt-4 block text-sm font-medium text-gray-700">Body</label>
                         <textarea name="services_page_cta_body" rows="3" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">{{ old('services_page_cta_body', $values['services_page_cta_body']) }}</textarea>
                         <x-admin.input class="mt-4" label="Button Label" name="services_page_cta_button" :value="old('services_page_cta_button', $values['services_page_cta_button'])" />

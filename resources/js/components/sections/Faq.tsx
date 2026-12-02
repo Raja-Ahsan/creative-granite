@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { CmsHeading } from "@/components/site/CmsHeading";
 import { Reveal } from "@/components/site/Reveal";
 import { useSection, useSiteContent } from "@/contexts/SiteContentContext";
 import { bodyCopyDark, sectionHeadingDark } from "@/utils/typography";
@@ -30,9 +31,13 @@ export function Faq() {
             <span className="eyebrow text-cream/60">{section.eyebrow}</span>
             <span className="h-px w-12 bg-cream/40" />
           </div>
-          <h2 className={`mx-auto mt-6 max-w-3xl text-center ${sectionHeadingDark}`}>
+          <CmsHeading
+            tag={section.headingTag}
+            fallback="h2"
+            className={`mx-auto mt-6 max-w-3xl text-center ${sectionHeadingDark}`}
+          >
             {section.heading}
-          </h2>
+          </CmsHeading>
           {section.subheading && (
             <p className={`mx-auto mt-6 max-w-2xl text-center ${bodyCopyDark}`}>
               {section.subheading}

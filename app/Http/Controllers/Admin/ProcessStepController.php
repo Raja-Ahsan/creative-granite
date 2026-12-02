@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\ProcessStep;
 use App\Models\SiteSetting;
+use App\Support\HeadingTag;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -15,6 +16,7 @@ class ProcessStepController extends Controller
     private const SECTION_KEYS = [
         'process_eyebrow',
         'process_heading',
+        'process_heading_tag',
         'process_subheading',
         'process_top_banner_path',
         'process_bottom_banner_path',
@@ -65,6 +67,7 @@ class ProcessStepController extends Controller
         $data = $request->validate([
             'process_eyebrow' => ['nullable', 'string', 'max:120'],
             'process_heading' => ['nullable', 'string', 'max:255'],
+            'process_heading_tag' => HeadingTag::rule(),
             'process_subheading' => ['nullable', 'string', 'max:500'],
             'process_top_banner' => ['nullable', 'image', 'max:10240'],
             'process_bottom_banner' => ['nullable', 'image', 'max:10240'],
@@ -72,7 +75,7 @@ class ProcessStepController extends Controller
             'remove_process_bottom_banner' => ['sometimes', 'boolean'],
         ]);
 
-        foreach (['process_eyebrow', 'process_heading', 'process_subheading'] as $key) {
+        foreach (['process_eyebrow', 'process_heading', 'process_heading_tag', 'process_subheading'] as $key) {
             $this->saveSetting($key, $data[$key] ?? '', 'string');
         }
 
@@ -102,6 +105,7 @@ class ProcessStepController extends Controller
         $defaults = [
             'process_eyebrow' => 'Project timeline',
             'process_heading' => 'Four steps, no surprises.',
+            'process_heading_tag' => 'h2',
             'process_subheading' => '',
             'process_top_banner_path' => '',
             'process_bottom_banner_path' => '',

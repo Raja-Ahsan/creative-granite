@@ -41,6 +41,7 @@
             <h2 class="text-sm font-semibold uppercase tracking-[0.14em] text-gray-700">Page & SEO</h2>
             <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
                 <x-admin.input label="Title" name="title" id="title" :value="$item->title" required />
+                <x-admin.heading-tag name="title_heading_tag" :value="old('title_heading_tag', $item->title_heading_tag ?? 'h1')" />
                 <div class="mb-4">
                     <label for="slug" class="block text-sm font-medium text-gray-700">Slug</label>
                     <input type="text" name="slug" id="slug" value="{{ old('slug', $item->slug) }}" pattern="[a-z0-9]+(-[a-z0-9]+)*" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
@@ -80,6 +81,7 @@
                 <x-admin.input label="Eyebrow" name="process_eyebrow" :value="$item->process_eyebrow" />
                 <x-admin.input label="Heading" name="process_heading" :value="$item->process_heading" />
             </div>
+            <x-admin.heading-tag name="process_heading_tag" :value="old('process_heading_tag', $item->process_heading_tag ?? 'h2')" />
             <x-admin.textarea label="Body" name="process_body" :value="$item->process_body" :rows="4" />
             @include('screens.admin.service-guides.partials.image-field', ['label' => 'Process Image', 'name' => 'process_image', 'current' => $item->process_image_path])
             <div class="mt-6 flex items-center justify-between gap-4">
@@ -116,6 +118,7 @@
                 <x-admin.input label="Eyebrow" name="work_eyebrow" :value="$item->work_eyebrow" />
                 <x-admin.input label="Heading" name="work_heading" :value="$item->work_heading" />
             </div>
+            <x-admin.heading-tag name="work_heading_tag" :value="old('work_heading_tag', $item->work_heading_tag ?? 'h2')" />
             <x-admin.textarea label="Body" name="work_body" :value="$item->work_body" :rows="4" />
             @include('screens.admin.service-guides.partials.image-field', ['label' => 'Work Image', 'name' => 'work_image', 'current' => $item->work_image_path])
             <div class="mt-6 flex items-center justify-between gap-4 border-t border-gray-200 pt-4">
@@ -135,6 +138,7 @@
                 <x-admin.input label="Eyebrow" name="materials_eyebrow" :value="$item->materials_eyebrow" />
                 <x-admin.input label="Heading" name="materials_heading" :value="$item->materials_heading" />
             </div>
+            <x-admin.heading-tag name="materials_heading_tag" :value="old('materials_heading_tag', $item->materials_heading_tag ?? 'h2')" />
             <x-admin.textarea label="Intro" name="materials_intro" :value="$item->materials_intro" :rows="5" />
         </div>
 
@@ -171,6 +175,7 @@
                 <x-admin.input label="Eyebrow" name="additional_eyebrow" :value="$item->additional_eyebrow" />
                 <x-admin.input label="Heading" name="additional_heading" :value="$item->additional_heading" />
             </div>
+            <x-admin.heading-tag name="additional_heading_tag" :value="old('additional_heading_tag', $item->additional_heading_tag ?? 'h2')" />
             <x-admin.textarea label="Body" name="additional_body" :value="$item->additional_body" :rows="4" />
             <x-admin.textarea label="Help Text" name="additional_help_text" :value="$item->additional_help_text" :rows="3" />
             @include('screens.admin.service-guides.partials.image-field', ['label' => 'Section Image', 'name' => 'additional_image', 'current' => $item->additional_image_path])
@@ -189,6 +194,7 @@
             <h2 class="text-sm font-semibold uppercase tracking-[0.14em] text-gray-700">Advantages</h2>
             <div class="mt-6">
                 <x-admin.input label="Heading" name="advantages_heading" :value="$item->advantages_heading" />
+                <x-admin.heading-tag name="advantages_heading_tag" :value="old('advantages_heading_tag', $item->advantages_heading_tag ?? 'h2')" />
                 <x-admin.textarea label="Body" name="advantages_body" :value="$item->advantages_body" :rows="4" />
                 @include('screens.admin.service-guides.partials.image-field', ['label' => 'Section Image', 'name' => 'advantages_image', 'current' => $item->advantages_image_path])
             </div>
@@ -208,6 +214,7 @@
                 <div>
                     <h2 class="text-sm font-semibold uppercase tracking-[0.14em] text-gray-700">FAQ</h2>
                     <x-admin.input label="FAQ Heading" name="faq_heading" :value="$item->faq_heading" />
+                    <x-admin.heading-tag name="faq_heading_tag" :value="old('faq_heading_tag', $item->faq_heading_tag ?? 'h2')" />
                 </div>
                 <button type="button" data-add-row="faqs" class="rounded-md bg-gray-100 px-3 py-1.5 text-xs font-semibold uppercase tracking-widest text-gray-700">Add FAQ</button>
             </div>
@@ -229,6 +236,7 @@
             <h2 class="text-sm font-semibold uppercase tracking-[0.14em] text-gray-700">Closing CTA</h2>
             <div class="mt-6">
                 <x-admin.input label="Heading" name="cta_heading" :value="$item->cta_heading" />
+                <x-admin.heading-tag name="cta_heading_tag" :value="old('cta_heading_tag', $item->cta_heading_tag ?? 'h2')" />
                 <x-admin.textarea label="Body" name="cta_body" :value="$item->cta_body" :rows="4" />
             </div>
             <div class="mt-6 flex items-center justify-between gap-4 border-t border-gray-200 pt-4">

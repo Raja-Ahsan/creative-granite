@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\Concerns\HandlesImageUpload;
 use App\Http\Controllers\Controller;
 use App\Models\EdgeProfile;
 use App\Models\SiteSetting;
+use App\Support\HeadingTag;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -19,6 +20,7 @@ class EdgeProfileController extends Controller
     private const SECTION_KEYS = [
         'edge_profiles_eyebrow',
         'edge_profiles_heading',
+        'edge_profiles_heading_tag',
         'edge_profiles_body',
         'edge_profiles_note',
         'edge_profiles_note_image',
@@ -80,13 +82,14 @@ class EdgeProfileController extends Controller
         $data = $request->validate([
             'edge_profiles_eyebrow' => ['nullable', 'string', 'max:120'],
             'edge_profiles_heading' => ['nullable', 'string', 'max:255'],
+            'edge_profiles_heading_tag' => HeadingTag::rule(),
             'edge_profiles_body' => ['nullable', 'string', 'max:5000'],
             'edge_profiles_note' => ['nullable', 'string', 'max:5000'],
             'note_image' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp', 'max:12288'],
             'remove_note_image' => ['nullable', 'boolean'],
         ]);
 
-        foreach (['edge_profiles_eyebrow', 'edge_profiles_heading', 'edge_profiles_body', 'edge_profiles_note'] as $key) {
+        foreach (['edge_profiles_eyebrow', 'edge_profiles_heading', 'edge_profiles_heading_tag', 'edge_profiles_body', 'edge_profiles_note'] as $key) {
             SiteSetting::updateOrCreate(
                 ['key' => $key],
                 ['value' => (string) ($data[$key] ?? ''), 'type' => 'string', 'group' => 'edge_profiles']
@@ -186,6 +189,7 @@ class EdgeProfileController extends Controller
         $defaults = [
             'edge_profiles_eyebrow' => '',
             'edge_profiles_heading' => 'Edge Profiles',
+            'edge_profiles_heading_tag' => 'h2',
             'edge_profiles_body' => 'The edge profile is a finishing detail that can subtly—or dramatically—change the look of a surface. Explore some of our most commonly requested profiles below. Our fabrication capabilities also allow us to create custom edge details tailored to the material, application, and design of your project.',
             'edge_profiles_note' => 'Note: Additional and custom edge profiles are available. Our team can help create an edge detail tailored to your material, application, and design.',
             'edge_profiles_note_image' => '/images/edges/note-feature.jpg',

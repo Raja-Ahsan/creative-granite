@@ -35,6 +35,7 @@
                         :value="old('process_heading', $sectionValues['process_heading'])"
                         placeholder="Four steps, no surprises."
                     />
+                    <x-admin.heading-tag name="process_heading_tag" :value="old('process_heading_tag', $sectionValues['process_heading_tag'] ?? 'h2')" />
                 </div>
 
                 <x-admin.textarea

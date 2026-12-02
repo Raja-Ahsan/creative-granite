@@ -31,6 +31,7 @@
                     :rows="2"
                     placeholder="Fabricated with precision. installed with intention."
                 />
+                <x-admin.heading-tag name="work_heading_tag" :value="old('work_heading_tag', $sectionValues['work_heading_tag'] ?? 'h2')" />
                 <p class="mt-1 text-xs text-ink-soft">Use a period + space to split into two lines (e.g. “Precision. Intention.”).</p>
 
                 <x-admin.textarea

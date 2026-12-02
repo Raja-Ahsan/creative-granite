@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { CmsHeading } from "@/components/site/CmsHeading";
 import { Reveal } from "@/components/site/Reveal";
 import { RichHtml } from "@/components/site/RichHtml";
 import { useSection, useSiteContent } from "@/contexts/SiteContentContext";
@@ -40,6 +41,7 @@ export function Materials({
     ? {
         eyebrow: productsSection.eyebrow || "Materials",
         heading: productsSection.heading || "Explore Our Materials",
+        headingTag: productsSection.headingTag,
         subheading:
           productsSection.subheading ||
           homeSection.subheading ||
@@ -78,7 +80,14 @@ export function Materials({
 
     if (!heading && !body) return null;
 
-    return { eyebrow, heading, body, buttonLabel, buttonUrl };
+    return {
+      eyebrow,
+      heading,
+      headingTag: calloutSection.headingTag,
+      body,
+      buttonLabel,
+      buttonUrl,
+    };
   }, [calloutSection, materialCallout]);
 
   if (!primaryMaterials.length && !calloutContent && !showHelpCta) return null;
@@ -98,12 +107,15 @@ export function Materials({
             <span className="h-px w-12 bg-foreground/40" />
             <span className="eyebrow">{section.eyebrow}</span>
           </div>
-          {section.heading &&
-            (previewOnly ? (
-              <h1 className={`mt-6 max-w-4xl ${sectionHeadingLight}`}>{section.heading}</h1>
-            ) : (
-              <h2 className={`mt-6 max-w-4xl ${sectionHeadingLight}`}>{section.heading}</h2>
-            ))}
+          {section.heading && (
+            <CmsHeading
+              tag={section.headingTag}
+              fallback={previewOnly ? "h1" : "h2"}
+              className={`mt-6 max-w-4xl ${sectionHeadingLight}`}
+            >
+              {section.heading}
+            </CmsHeading>
+          )}
           {section.subheading && (
             <RichHtml html={section.subheading} className={`mt-8 max-w-2xl ${bodyCopyLight}`} />
           )}
@@ -176,9 +188,13 @@ export function Materials({
                       <span className="h-px w-12 bg-cream/40" />
                       <span className="eyebrow text-cream/55">{calloutContent.eyebrow}</span>
                     </div>
-                    <h3 className="mt-5 font-display text-3xl uppercase tracking-[-0.02em] text-cream md:text-5xl">
+                    <CmsHeading
+                      tag={calloutContent.headingTag}
+                      fallback="h3"
+                      className="mt-5 font-display text-3xl uppercase tracking-[-0.02em] text-cream md:text-5xl"
+                    >
                       {calloutContent.heading}
-                    </h3>
+                    </CmsHeading>
                     {calloutContent.body && (
                       <RichHtml
                         html={calloutContent.body}
@@ -191,9 +207,13 @@ export function Materials({
                 <div className={calloutContent ? "pt-10 md:pt-12" : ""}>
                   {helpEyebrow && <p className="eyebrow text-cream/50">{helpEyebrow}</p>}
                   {helpHeading && (
-                    <h2 className="mt-5 font-display text-3xl uppercase tracking-[-0.02em] text-cream md:text-5xl">
+                    <CmsHeading
+                      tag={helpSection.headingTag}
+                      fallback="h2"
+                      className="mt-5 font-display text-3xl uppercase tracking-[-0.02em] text-cream md:text-5xl"
+                    >
                       {helpHeading}
-                    </h2>
+                    </CmsHeading>
                   )}
                   {helpBody && (
                     <RichHtml
@@ -256,9 +276,13 @@ export function Materials({
                       <span className="h-px w-12 bg-foreground/40" />
                       <span className="eyebrow">{calloutContent.eyebrow}</span>
                     </div>
-                    <h3 className="mt-5 font-display text-3xl uppercase tracking-[-0.02em] text-black md:text-4xl">
+                    <CmsHeading
+                      tag={calloutContent.headingTag}
+                      fallback="h3"
+                      className="mt-5 font-display text-3xl uppercase tracking-[-0.02em] text-black md:text-4xl"
+                    >
                       {calloutContent.heading}
-                    </h3>
+                    </CmsHeading>
                     {calloutContent.body && (
                       <RichHtml html={calloutContent.body} className={`mt-5 ${bodyCopyLight}`} />
                     )}

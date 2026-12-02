@@ -29,6 +29,7 @@
                     <h3 class="text-sm font-semibold text-gray-800">Products page CTA</h3>
                     <div class="mt-4 space-y-6">
                         <x-admin.input label="CTA Heading" name="remnants_cta_heading" :value="old('remnants_cta_heading', $sectionValues['remnants_cta_heading'])" />
+                        <x-admin.heading-tag name="remnants_cta_heading_tag" :value="old('remnants_cta_heading_tag', $sectionValues['remnants_cta_heading_tag'] ?? 'h2')" />
                         <div>
                             <label class="block text-sm font-medium text-gray-700">CTA Supporting Text</label>
                             <textarea name="remnants_cta_body" rows="3" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">{{ old('remnants_cta_body', $sectionValues['remnants_cta_body']) }}</textarea>
@@ -44,11 +45,13 @@
                     <h3 class="text-sm font-semibold text-gray-800">Remnants page</h3>
                     <div class="mt-4 space-y-6">
                         <x-admin.input label="Page Heading" name="remnants_page_heading" :value="old('remnants_page_heading', $sectionValues['remnants_page_heading'])" />
+                        <x-admin.heading-tag name="remnants_page_heading_tag" :value="old('remnants_page_heading_tag', $sectionValues['remnants_page_heading_tag'] ?? 'h1')" />
                         <div>
                             <label class="block text-sm font-medium text-gray-700">Page Intro</label>
                             <textarea name="remnants_page_subheading" rows="3" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">{{ old('remnants_page_subheading', $sectionValues['remnants_page_subheading']) }}</textarea>
                         </div>
                         <x-admin.input label="Coming Soon Heading" name="remnants_coming_soon_heading" :value="old('remnants_coming_soon_heading', $sectionValues['remnants_coming_soon_heading'])" />
+                        <x-admin.heading-tag name="remnants_coming_soon_heading_tag" :value="old('remnants_coming_soon_heading_tag', $sectionValues['remnants_coming_soon_heading_tag'] ?? 'h2')" />
                         <div>
                             <label class="block text-sm font-medium text-gray-700">Coming Soon Body</label>
                             <textarea name="remnants_coming_soon_body" rows="4" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">{{ old('remnants_coming_soon_body', $sectionValues['remnants_coming_soon_body']) }}</textarea>

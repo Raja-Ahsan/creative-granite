@@ -1,3 +1,4 @@
+import { CmsHeading } from "@/components/site/CmsHeading";
 import { Reveal } from "@/components/site/Reveal";
 import { PhotoMasonryCollage } from "@/components/site/PhotoMasonryCollage";
 import { useSection, useSiteContent } from "@/contexts/SiteContentContext";
@@ -30,7 +31,9 @@ export function InstagramSection() {
               <span className="h-px w-12 bg-foreground/40" />
               <span className="eyebrow">{section.eyebrow}</span>
             </div>
-            <h2 className={`mt-6 max-w-3xl ${sectionHeadingLight}`}>{section.heading}</h2>
+            <CmsHeading tag={section.headingTag} fallback="h2" className={`mt-6 max-w-3xl ${sectionHeadingLight}`}>
+              {section.heading}
+            </CmsHeading>
           </Reveal>
         </div>
 

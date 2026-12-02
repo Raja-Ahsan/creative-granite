@@ -35,6 +35,7 @@
                         :value="old('faq_heading', $sectionValues['faq_heading'])"
                         placeholder="Frequently asked questions"
                     />
+                    <x-admin.heading-tag name="faq_heading_tag" :value="old('faq_heading_tag', $sectionValues['faq_heading_tag'] ?? 'h2')" />
                 </div>
 
                 <x-admin.textarea

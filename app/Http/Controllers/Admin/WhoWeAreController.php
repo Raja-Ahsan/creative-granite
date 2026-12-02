@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\SiteSetting;
+use App\Support\HeadingTag;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -13,6 +14,7 @@ class WhoWeAreController extends Controller
     private const SETTING_KEYS = [
         'who_we_are_eyebrow',
         'who_we_are_heading',
+        'who_we_are_heading_tag',
         'who_we_are_highlight_text',
         'who_we_are_body',
         'about_image_path',
@@ -31,6 +33,7 @@ class WhoWeAreController extends Controller
         $data = $request->validate([
             'who_we_are_eyebrow' => ['nullable', 'string', 'max:120'],
             'who_we_are_heading' => ['nullable', 'string', 'max:255'],
+            'who_we_are_heading_tag' => HeadingTag::rule(),
             'who_we_are_highlight_text' => ['nullable', 'string', 'max:40'],
             'who_we_are_body' => ['nullable', 'string', 'max:5000'],
             'image' => ['nullable', 'image', 'max:10240'],
@@ -39,6 +42,7 @@ class WhoWeAreController extends Controller
         foreach ([
             'who_we_are_eyebrow',
             'who_we_are_heading',
+            'who_we_are_heading_tag',
             'who_we_are_highlight_text',
             'who_we_are_body',
         ] as $key) {
@@ -63,6 +67,7 @@ class WhoWeAreController extends Controller
         $defaults = [
             'who_we_are_eyebrow' => 'Who we are',
             'who_we_are_heading' => 'Built on craftsmanship since',
+            'who_we_are_heading_tag' => 'h2',
             'who_we_are_highlight_text' => '1998',
             'who_we_are_body' => 'Creative Granite + Design is a Utah-based stone fabrication company specializing in custom countertops and architectural surfaces. We partner with homeowners, builders, and designers to deliver precise fabrication, thoughtful material selection, and high-quality installation across residential and multifamily projects.',
             'about_image_path' => '/images/site/LakeLine-20.jpg',

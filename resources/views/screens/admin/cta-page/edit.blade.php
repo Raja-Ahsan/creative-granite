@@ -27,6 +27,7 @@
                     :value="old('cta_heading', $values['cta_heading'])"
                     placeholder="Start your project"
                 />
+                <x-admin.heading-tag name="cta_heading_tag" :value="old('cta_heading_tag', $values['cta_heading_tag'] ?? 'h2')" />
 
                 <x-admin.textarea
                     label="Body"

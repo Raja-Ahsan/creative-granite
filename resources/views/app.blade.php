@@ -70,6 +70,82 @@
         window.__SITE_SERVICE__ = @json($service ?? null);
         window.__SITE_SERVICE_GUIDE__ = @json($serviceGuide ?? null);
     </script>
+
+    @verbatim
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Creative Granite & Design",
+      "alternateName": "Creative Granite",
+      "url": "https://www.creativegranite.com/",
+      "logo": "https://www.creativegranite.com/storage/site/17sCIu13C8hxHt6VXmfyBFCrwgGKp76eTtRhQGdF.png",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "801.886.0204",
+        "contactType": "customer service",
+        "areaServed": "US",
+        "availableLanguage": "en"
+      },
+      "sameAs": [
+        "https://www.facebook.com/CreativeGraniteDesign/",
+        "https://www.instagram.com/creativegraniteanddesign/",
+        "https://www.linkedin.com/company/creative-granite-&-design"
+      ]
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org/",
+      "@type": "WebSite",
+      "name": "Creative Granite & Design",
+      "url": "https://www.creativegranite.com/",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://www.creativegranite.com/{search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "Creative Granite & Design",
+      "image": "https://www.creativegranite.com/storage/site/iYVvFBg8Y6mvPpJZXYWeXBhYPlq3DZ5hf84SVycR.png",
+      "@id": "https://www.creativegranite.com/",
+      "url": "https://www.creativegranite.com/",
+      "telephone": "801.886.0204",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "1998 N Redwood Rd",
+        "addressLocality": "Salt Lake City",
+        "addressRegion": "UT",
+        "postalCode": "84116",
+        "addressCountry": "US"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 40.8115002,
+        "longitude": -111.9376702
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday"
+        ],
+        "opens": "08:00",
+        "closes": "17:00"
+      }
+    }
+    </script>
+    @endverbatim
 </head>
 <body>
     <!-- Google Tag Manager (noscript) -->
