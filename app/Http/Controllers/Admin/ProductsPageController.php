@@ -13,6 +13,7 @@ class ProductsPageController extends Controller
 {
     private const KEYS = [
         'products_page_eyebrow',
+        'products_page_eyebrow_tag',
         'products_page_heading',
         'products_page_heading_tag',
         'products_page_subheading',
@@ -30,6 +31,7 @@ class ProductsPageController extends Controller
     {
         $data = $request->validate([
             'products_page_eyebrow' => ['nullable', 'string', 'max:120'],
+            'products_page_eyebrow_tag' => HeadingTag::rule(),
             'products_page_heading' => ['nullable', 'string', 'max:255'],
             'products_page_heading_tag' => HeadingTag::rule(),
             'products_page_subheading' => ['nullable', 'string', 'max:5000'],
@@ -59,6 +61,7 @@ class ProductsPageController extends Controller
     {
         return [
             'products_page_eyebrow' => 'Products',
+            'products_page_eyebrow_tag' => 'span',
             'products_page_heading' => 'Sink Selections',
             'products_page_heading_tag' => 'h1',
             'products_page_subheading' => 'Explore stainless steel, porcelain, fireclay, and quartz composite sinks with full specifications for every model.',

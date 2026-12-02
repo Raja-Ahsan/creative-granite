@@ -16,7 +16,9 @@ export function Services() {
         <Reveal>
           <div className="flex items-center gap-3 text-cream/60">
             <span className="h-px w-12 bg-cream/40" />
-            <span className="eyebrow">{section.eyebrow || "Services"}</span>
+            <CmsHeading tag={section.eyebrowTag} fallback="span" className="eyebrow">
+              {section.eyebrow || "Services"}
+            </CmsHeading>
           </div>
           {section.heading && (
             <CmsHeading tag={section.headingTag} fallback="h2" className={`mt-6 max-w-4xl ${sectionHeadingDark}`}>

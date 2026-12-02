@@ -17,6 +17,7 @@ class HeroSlideController extends Controller
 
     private const SECTION_KEYS = [
         'hero_intro_eyebrow',
+        'hero_intro_eyebrow_tag',
         'hero_intro_heading',
         'hero_intro_heading_tag',
         'hero_intro_subheading',
@@ -37,6 +38,7 @@ class HeroSlideController extends Controller
     {
         $data = $request->validate([
             'hero_intro_eyebrow' => ['nullable', 'string', 'max:120'],
+            'hero_intro_eyebrow_tag' => HeadingTag::rule(),
             'hero_intro_heading' => ['nullable', 'string', 'max:300'],
             'hero_intro_heading_tag' => HeadingTag::rule(),
             'hero_intro_subheading' => ['nullable', 'string', 'max:500'],
@@ -57,6 +59,7 @@ class HeroSlideController extends Controller
     {
         $defaults = [
             'hero_intro_eyebrow' => 'Welcome to creative granite and design',
+            'hero_intro_eyebrow_tag' => 'span',
             'hero_intro_heading' => "Countertop Installation Salt Lake City, UT —\nCustom Stone for Inspired Spaces",
             'hero_intro_heading_tag' => 'h1',
             'hero_intro_subheading' => 'Serving homeowners, builders, and multifamily projects across Utah',

@@ -28,7 +28,9 @@ export function Faq() {
         <Reveal>
           <div className="flex items-center justify-center gap-3 text-cream/60">
             <span className="h-px w-12 bg-cream/40" />
-            <span className="eyebrow text-cream/60">{section.eyebrow}</span>
+            <CmsHeading tag={section.eyebrowTag} fallback="span" className="eyebrow text-cream/60">
+              {section.eyebrow}
+            </CmsHeading>
             <span className="h-px w-12 bg-cream/40" />
           </div>
           <CmsHeading

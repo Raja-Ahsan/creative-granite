@@ -103,7 +103,9 @@ export function RemnantsPage() {
             <Reveal>
               <div className="flex items-center justify-center gap-3 text-foreground/55">
                 <span className="h-px w-10 bg-foreground/35" />
-                <span className="eyebrow">{section.eyebrow || "Remnants"}</span>
+                <CmsHeading tag={section.eyebrowTag} fallback="span" className="eyebrow">
+                  {section.eyebrow || "Remnants"}
+                </CmsHeading>
                 <span className="h-px w-10 bg-foreground/35" />
               </div>
               <CmsHeading

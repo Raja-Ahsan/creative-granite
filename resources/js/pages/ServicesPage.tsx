@@ -27,7 +27,9 @@ export function ServicesPage() {
             <Reveal>
               <div className="flex items-center gap-3 text-foreground/60">
                 <span className="h-px w-12 bg-foreground/40" />
-                <span className="eyebrow">{servicesPage.eyebrow}</span>
+                <CmsHeading tag={servicesPage.eyebrowTag} fallback="span" className="eyebrow">
+                  {servicesPage.eyebrow}
+                </CmsHeading>
               </div>
               <CmsHeading
                 tag={servicesPage.headingTag}
@@ -133,7 +135,9 @@ export function ServicesPage() {
                   <span className="font-mono text-sm tracking-[0.16em] text-cream/45">{repairs.number}</span>
                 </div>
                 <div className="col-span-12 md:col-span-10">
-                  <p className="eyebrow text-cream/50">{repairs.eyebrow}</p>
+                  <CmsHeading tag={repairs.eyebrowTag} fallback="span" className="eyebrow text-cream/50">
+                    {repairs.eyebrow}
+                  </CmsHeading>
                   <CmsHeading
                     tag={repairs.headingTag}
                     fallback="h2"

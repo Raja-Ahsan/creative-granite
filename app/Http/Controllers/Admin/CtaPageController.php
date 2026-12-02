@@ -14,6 +14,7 @@ class CtaPageController extends Controller
 {
     private const KEYS = [
         'cta_eyebrow',
+        'cta_eyebrow_tag',
         'cta_heading',
         'cta_heading_tag',
         'cta_body',
@@ -36,6 +37,7 @@ class CtaPageController extends Controller
     {
         $data = $request->validate([
             'cta_eyebrow' => ['nullable', 'string', 'max:120'],
+            'cta_eyebrow_tag' => HeadingTag::rule(),
             'cta_heading' => ['nullable', 'string', 'max:255'],
             'cta_heading_tag' => HeadingTag::rule(),
             'cta_body' => ['nullable', 'string', 'max:2000'],
@@ -72,6 +74,7 @@ class CtaPageController extends Controller
     {
         return [
             'cta_eyebrow' => 'Final Call to Action',
+            'cta_eyebrow_tag' => 'span',
             'cta_heading' => 'Start your project',
             'cta_heading_tag' => 'h2',
             'cta_body' => "Whether you're building a custom home, planning a remodel, or managing a multifamily or commercial project, our team is here to help bring it to life.",

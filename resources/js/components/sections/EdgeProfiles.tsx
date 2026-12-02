@@ -21,7 +21,9 @@ export function EdgeProfiles() {
           {eyebrow && (
             <div className="flex items-center gap-3 text-foreground/60">
               <span className="h-px w-12 bg-foreground/40" />
-              <span className="eyebrow">{eyebrow}</span>
+              <CmsHeading tag={section.eyebrowTag} fallback="span" className="eyebrow">
+                {eyebrow}
+              </CmsHeading>
             </div>
           )}
           <CmsHeading

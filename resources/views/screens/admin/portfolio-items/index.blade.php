@@ -23,6 +23,7 @@
                     :value="old('work_eyebrow', $sectionValues['work_eyebrow'])"
                     placeholder="Our work"
                 />
+                <x-admin.heading-tag label="SEO Eyebrow Tag" name="work_eyebrow_tag" :value="old('work_eyebrow_tag', $sectionValues['work_eyebrow_tag'] ?? 'span')" />
 
                 <x-admin.textarea
                     label="Heading"
@@ -31,7 +32,7 @@
                     :rows="2"
                     placeholder="Fabricated with precision. installed with intention."
                 />
-                <x-admin.heading-tag name="work_heading_tag" :value="old('work_heading_tag', $sectionValues['work_heading_tag'] ?? 'h2')" />
+                <x-admin.heading-tag label="SEO Heading Tag" name="work_heading_tag" :value="old('work_heading_tag', $sectionValues['work_heading_tag'] ?? 'h2')" />
                 <p class="mt-1 text-xs text-ink-soft">Use a period + space to split into two lines (e.g. “Precision. Intention.”).</p>
 
                 <x-admin.textarea

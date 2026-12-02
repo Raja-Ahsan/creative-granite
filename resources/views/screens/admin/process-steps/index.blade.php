@@ -29,13 +29,14 @@
                         :value="old('process_eyebrow', $sectionValues['process_eyebrow'])"
                         placeholder="Project timeline"
                     />
+                    <x-admin.heading-tag label="SEO Eyebrow Tag" name="process_eyebrow_tag" :value="old('process_eyebrow_tag', $sectionValues['process_eyebrow_tag'] ?? 'span')" />
                     <x-admin.input
                         label="Main Heading"
                         name="process_heading"
                         :value="old('process_heading', $sectionValues['process_heading'])"
                         placeholder="Four steps, no surprises."
                     />
-                    <x-admin.heading-tag name="process_heading_tag" :value="old('process_heading_tag', $sectionValues['process_heading_tag'] ?? 'h2')" />
+                    <x-admin.heading-tag label="SEO Heading Tag" name="process_heading_tag" :value="old('process_heading_tag', $sectionValues['process_heading_tag'] ?? 'h2')" />
                 </div>
 
                 <x-admin.textarea

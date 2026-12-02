@@ -515,7 +515,9 @@ export function MaterialDetailPage() {
           <div className="relative mx-auto max-w-[1400px] px-6 text-center md:px-10">
             <Reveal>
               {material.ctaEyebrow && (
-                <p className="eyebrow text-foreground/50">{material.ctaEyebrow}</p>
+                <CmsHeading tag={material.ctaEyebrowTag} fallback="span" className="eyebrow text-foreground/50">
+                  {material.ctaEyebrow}
+                </CmsHeading>
               )}
               {!material.ctaEyebrow && <p className="eyebrow text-foreground/50">Ready when you are</p>}
               <CmsHeading

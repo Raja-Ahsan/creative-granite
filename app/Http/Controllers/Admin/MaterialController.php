@@ -160,6 +160,7 @@ class MaterialController extends Controller
             'meta_title' => ['nullable', 'string', 'max:255'],
             'meta_description' => ['nullable', 'string', 'max:500'],
             'cta_eyebrow' => ['nullable', 'string', 'max:120'],
+            'cta_eyebrow_tag' => HeadingTag::rule(),
             'cta_heading' => ['nullable', 'string', 'max:255'],
             'cta_heading_tag' => HeadingTag::rule(),
             'cta_body' => ['nullable', 'string'],

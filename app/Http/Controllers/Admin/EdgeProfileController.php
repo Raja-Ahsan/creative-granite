@@ -19,6 +19,7 @@ class EdgeProfileController extends Controller
 
     private const SECTION_KEYS = [
         'edge_profiles_eyebrow',
+        'edge_profiles_eyebrow_tag',
         'edge_profiles_heading',
         'edge_profiles_heading_tag',
         'edge_profiles_body',
@@ -81,6 +82,7 @@ class EdgeProfileController extends Controller
     {
         $data = $request->validate([
             'edge_profiles_eyebrow' => ['nullable', 'string', 'max:120'],
+            'edge_profiles_eyebrow_tag' => HeadingTag::rule(),
             'edge_profiles_heading' => ['nullable', 'string', 'max:255'],
             'edge_profiles_heading_tag' => HeadingTag::rule(),
             'edge_profiles_body' => ['nullable', 'string', 'max:5000'],
@@ -89,7 +91,7 @@ class EdgeProfileController extends Controller
             'remove_note_image' => ['nullable', 'boolean'],
         ]);
 
-        foreach (['edge_profiles_eyebrow', 'edge_profiles_heading', 'edge_profiles_heading_tag', 'edge_profiles_body', 'edge_profiles_note'] as $key) {
+        foreach (['edge_profiles_eyebrow', 'edge_profiles_eyebrow_tag', 'edge_profiles_heading', 'edge_profiles_heading_tag', 'edge_profiles_body', 'edge_profiles_note'] as $key) {
             SiteSetting::updateOrCreate(
                 ['key' => $key],
                 ['value' => (string) ($data[$key] ?? ''), 'type' => 'string', 'group' => 'edge_profiles']
@@ -188,6 +190,7 @@ class EdgeProfileController extends Controller
     {
         $defaults = [
             'edge_profiles_eyebrow' => '',
+            'edge_profiles_eyebrow_tag' => 'span',
             'edge_profiles_heading' => 'Edge Profiles',
             'edge_profiles_heading_tag' => 'h2',
             'edge_profiles_body' => 'The edge profile is a finishing detail that can subtly—or dramatically—change the look of a surface. Explore some of our most commonly requested profiles below. Our fabrication capabilities also allow us to create custom edge details tailored to the material, application, and design of your project.',

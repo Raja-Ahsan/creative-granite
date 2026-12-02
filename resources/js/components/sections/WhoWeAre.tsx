@@ -31,7 +31,9 @@ export function WhoWeAre() {
             <Reveal>
               <div className="flex items-center gap-3 text-black/55">
                 <span className="h-px w-12 bg-black/35" />
-                <span className="eyebrow text-black/55">{section.eyebrow}</span>
+                <CmsHeading tag={section.eyebrowTag} fallback="span" className="eyebrow text-black/55">
+                  {section.eyebrow}
+                </CmsHeading>
               </div>
             </Reveal>
 

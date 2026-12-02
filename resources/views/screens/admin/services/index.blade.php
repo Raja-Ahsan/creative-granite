@@ -23,6 +23,7 @@
                     :value="old('homepage_services_eyebrow', $sectionValues['homepage_services_eyebrow'])"
                     placeholder="Services"
                 />
+                <x-admin.heading-tag label="SEO Eyebrow Tag" name="homepage_services_eyebrow_tag" :value="old('homepage_services_eyebrow_tag', $sectionValues['homepage_services_eyebrow_tag'] ?? 'span')" />
 
                 <x-admin.textarea
                     label="Heading"
@@ -31,7 +32,7 @@
                     :rows="2"
                     placeholder="Built for builders. Tailored for homes."
                 />
-                <x-admin.heading-tag name="homepage_services_heading_tag" :value="old('homepage_services_heading_tag', $sectionValues['homepage_services_heading_tag'] ?? 'h2')" />
+                <x-admin.heading-tag label="SEO Heading Tag" name="homepage_services_heading_tag" :value="old('homepage_services_heading_tag', $sectionValues['homepage_services_heading_tag'] ?? 'h2')" />
                 <p class="text-xs text-ink-soft">Shown under the Services label, above the numbered list.</p>
 
                 <div class="pt-2">

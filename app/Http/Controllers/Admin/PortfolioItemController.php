@@ -18,6 +18,7 @@ class PortfolioItemController extends Controller
 
     private const SECTION_KEYS = [
         'work_eyebrow',
+        'work_eyebrow_tag',
         'work_heading',
         'work_heading_tag',
         'work_subheading',
@@ -70,6 +71,7 @@ class PortfolioItemController extends Controller
     {
         $data = $request->validate([
             'work_eyebrow' => ['nullable', 'string', 'max:120'],
+            'work_eyebrow_tag' => HeadingTag::rule(),
             'work_heading' => ['nullable', 'string', 'max:300'],
             'work_heading_tag' => HeadingTag::rule(),
             'work_subheading' => ['nullable', 'string', 'max:800'],
@@ -90,6 +92,7 @@ class PortfolioItemController extends Controller
     {
         $defaults = [
             'work_eyebrow' => 'Our work',
+            'work_eyebrow_tag' => 'span',
             'work_heading' => 'Fabricated with precision. installed with intention.',
             'work_heading_tag' => 'h2',
             'work_subheading' => 'A selection of completed spaces, material details, and in between moments each reflecting our approach to stone, design, and execution.',

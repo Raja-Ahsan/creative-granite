@@ -25,6 +25,7 @@ export type Material = {
   careGuideUrl?: string | null;
   careGuideLabel?: string | null;
   ctaEyebrow?: string | null;
+  ctaEyebrowTag?: string | null;
   ctaHeading?: string | null;
   ctaHeadingTag?: string | null;
   ctaBody?: string | null;
@@ -109,6 +110,7 @@ export type ServicePageSection = {
 
 export type ServicesPageContent = {
   eyebrow: string;
+  eyebrowTag?: string | null;
   heading: string;
   headingTag?: string | null;
   body: string;
@@ -117,6 +119,7 @@ export type ServicesPageContent = {
   repairs: {
     number: string;
     eyebrow: string;
+    eyebrowTag?: string | null;
     heading: string;
     headingTag?: string | null;
     body: string;
@@ -166,6 +169,7 @@ export type SiteSettings = {
 
 export type SectionContent = {
   eyebrow?: string | null;
+  eyebrowTag?: string | null;
   heading?: string | null;
   headingTag?: string | null;
   subheading?: string | null;

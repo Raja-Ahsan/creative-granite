@@ -16,12 +16,14 @@ class ServicesPageController extends Controller
 
     private const KEYS = [
         'services_page_eyebrow',
+        'services_page_eyebrow_tag',
         'services_page_heading',
         'services_page_heading_tag',
         'services_page_body',
         'services_page_hero_path',
         'services_page_repairs_number',
         'services_page_repairs_eyebrow',
+        'services_page_repairs_eyebrow_tag',
         'services_page_repairs_heading',
         'services_page_repairs_heading_tag',
         'services_page_repairs_body',
@@ -52,11 +54,13 @@ class ServicesPageController extends Controller
     {
         $data = $request->validate([
             'services_page_eyebrow' => ['nullable', 'string', 'max:120'],
+            'services_page_eyebrow_tag' => HeadingTag::rule(),
             'services_page_heading' => ['nullable', 'string', 'max:255'],
             'services_page_heading_tag' => HeadingTag::rule(),
             'services_page_body' => ['nullable', 'string', 'max:5000'],
             'services_page_repairs_number' => ['nullable', 'string', 'max:10'],
             'services_page_repairs_eyebrow' => ['nullable', 'string', 'max:120'],
+            'services_page_repairs_eyebrow_tag' => HeadingTag::rule(),
             'services_page_repairs_heading' => ['nullable', 'string', 'max:255'],
             'services_page_repairs_heading_tag' => HeadingTag::rule(),
             'services_page_repairs_body' => ['nullable', 'string', 'max:5000'],
@@ -122,12 +126,14 @@ class ServicesPageController extends Controller
     {
         return [
             'services_page_eyebrow' => 'Services',
+            'services_page_eyebrow_tag' => 'span',
             'services_page_heading' => 'Stone Fabrication for Every Stage of Your Project.',
             'services_page_heading_tag' => 'h1',
             'services_page_body' => 'From custom homes and remodels to multifamily and commercial spaces, we fabricate, install, and support premium stone surfaces built to last.',
             'services_page_hero_path' => '/images/services/hero.png',
             'services_page_repairs_number' => '04',
             'services_page_repairs_eyebrow' => 'Repairs & Warranty',
+            'services_page_repairs_eyebrow_tag' => 'span',
             'services_page_repairs_heading' => 'Stand Behind Every Installation',
             'services_page_repairs_heading_tag' => 'h2',
             'services_page_repairs_body' => "Our commitment doesn't end after installation. We provide warranty support for qualifying workmanship and offer repair services to help keep your stone surfaces looking their best.",
