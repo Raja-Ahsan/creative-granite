@@ -20,6 +20,7 @@ export type ServiceGuidePayload = {
   heroBody?: string | null;
   heroButtons?: GuideButton[];
   processEyebrow?: string | null;
+  processEyebrowTag?: string | null;
   processHeading?: string | null;
   processHeadingTag?: string | null;
   processBody?: string | null;
@@ -27,17 +28,20 @@ export type ServiceGuidePayload = {
   processSteps?: GuideStep[];
   processButtons?: GuideButton[];
   workEyebrow?: string | null;
+  workEyebrowTag?: string | null;
   workHeading?: string | null;
   workHeadingTag?: string | null;
   workBody?: string | null;
   workImage?: string | null;
   workButtons?: GuideButton[];
   materialsEyebrow?: string | null;
+  materialsEyebrowTag?: string | null;
   materialsHeading?: string | null;
   materialsHeadingTag?: string | null;
   materialsIntro?: string | null;
   materials: GuideMaterial[];
   additionalEyebrow?: string | null;
+  additionalEyebrowTag?: string | null;
   additionalHeading?: string | null;
   additionalHeadingTag?: string | null;
   additionalBody?: string | null;
@@ -215,7 +219,9 @@ export function ServiceGuidePage() {
               <Reveal>
                 <div className="flex items-center gap-3 text-cream/60">
                   <span className="h-px w-12 bg-cream/40" />
-                  <span className="eyebrow text-cream/60">{guide.processEyebrow}</span>
+                  <CmsHeading tag={guide.processEyebrowTag} fallback="span" className="eyebrow text-cream/60">
+                    {guide.processEyebrow}
+                  </CmsHeading>
                 </div>
                 {guide.processHeading && (
                   <CmsHeading
@@ -296,7 +302,9 @@ export function ServiceGuidePage() {
                 <Reveal className={guide.workImage ? "lg:col-span-6" : "lg:col-span-10"}>
                   <div className="flex items-center gap-3 text-foreground/60">
                     <span className="h-px w-12 bg-foreground/40" />
-                    <span className="eyebrow">{guide.workEyebrow}</span>
+                    <CmsHeading tag={guide.workEyebrowTag} fallback="span" className="eyebrow">
+                      {guide.workEyebrow}
+                    </CmsHeading>
                   </div>
                   {guide.workHeading && (
                     <CmsHeading
@@ -337,7 +345,9 @@ export function ServiceGuidePage() {
             <Reveal>
               <div className="flex items-center gap-3 text-foreground/60">
                 <span className="h-px w-12 bg-foreground/40" />
-                <span className="eyebrow">{guide.materialsEyebrow}</span>
+                <CmsHeading tag={guide.materialsEyebrowTag} fallback="span" className="eyebrow">
+                  {guide.materialsEyebrow}
+                </CmsHeading>
               </div>
               <CmsHeading
                 tag={guide.materialsHeadingTag}
@@ -404,7 +414,9 @@ export function ServiceGuidePage() {
               <Reveal className="lg:col-span-6">
                 <div className="flex items-center gap-3 text-cream/60">
                   <span className="h-px w-12 bg-cream/40" />
-                  <span className="eyebrow text-cream/60">{guide.additionalEyebrow}</span>
+                  <CmsHeading tag={guide.additionalEyebrowTag} fallback="span" className="eyebrow text-cream/60">
+                    {guide.additionalEyebrow}
+                  </CmsHeading>
                 </div>
                 <CmsHeading
                   tag={guide.additionalHeadingTag}

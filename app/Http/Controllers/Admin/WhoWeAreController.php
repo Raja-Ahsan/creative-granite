@@ -13,6 +13,7 @@ class WhoWeAreController extends Controller
 {
     private const SETTING_KEYS = [
         'who_we_are_eyebrow',
+        'who_we_are_eyebrow_tag',
         'who_we_are_heading',
         'who_we_are_heading_tag',
         'who_we_are_highlight_text',
@@ -32,6 +33,7 @@ class WhoWeAreController extends Controller
     {
         $data = $request->validate([
             'who_we_are_eyebrow' => ['nullable', 'string', 'max:120'],
+            'who_we_are_eyebrow_tag' => HeadingTag::rule(),
             'who_we_are_heading' => ['nullable', 'string', 'max:255'],
             'who_we_are_heading_tag' => HeadingTag::rule(),
             'who_we_are_highlight_text' => ['nullable', 'string', 'max:40'],
@@ -41,6 +43,7 @@ class WhoWeAreController extends Controller
 
         foreach ([
             'who_we_are_eyebrow',
+            'who_we_are_eyebrow_tag',
             'who_we_are_heading',
             'who_we_are_heading_tag',
             'who_we_are_highlight_text',
@@ -66,6 +69,7 @@ class WhoWeAreController extends Controller
     {
         $defaults = [
             'who_we_are_eyebrow' => 'Who we are',
+            'who_we_are_eyebrow_tag' => 'span',
             'who_we_are_heading' => 'Built on craftsmanship since',
             'who_we_are_heading_tag' => 'h2',
             'who_we_are_highlight_text' => '1998',

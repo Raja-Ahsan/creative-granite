@@ -23,8 +23,9 @@
                 @method('PUT')
 
                 <x-admin.input label="Eyebrow" name="edge_profiles_eyebrow" :value="old('edge_profiles_eyebrow', $sectionValues['edge_profiles_eyebrow'])" />
+                <x-admin.heading-tag label="SEO Eyebrow Tag" name="edge_profiles_eyebrow_tag" :value="old('edge_profiles_eyebrow_tag', $sectionValues['edge_profiles_eyebrow_tag'] ?? 'span')" />
                 <x-admin.input label="Heading" name="edge_profiles_heading" :value="old('edge_profiles_heading', $sectionValues['edge_profiles_heading'])" />
-                <x-admin.heading-tag name="edge_profiles_heading_tag" :value="old('edge_profiles_heading_tag', $sectionValues['edge_profiles_heading_tag'] ?? 'h2')" />
+                <x-admin.heading-tag label="SEO Heading Tag" name="edge_profiles_heading_tag" :value="old('edge_profiles_heading_tag', $sectionValues['edge_profiles_heading_tag'] ?? 'h2')" />
                 <div>
                     <label class="block text-sm font-medium text-gray-700">Introduction</label>
                     <textarea name="edge_profiles_body" rows="5" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">{{ old('edge_profiles_body', $sectionValues['edge_profiles_body']) }}</textarea>

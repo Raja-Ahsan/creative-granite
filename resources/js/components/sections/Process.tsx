@@ -15,7 +15,9 @@ export function Process() {
         <Reveal>
           <div className="flex items-center gap-3 text-foreground/60">
             <span className="h-px w-12 bg-foreground/40" />
-            <span className="eyebrow">{section.eyebrow}</span>
+            <CmsHeading tag={section.eyebrowTag} fallback="span" className="eyebrow">
+              {section.eyebrow}
+            </CmsHeading>
           </div>
           <CmsHeading tag={section.headingTag} fallback="h2" className={`mt-6 max-w-3xl ${sectionHeadingLight}`}>
             {section.heading}

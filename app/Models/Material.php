@@ -29,6 +29,7 @@ class Material extends Model
         'why_choose_heading',
         'why_choose_heading_tag',
         'cta_eyebrow',
+        'cta_eyebrow_tag',
         'cta_heading',
         'cta_heading_tag',
         'cta_body',

@@ -52,6 +52,7 @@
                     :value="old('hero_intro_eyebrow', $sectionValues['hero_intro_eyebrow'])"
                     placeholder="Welcome to creative granite and design"
                 />
+                <x-admin.heading-tag label="SEO Eyebrow Tag" name="hero_intro_eyebrow_tag" :value="old('hero_intro_eyebrow_tag', $sectionValues['hero_intro_eyebrow_tag'] ?? 'span')" />
 
                 <x-admin.textarea
                     label="Main Heading"
@@ -60,7 +61,7 @@
                     :rows="2"
                     placeholder="Countertop Installation Salt Lake City, UT —&#10;Custom Stone for Inspired Spaces"
                 />
-                <x-admin.heading-tag name="hero_intro_heading_tag" :value="old('hero_intro_heading_tag', $sectionValues['hero_intro_heading_tag'] ?? 'h1')" />
+                <x-admin.heading-tag label="SEO Heading Tag" name="hero_intro_heading_tag" :value="old('hero_intro_heading_tag', $sectionValues['hero_intro_heading_tag'] ?? 'h1')" />
                 <p class="mt-1 text-xs text-ink-soft">Press Enter for a new line — each line shows separately on the homepage.</p>
 
                 <x-admin.textarea

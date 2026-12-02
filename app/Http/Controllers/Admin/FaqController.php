@@ -14,6 +14,7 @@ class FaqController extends Controller
 {
     private const SECTION_KEYS = [
         'faq_eyebrow',
+        'faq_eyebrow_tag',
         'faq_heading',
         'faq_heading_tag',
         'faq_subheading',
@@ -69,6 +70,7 @@ class FaqController extends Controller
     {
         $data = $request->validate([
             'faq_eyebrow' => ['nullable', 'string', 'max:120'],
+            'faq_eyebrow_tag' => HeadingTag::rule(),
             'faq_heading' => ['nullable', 'string', 'max:255'],
             'faq_heading_tag' => HeadingTag::rule(),
             'faq_subheading' => ['nullable', 'string', 'max:500'],
@@ -94,6 +96,7 @@ class FaqController extends Controller
     {
         $defaults = [
             'faq_eyebrow' => 'FAQ',
+            'faq_eyebrow_tag' => 'span',
             'faq_heading' => 'Frequently asked questions',
             'faq_heading_tag' => 'h2',
             'faq_subheading' => 'Answers to common questions about materials, timelines, and working with our team.',

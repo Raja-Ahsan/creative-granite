@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import { Footer, Header, InstagramSection } from "@/components/sections";
+import { CmsHeading } from "@/components/site/CmsHeading";
 import { Reveal } from "@/components/site/Reveal";
 import { useEstimateModal } from "@/contexts/EstimateModalContext";
 import { useSection, useSiteContent } from "@/contexts/SiteContentContext";
@@ -33,7 +34,9 @@ export function GalleryPage() {
             <Reveal>
               <div className="flex items-center gap-3 text-foreground/60">
                 <span className="h-px w-12 bg-foreground/40" />
-                <span className="eyebrow">{intro.eyebrow}</span>
+                <CmsHeading tag={intro.eyebrowTag} fallback="span" className="eyebrow">
+                  {intro.eyebrow}
+                </CmsHeading>
               </div>
               <h1 className={`mt-6 max-w-4xl ${sectionHeadingLight}`}>{intro.heading}</h1>
               {intro.body && <p className={`mt-8 max-w-2xl ${bodyCopyLight}`}>{intro.body}</p>}
@@ -85,7 +88,9 @@ export function GalleryPage() {
               <Reveal>
                 <div className="flex items-center gap-3 text-cream/50">
                   <span className="h-px w-12 bg-cream/30" />
-                  <span className="eyebrow text-cream/50">{featuredSection.eyebrow}</span>
+                  <CmsHeading tag={featuredSection.eyebrowTag} fallback="span" className="eyebrow text-cream/50">
+                    {featuredSection.eyebrow}
+                  </CmsHeading>
                 </div>
                 <h2 className="mt-6 max-w-3xl font-display text-[clamp(1.75rem,3.8vw,3.25rem)] uppercase leading-[0.95] tracking-[-0.02em] text-cream">
                   {featuredSection.heading}

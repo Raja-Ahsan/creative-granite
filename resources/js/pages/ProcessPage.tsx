@@ -1,4 +1,5 @@
 import { CTA, Footer, Header } from "@/components/sections";
+import { CmsHeading } from "@/components/site/CmsHeading";
 import { ProcessBanner } from "@/components/site/ProcessBanner";
 import { Reveal } from "@/components/site/Reveal";
 import { useSection, useSiteContent } from "@/contexts/SiteContentContext";
@@ -20,7 +21,9 @@ export function ProcessPage() {
             <Reveal>
               <div className="flex items-center gap-3 text-foreground/60">
                 <span className="h-px w-12 bg-foreground/40" />
-                <span className="eyebrow">{section.eyebrow}</span>
+                <CmsHeading tag={section.eyebrowTag} fallback="span" className="eyebrow">
+                  {section.eyebrow}
+                </CmsHeading>
               </div>
               <h1 className={`mt-6 max-w-4xl ${sectionHeadingLight}`}>{section.heading}</h1>
               {section.subheading && (

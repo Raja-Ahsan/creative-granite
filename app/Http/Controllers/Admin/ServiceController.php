@@ -20,6 +20,7 @@ class ServiceController extends Controller
 
     private const SECTION_KEYS = [
         'homepage_services_eyebrow',
+        'homepage_services_eyebrow_tag',
         'homepage_services_heading',
         'homepage_services_heading_tag',
     ];
@@ -37,6 +38,7 @@ class ServiceController extends Controller
     {
         $data = $request->validate([
             'homepage_services_eyebrow' => ['nullable', 'string', 'max:120'],
+            'homepage_services_eyebrow_tag' => HeadingTag::rule(),
             'homepage_services_heading' => ['nullable', 'string', 'max:300'],
             'homepage_services_heading_tag' => HeadingTag::rule(),
         ]);
@@ -59,6 +61,7 @@ class ServiceController extends Controller
     {
         $defaults = [
             'homepage_services_eyebrow' => 'Services',
+            'homepage_services_eyebrow_tag' => 'span',
             'homepage_services_heading' => 'Built for builders. Tailored for homes.',
             'homepage_services_heading_tag' => 'h2',
         ];

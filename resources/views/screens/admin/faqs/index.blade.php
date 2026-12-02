@@ -29,13 +29,14 @@
                         :value="old('faq_eyebrow', $sectionValues['faq_eyebrow'])"
                         placeholder="FAQ"
                     />
+                    <x-admin.heading-tag label="SEO Eyebrow Tag" name="faq_eyebrow_tag" :value="old('faq_eyebrow_tag', $sectionValues['faq_eyebrow_tag'] ?? 'span')" />
                     <x-admin.input
                         label="Main Heading"
                         name="faq_heading"
                         :value="old('faq_heading', $sectionValues['faq_heading'])"
                         placeholder="Frequently asked questions"
                     />
-                    <x-admin.heading-tag name="faq_heading_tag" :value="old('faq_heading_tag', $sectionValues['faq_heading_tag'] ?? 'h2')" />
+                    <x-admin.heading-tag label="SEO Heading Tag" name="faq_heading_tag" :value="old('faq_heading_tag', $sectionValues['faq_heading_tag'] ?? 'h2')" />
                 </div>
 
                 <x-admin.textarea

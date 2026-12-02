@@ -20,6 +20,7 @@
                     :value="old('cta_eyebrow', $values['cta_eyebrow'])"
                     placeholder="Final Call to Action"
                 />
+                <x-admin.heading-tag label="SEO Eyebrow Tag" name="cta_eyebrow_tag" :value="old('cta_eyebrow_tag', $values['cta_eyebrow_tag'] ?? 'span')" />
 
                 <x-admin.input
                     label="Heading"
@@ -27,7 +28,7 @@
                     :value="old('cta_heading', $values['cta_heading'])"
                     placeholder="Start your project"
                 />
-                <x-admin.heading-tag name="cta_heading_tag" :value="old('cta_heading_tag', $values['cta_heading_tag'] ?? 'h2')" />
+                <x-admin.heading-tag label="SEO Heading Tag" name="cta_heading_tag" :value="old('cta_heading_tag', $values['cta_heading_tag'] ?? 'h2')" />
 
                 <x-admin.textarea
                     label="Body"

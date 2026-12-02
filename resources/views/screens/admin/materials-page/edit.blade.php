@@ -16,8 +16,9 @@
                 </p>
 
                 <x-admin.input label="Eyebrow" name="materials_section_eyebrow" :value="old('materials_section_eyebrow', $values['materials_section_eyebrow'])" />
+                <x-admin.heading-tag label="SEO Eyebrow Tag" name="materials_section_eyebrow_tag" :value="old('materials_section_eyebrow_tag', $values['materials_section_eyebrow_tag'] ?? 'span')" />
                 <x-admin.input label="Heading" name="materials_section_heading" :value="old('materials_section_heading', $values['materials_section_heading'])" />
-                <x-admin.heading-tag name="materials_section_heading_tag" :value="old('materials_section_heading_tag', $values['materials_section_heading_tag'] ?? 'h2')" />
+                <x-admin.heading-tag label="SEO Heading Tag" name="materials_section_heading_tag" :value="old('materials_section_heading_tag', $values['materials_section_heading_tag'] ?? 'h2')" />
                 <div>
                     <label class="block text-sm font-medium text-gray-700">Subheading</label>
                     <p class="mt-1 text-xs text-gray-500">Homepage Materials intro text. Formatting is supported.</p>
@@ -29,8 +30,9 @@
                     <p class="mt-1 text-sm text-gray-500">Clickable material cards still come from Materials. This copy appears above those cards on /products.</p>
                 </div>
                 <x-admin.input label="Products Eyebrow" name="materials_products_eyebrow" :value="old('materials_products_eyebrow', $values['materials_products_eyebrow'])" />
+                <x-admin.heading-tag label="SEO Eyebrow Tag" name="materials_products_eyebrow_tag" :value="old('materials_products_eyebrow_tag', $values['materials_products_eyebrow_tag'] ?? 'span')" />
                 <x-admin.input label="Products Heading" name="materials_products_heading" :value="old('materials_products_heading', $values['materials_products_heading'])" />
-                <x-admin.heading-tag name="materials_products_heading_tag" :value="old('materials_products_heading_tag', $values['materials_products_heading_tag'] ?? 'h2')" />
+                <x-admin.heading-tag label="SEO Heading Tag" name="materials_products_heading_tag" :value="old('materials_products_heading_tag', $values['materials_products_heading_tag'] ?? 'h2')" />
                 <div>
                     <label class="block text-sm font-medium text-gray-700">Products Subheading</label>
                     <p class="mt-1 text-xs text-gray-500">Products page Materials intro text. Formatting is supported.</p>
@@ -42,8 +44,9 @@
                     <p class="mt-1 text-sm text-gray-500">Shown under the material cards on the homepage, and as the Additional Materials block on the Products page.</p>
                 </div>
                 <x-admin.input label="Eyebrow" name="materials_callout_eyebrow" :value="old('materials_callout_eyebrow', $values['materials_callout_eyebrow'])" />
+                <x-admin.heading-tag label="SEO Eyebrow Tag" name="materials_callout_eyebrow_tag" :value="old('materials_callout_eyebrow_tag', $values['materials_callout_eyebrow_tag'] ?? 'span')" />
                 <x-admin.input label="Heading" name="materials_callout_heading" :value="old('materials_callout_heading', $values['materials_callout_heading'])" />
-                <x-admin.heading-tag name="materials_callout_heading_tag" :value="old('materials_callout_heading_tag', $values['materials_callout_heading_tag'] ?? 'h2')" />
+                <x-admin.heading-tag label="SEO Heading Tag" name="materials_callout_heading_tag" :value="old('materials_callout_heading_tag', $values['materials_callout_heading_tag'] ?? 'h2')" />
                 <div>
                     <label class="block text-sm font-medium text-gray-700">Body</label>
                     <p class="mt-1 text-xs text-gray-500">Callout paragraph. Formatting is supported.</p>
@@ -59,8 +62,9 @@
                     <p class="mt-1 text-sm text-gray-500">Dark banner under Materials on the homepage and Products page (“Need help choosing?”).</p>
                 </div>
                 <x-admin.input label="Eyebrow" name="materials_help_eyebrow" :value="old('materials_help_eyebrow', $values['materials_help_eyebrow'])" placeholder="Need help choosing?" />
+                <x-admin.heading-tag label="SEO Eyebrow Tag" name="materials_help_eyebrow_tag" :value="old('materials_help_eyebrow_tag', $values['materials_help_eyebrow_tag'] ?? 'span')" />
                 <x-admin.input label="Heading" name="materials_help_heading" :value="old('materials_help_heading', $values['materials_help_heading'])" placeholder="Not sure which material is right for your project?" />
-                <x-admin.heading-tag name="materials_help_heading_tag" :value="old('materials_help_heading_tag', $values['materials_help_heading_tag'] ?? 'h2')" />
+                <x-admin.heading-tag label="SEO Heading Tag" name="materials_help_heading_tag" :value="old('materials_help_heading_tag', $values['materials_help_heading_tag'] ?? 'h2')" />
                 <div>
                     <label class="block text-sm font-medium text-gray-700">Body</label>
                     <p class="mt-1 text-xs text-gray-500">Main paragraph under the heading. Formatting is supported.</p>

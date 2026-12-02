@@ -19,6 +19,7 @@
                     :value="old('who_we_are_eyebrow', $values['who_we_are_eyebrow'])"
                     placeholder="Who we are"
                 />
+                <x-admin.heading-tag label="SEO Eyebrow Tag" name="who_we_are_eyebrow_tag" :value="old('who_we_are_eyebrow_tag', $values['who_we_are_eyebrow_tag'] ?? 'span')" />
 
                 <x-admin.input
                     label="Heading"
@@ -26,7 +27,7 @@
                     :value="old('who_we_are_heading', $values['who_we_are_heading'])"
                     placeholder="Built on craftsmanship since"
                 />
-                <x-admin.heading-tag name="who_we_are_heading_tag" :value="old('who_we_are_heading_tag', $values['who_we_are_heading_tag'] ?? 'h2')" />
+                <x-admin.heading-tag label="SEO Heading Tag" name="who_we_are_heading_tag" :value="old('who_we_are_heading_tag', $values['who_we_are_heading_tag'] ?? 'h2')" />
 
                 <x-admin.input
                     label="Year / Highlight"

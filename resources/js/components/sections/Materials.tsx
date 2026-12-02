@@ -40,6 +40,7 @@ export function Materials({
   const section = previewOnly
     ? {
         eyebrow: productsSection.eyebrow || "Materials",
+        eyebrowTag: productsSection.eyebrowTag,
         heading: productsSection.heading || "Explore Our Materials",
         headingTag: productsSection.headingTag,
         subheading:
@@ -82,6 +83,7 @@ export function Materials({
 
     return {
       eyebrow,
+      eyebrowTag: calloutSection.eyebrowTag,
       heading,
       headingTag: calloutSection.headingTag,
       body,
@@ -105,7 +107,9 @@ export function Materials({
         <Reveal>
           <div className="flex items-center gap-3 text-foreground/60">
             <span className="h-px w-12 bg-foreground/40" />
-            <span className="eyebrow">{section.eyebrow}</span>
+            <CmsHeading tag={section.eyebrowTag ?? homeSection.eyebrowTag} fallback="span" className="eyebrow">
+              {section.eyebrow}
+            </CmsHeading>
           </div>
           {section.heading && (
             <CmsHeading
@@ -186,7 +190,9 @@ export function Materials({
                   <div className="border-b border-cream/15 pb-10 md:pb-12">
                     <div className="flex items-center gap-3 text-cream/55">
                       <span className="h-px w-12 bg-cream/40" />
-                      <span className="eyebrow text-cream/55">{calloutContent.eyebrow}</span>
+                      <CmsHeading tag={calloutContent.eyebrowTag} fallback="span" className="eyebrow text-cream/55">
+                        {calloutContent.eyebrow}
+                      </CmsHeading>
                     </div>
                     <CmsHeading
                       tag={calloutContent.headingTag}
@@ -205,7 +211,11 @@ export function Materials({
                 )}
 
                 <div className={calloutContent ? "pt-10 md:pt-12" : ""}>
-                  {helpEyebrow && <p className="eyebrow text-cream/50">{helpEyebrow}</p>}
+                  {helpEyebrow && (
+                    <CmsHeading tag={helpSection.eyebrowTag} fallback="span" className="eyebrow text-cream/50">
+                      {helpEyebrow}
+                    </CmsHeading>
+                  )}
                   {helpHeading && (
                     <CmsHeading
                       tag={helpSection.headingTag}
@@ -274,7 +284,9 @@ export function Materials({
                   <div className="max-w-3xl">
                     <div className="flex items-center gap-3 text-foreground/60">
                       <span className="h-px w-12 bg-foreground/40" />
-                      <span className="eyebrow">{calloutContent.eyebrow}</span>
+                      <CmsHeading tag={calloutContent.eyebrowTag} fallback="span" className="eyebrow">
+                        {calloutContent.eyebrow}
+                      </CmsHeading>
                     </div>
                     <CmsHeading
                       tag={calloutContent.headingTag}

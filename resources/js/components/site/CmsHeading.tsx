@@ -1,6 +1,6 @@
 import type { ElementType, ReactNode } from "react";
 
-export type HeadingTagName = "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
+export type HeadingTagName = "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "span";
 
 type CmsHeadingProps = {
   tag?: string | null;
@@ -9,7 +9,7 @@ type CmsHeadingProps = {
   children: ReactNode;
 };
 
-const ALLOWED: HeadingTagName[] = ["h1", "h2", "h3", "h4", "h5", "h6"];
+const ALLOWED: HeadingTagName[] = ["h1", "h2", "h3", "h4", "h5", "h6", "span"];
 
 export function resolveHeadingTag(
   tag?: string | null,

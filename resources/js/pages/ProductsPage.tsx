@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { CTA, EdgeProfiles, Footer, Header, Materials } from "@/components/sections";
+import { CmsHeading } from "@/components/site/CmsHeading";
 import { Reveal } from "@/components/site/Reveal";
 import { useSection, useSiteContent } from "@/contexts/SiteContentContext";
 import { productDetailHref, useSiteRouter } from "@/router/SiteRouter";
@@ -264,7 +265,9 @@ export function ProductsPage() {
             <Reveal>
               <div className="flex items-center gap-3 text-foreground/60">
                 <span className="h-px w-12 bg-foreground/40" />
-                <span className="eyebrow">{section.eyebrow}</span>
+                <CmsHeading tag={section.eyebrowTag} fallback="span" className="eyebrow">
+                  {section.eyebrow}
+                </CmsHeading>
               </div>
               <div className="mt-6">
                 <h2 className={`max-w-4xl ${sectionHeadingLight}`}>{section.heading}</h2>

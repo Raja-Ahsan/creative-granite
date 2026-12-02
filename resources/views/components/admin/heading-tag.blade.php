@@ -1,12 +1,13 @@
 @props([
-    'label' => 'SEO Heading Tag',
+    'label' => 'SEO Tag',
     'name',
     'value' => 'h2',
+    'help' => 'Controls the HTML tag used for this text (SEO).',
 ])
 
 @php
     $options = \App\Support\HeadingTag::OPTIONS;
-    $selected = \App\Support\HeadingTag::normalize(old($name, $value), 'h2');
+    $selected = \App\Support\HeadingTag::normalize(old($name, $value), $value ?: 'h2');
 @endphp
 
 <div {{ $attributes->merge(['class' => 'mb-4']) }}>
@@ -20,5 +21,5 @@
             <option value="{{ $optValue }}" @selected($selected === $optValue)>{{ $optLabel }}</option>
         @endforeach
     </select>
-    <p class="mt-1 text-xs text-gray-500">Controls the HTML tag used for this heading (SEO).</p>
+    <p class="mt-1 text-xs text-gray-500">{{ $help }}</p>
 </div>

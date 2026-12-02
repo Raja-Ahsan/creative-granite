@@ -15,6 +15,7 @@ class ProcessStepController extends Controller
 {
     private const SECTION_KEYS = [
         'process_eyebrow',
+        'process_eyebrow_tag',
         'process_heading',
         'process_heading_tag',
         'process_subheading',
@@ -66,6 +67,7 @@ class ProcessStepController extends Controller
     {
         $data = $request->validate([
             'process_eyebrow' => ['nullable', 'string', 'max:120'],
+            'process_eyebrow_tag' => HeadingTag::rule(),
             'process_heading' => ['nullable', 'string', 'max:255'],
             'process_heading_tag' => HeadingTag::rule(),
             'process_subheading' => ['nullable', 'string', 'max:500'],
@@ -75,7 +77,7 @@ class ProcessStepController extends Controller
             'remove_process_bottom_banner' => ['sometimes', 'boolean'],
         ]);
 
-        foreach (['process_eyebrow', 'process_heading', 'process_heading_tag', 'process_subheading'] as $key) {
+        foreach (['process_eyebrow', 'process_eyebrow_tag', 'process_heading', 'process_heading_tag', 'process_subheading'] as $key) {
             $this->saveSetting($key, $data[$key] ?? '', 'string');
         }
 
@@ -104,6 +106,7 @@ class ProcessStepController extends Controller
     {
         $defaults = [
             'process_eyebrow' => 'Project timeline',
+            'process_eyebrow_tag' => 'span',
             'process_heading' => 'Four steps, no surprises.',
             'process_heading_tag' => 'h2',
             'process_subheading' => '',
