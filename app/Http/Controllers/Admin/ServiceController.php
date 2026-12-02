@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Service;
 use App\Models\SiteSetting;
 use App\Services\SiteContentService;
+use App\Support\HeadingTag;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -20,6 +21,7 @@ class ServiceController extends Controller
     private const SECTION_KEYS = [
         'homepage_services_eyebrow',
         'homepage_services_heading',
+        'homepage_services_heading_tag',
     ];
 
     public function index(): View
@@ -36,6 +38,7 @@ class ServiceController extends Controller
         $data = $request->validate([
             'homepage_services_eyebrow' => ['nullable', 'string', 'max:120'],
             'homepage_services_heading' => ['nullable', 'string', 'max:300'],
+            'homepage_services_heading_tag' => HeadingTag::rule(),
         ]);
 
         foreach (self::SECTION_KEYS as $key) {
@@ -57,6 +60,7 @@ class ServiceController extends Controller
         $defaults = [
             'homepage_services_eyebrow' => 'Services',
             'homepage_services_heading' => 'Built for builders. Tailored for homes.',
+            'homepage_services_heading_tag' => 'h2',
         ];
 
         $stored = SiteSetting::query()

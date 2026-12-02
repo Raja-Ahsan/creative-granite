@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\SiteSetting;
 use App\Services\SiteContentService;
+use App\Support\HeadingTag;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -14,6 +15,7 @@ class CtaPageController extends Controller
     private const KEYS = [
         'cta_eyebrow',
         'cta_heading',
+        'cta_heading_tag',
         'cta_body',
         'cta_button_label',
         'cta_button_url',
@@ -35,6 +37,7 @@ class CtaPageController extends Controller
         $data = $request->validate([
             'cta_eyebrow' => ['nullable', 'string', 'max:120'],
             'cta_heading' => ['nullable', 'string', 'max:255'],
+            'cta_heading_tag' => HeadingTag::rule(),
             'cta_body' => ['nullable', 'string', 'max:2000'],
             'cta_button_label' => ['nullable', 'string', 'max:120'],
             'cta_button_url' => ['nullable', 'string', 'max:500'],
@@ -70,6 +73,7 @@ class CtaPageController extends Controller
         return [
             'cta_eyebrow' => 'Final Call to Action',
             'cta_heading' => 'Start your project',
+            'cta_heading_tag' => 'h2',
             'cta_body' => "Whether you're building a custom home, planning a remodel, or managing a multifamily or commercial project, our team is here to help bring it to life.",
             'cta_button_label' => 'Get an Estimate',
             'cta_button_url' => '#estimate',

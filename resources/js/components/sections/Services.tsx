@@ -1,3 +1,4 @@
+import { CmsHeading } from "@/components/site/CmsHeading";
 import { Reveal } from "@/components/site/Reveal";
 import { useSection, useSiteContent } from "@/contexts/SiteContentContext";
 import { serviceSectionHref } from "@/utils/serviceAnchors";
@@ -18,7 +19,9 @@ export function Services() {
             <span className="eyebrow">{section.eyebrow || "Services"}</span>
           </div>
           {section.heading && (
-            <h2 className={`mt-6 max-w-4xl ${sectionHeadingDark}`}>{section.heading}</h2>
+            <CmsHeading tag={section.headingTag} fallback="h2" className={`mt-6 max-w-4xl ${sectionHeadingDark}`}>
+              {section.heading}
+            </CmsHeading>
           )}
         </Reveal>
 

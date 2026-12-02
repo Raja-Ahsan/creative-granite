@@ -1,3 +1,4 @@
+import { CmsHeading } from "@/components/site/CmsHeading";
 import { Reveal } from "@/components/site/Reveal";
 import { useSection, useSiteContent } from "@/contexts/SiteContentContext";
 import { bodyCopyLight, sectionHeadingLight } from "@/utils/typography";
@@ -23,7 +24,13 @@ export function EdgeProfiles() {
               <span className="eyebrow">{eyebrow}</span>
             </div>
           )}
-          <h2 className={`max-w-4xl ${eyebrow ? "mt-6" : ""} ${sectionHeadingLight}`}>{heading}</h2>
+          <CmsHeading
+            tag={section.headingTag}
+            fallback="h2"
+            className={`max-w-4xl ${eyebrow ? "mt-6" : ""} ${sectionHeadingLight}`}
+          >
+            {heading}
+          </CmsHeading>
           {section.body && (
             <p className={`mt-8 max-w-3xl ${bodyCopyLight}`}>{section.body}</p>
           )}

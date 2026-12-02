@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Admin\Concerns\HandlesImageUpload;
 use App\Http\Controllers\Controller;
 use App\Models\ServiceGuide;
+use App\Support\HeadingTag;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -192,6 +193,7 @@ class ServiceGuideController extends Controller
     {
         return $request->validate([
             'title' => ['required', 'string', 'max:255'],
+            'title_heading_tag' => HeadingTag::rule(),
             'slug' => [
                 'nullable',
                 'string',
@@ -205,10 +207,12 @@ class ServiceGuideController extends Controller
             'hero_image' => ['nullable', 'image', 'max:10240'],
             'process_eyebrow' => ['nullable', 'string', 'max:120'],
             'process_heading' => ['nullable', 'string', 'max:255'],
+            'process_heading_tag' => HeadingTag::rule(),
             'process_body' => ['nullable', 'string'],
             'process_image' => ['nullable', 'image', 'max:10240'],
             'work_eyebrow' => ['nullable', 'string', 'max:120'],
             'work_heading' => ['nullable', 'string', 'max:255'],
+            'work_heading_tag' => HeadingTag::rule(),
             'work_body' => ['nullable', 'string'],
             'work_image' => ['nullable', 'image', 'max:10240'],
             'additional_image' => ['nullable', 'image', 'max:10240'],
@@ -220,15 +224,20 @@ class ServiceGuideController extends Controller
             'remove_advantages_image' => ['sometimes', 'boolean'],
             'materials_eyebrow' => ['nullable', 'string', 'max:120'],
             'materials_heading' => ['nullable', 'string', 'max:255'],
+            'materials_heading_tag' => HeadingTag::rule(),
             'materials_intro' => ['nullable', 'string'],
             'additional_eyebrow' => ['nullable', 'string', 'max:120'],
             'additional_heading' => ['nullable', 'string', 'max:255'],
+            'additional_heading_tag' => HeadingTag::rule(),
             'additional_body' => ['nullable', 'string'],
             'additional_help_text' => ['nullable', 'string'],
             'advantages_heading' => ['nullable', 'string', 'max:255'],
+            'advantages_heading_tag' => HeadingTag::rule(),
             'advantages_body' => ['nullable', 'string'],
             'faq_heading' => ['nullable', 'string', 'max:255'],
+            'faq_heading_tag' => HeadingTag::rule(),
             'cta_heading' => ['nullable', 'string', 'max:255'],
+            'cta_heading_tag' => HeadingTag::rule(),
             'cta_body' => ['nullable', 'string'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
             'is_active' => ['nullable', 'boolean'],

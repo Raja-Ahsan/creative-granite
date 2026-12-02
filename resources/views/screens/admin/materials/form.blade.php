@@ -28,6 +28,7 @@
                         :value="$item->why_choose_heading"
                         placeholder="Leave blank to use “Why choose {material name}”"
                     />
+                    <x-admin.heading-tag name="why_choose_heading_tag" :value="old('why_choose_heading_tag', $item->why_choose_heading_tag ?? 'h2')" />
                     <div>
                         <label class="block text-sm font-medium text-gray-700">Bullet Points (one per line)</label>
                         <textarea
@@ -76,6 +77,7 @@
                     <p class="text-xs text-gray-500">Shown at the bottom of the material detail page. Leave blank to use site defaults.</p>
                     <x-admin.input label="Eyebrow" name="cta_eyebrow" :value="$item->cta_eyebrow" placeholder="Need help choosing?" />
                     <x-admin.input label="Heading" name="cta_heading" :value="$item->cta_heading" placeholder="Not sure which material is right for your project?" />
+                    <x-admin.heading-tag name="cta_heading_tag" :value="old('cta_heading_tag', $item->cta_heading_tag ?? 'h2')" />
                     <x-admin.textarea label="Body" name="cta_body" :value="$item->cta_body" :rows="4" />
                     <div class="grid gap-4 md:grid-cols-3">
                         <x-admin.input label="Primary Button Label" name="cta_primary_label" :value="$item->cta_primary_label" placeholder="Get an Estimate" />

@@ -1,4 +1,5 @@
 import { Footer, Header } from "@/components/sections";
+import { CmsHeading } from "@/components/site/CmsHeading";
 import { Reveal } from "@/components/site/Reveal";
 import { useEstimateModal } from "@/contexts/EstimateModalContext";
 import { useWarrantyModal } from "@/contexts/WarrantyModalContext";
@@ -28,7 +29,13 @@ export function ServicesPage() {
                 <span className="h-px w-12 bg-foreground/40" />
                 <span className="eyebrow">{servicesPage.eyebrow}</span>
               </div>
-              <h1 className={`mt-6 max-w-4xl ${sectionHeadingLight}`}>{servicesPage.heading}</h1>
+              <CmsHeading
+                tag={servicesPage.headingTag}
+                fallback="h1"
+                className={`mt-6 max-w-4xl ${sectionHeadingLight}`}
+              >
+                {servicesPage.heading}
+              </CmsHeading>
               <p className={`mt-8 max-w-2xl ${bodyCopyLight}`}>{servicesPage.body}</p>
             </Reveal>
           </div>
@@ -127,9 +134,13 @@ export function ServicesPage() {
                 </div>
                 <div className="col-span-12 md:col-span-10">
                   <p className="eyebrow text-cream/50">{repairs.eyebrow}</p>
-                  <h2 className="mt-4 max-w-3xl font-display text-[clamp(1.75rem,3.8vw,3.25rem)] uppercase leading-[0.95] tracking-[-0.02em] text-cream">
+                  <CmsHeading
+                    tag={repairs.headingTag}
+                    fallback="h2"
+                    className="mt-4 max-w-3xl font-display text-[clamp(1.75rem,3.8vw,3.25rem)] uppercase leading-[0.95] tracking-[-0.02em] text-cream"
+                  >
                     {repairs.heading}
-                  </h2>
+                  </CmsHeading>
                   <p className="mt-6 max-w-2xl text-base leading-relaxed text-cream/70 md:text-lg">{repairs.body}</p>
                 </div>
               </div>
@@ -230,7 +241,9 @@ export function ServicesPage() {
           <div className="pointer-events-none absolute inset-0 noise-overlay" />
           <div className="relative mx-auto max-w-[1400px] px-6 text-center md:px-10">
             <Reveal>
-              <h2 className={`mx-auto max-w-4xl ${sectionHeadingLight}`}>{cta.heading}</h2>
+              <CmsHeading tag={cta.headingTag} fallback="h2" className={`mx-auto max-w-4xl ${sectionHeadingLight}`}>
+                {cta.heading}
+              </CmsHeading>
               <p className={`mx-auto mt-8 max-w-[750px] text-lg ${bodyCopyLight}`}>{cta.body}</p>
               <div className="mt-12 flex justify-center">
                 <button

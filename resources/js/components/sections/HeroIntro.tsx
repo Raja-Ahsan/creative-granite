@@ -1,3 +1,4 @@
+import { CmsHeading } from "@/components/site/CmsHeading";
 import { Reveal } from "@/components/site/Reveal";
 import { SplitText } from "@/components/site/SplitText";
 import { useEstimateModal } from "@/contexts/EstimateModalContext";
@@ -32,7 +33,9 @@ export function HeroIntro({ overlay = false }: HeroIntroProps) {
         </div>
       </Reveal>
 
-      <h1
+      <CmsHeading
+        tag={section.headingTag}
+        fallback="h1"
         className={`mt-2 md:mt-3 ${overlay ? sectionHeadingDark : sectionHeadingLight} mx-auto max-w-full text-[clamp(1.05rem,2.2vw,2.1rem)] leading-[1.15] tracking-[-0.01em]`}
       >
         {(section.heading ?? "")
@@ -47,7 +50,7 @@ export function HeroIntro({ overlay = false }: HeroIntroProps) {
               <SplitText text={line} wrap dense />
             </span>
           ))}
-      </h1>
+      </CmsHeading>
 
       {section.subheading && (
         <Reveal delay={300} className={`mt-4 ${overlay ? bodyCopyDark : bodyCopyLight}`}>

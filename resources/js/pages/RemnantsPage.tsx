@@ -1,4 +1,5 @@
 import { Footer, Header } from "@/components/sections";
+import { CmsHeading } from "@/components/site/CmsHeading";
 import { Reveal } from "@/components/site/Reveal";
 import { useSection, useSiteContent } from "@/contexts/SiteContentContext";
 import { SiteLayout } from "@/layouts/SiteLayout";
@@ -105,7 +106,13 @@ export function RemnantsPage() {
                 <span className="eyebrow">{section.eyebrow || "Remnants"}</span>
                 <span className="h-px w-10 bg-foreground/35" />
               </div>
-              <h1 className={`mx-auto mt-5 max-w-4xl ${sectionHeadingLight}`}>{section.heading}</h1>
+              <CmsHeading
+                tag={section.headingTag}
+                fallback="h1"
+                className={`mx-auto mt-5 max-w-4xl ${sectionHeadingLight}`}
+              >
+                {section.heading}
+              </CmsHeading>
               {section.subheading && (
                 <p className={`mx-auto mt-5 max-w-2xl ${bodyCopyLight}`}>{section.subheading}</p>
               )}
@@ -135,9 +142,13 @@ export function RemnantsPage() {
             ) : (
               <Reveal>
                 <div className="mx-auto flex max-w-3xl flex-col items-center border border-foreground/10 bg-cream px-8 py-12 text-center md:px-14 md:py-14">
-                  <h2 className="max-w-2xl font-display text-3xl uppercase leading-[1.1] tracking-[-0.02em] text-[#2a2622] md:text-4xl">
+                  <CmsHeading
+                    tag={section.noteTag}
+                    fallback="h2"
+                    className="max-w-2xl font-display text-3xl uppercase leading-[1.1] tracking-[-0.02em] text-[#2a2622] md:text-4xl"
+                  >
                     {section.note || "Available Remnants — Coming Soon"}
-                  </h2>
+                  </CmsHeading>
                   {section.body && (
                     <p className="mx-auto mt-6 max-w-xl text-center text-sm font-light leading-relaxed text-[#2a2622]/75 md:text-base md:leading-7">
                       {section.body}

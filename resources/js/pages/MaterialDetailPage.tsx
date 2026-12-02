@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Footer, Header } from "@/components/sections";
+import { CmsHeading } from "@/components/site/CmsHeading";
 import { Reveal } from "@/components/site/Reveal";
 import { useSiteContent } from "@/contexts/SiteContentContext";
 import { SiteLayout } from "@/layouts/SiteLayout";
@@ -394,7 +395,9 @@ export function MaterialDetailPage() {
                 <Reveal className="lg:col-span-7">
                   <div className="flex items-center gap-3 text-foreground/60">
                     <span className="h-px w-12 bg-foreground/40" />
-                    <span className="eyebrow">{whyChooseHeading}</span>
+                    <CmsHeading tag={material.whyChooseHeadingTag} fallback="h2" className="eyebrow">
+                      {whyChooseHeading}
+                    </CmsHeading>
                   </div>
                   <ul className="mt-12">
                     {material.whyChoose?.map((point, index) => (
@@ -511,20 +514,27 @@ export function MaterialDetailPage() {
           <div className="pointer-events-none absolute inset-0 noise-overlay opacity-45" />
           <div className="relative mx-auto max-w-[1400px] px-6 text-center md:px-10">
             <Reveal>
-              <p className="eyebrow text-foreground/50">Ready when you are</p>
-              <h2 className="mt-5 font-display text-3xl uppercase tracking-[-0.02em] text-black md:text-5xl">
-                Start Your Project
-              </h2>
+              {material.ctaEyebrow && (
+                <p className="eyebrow text-foreground/50">{material.ctaEyebrow}</p>
+              )}
+              {!material.ctaEyebrow && <p className="eyebrow text-foreground/50">Ready when you are</p>}
+              <CmsHeading
+                tag={material.ctaHeadingTag}
+                fallback="h2"
+                className="mt-5 font-display text-3xl uppercase tracking-[-0.02em] text-black md:text-5xl"
+              >
+                {material.ctaHeading || "Start Your Project"}
+              </CmsHeading>
               <p className={`mx-auto mt-7 max-w-2xl ${bodyCopyLight}`}>
-                Share a few details about your space and our team will help you choose the right material, edge, and
-                finish for the way you live.
+                {material.ctaBody ||
+                  "Share a few details about your space and our team will help you choose the right material, edge, and finish for the way you live."}
               </p>
               <a
                 href="#estimate"
                 data-cursor="estimate"
                 className="btn-magnetic mt-10 inline-flex items-center gap-3 rounded-full border border-foreground bg-foreground px-8 py-4 text-xs font-medium tracking-[0.22em] text-cream"
               >
-                Start Your Project
+                {material.ctaPrimaryLabel || "Start Your Project"}
                 <span className="relative z-[2]" aria-hidden="true">
                   →
                 </span>

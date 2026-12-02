@@ -1,3 +1,4 @@
+import { CmsHeading } from "@/components/site/CmsHeading";
 import { ImageLightbox } from "@/components/site/ImageLightbox";
 import { Reveal } from "@/components/site/Reveal";
 import { useSection, useSiteContent } from "@/contexts/SiteContentContext";
@@ -39,13 +40,17 @@ export function Work() {
 
         <div className="mt-6 grid grid-cols-1 items-start gap-8 md:grid-cols-12 md:gap-10 lg:gap-14">
           <Reveal className="md:col-span-7">
-            <h2 className="max-w-3xl font-display uppercase leading-[0.95] tracking-[-0.02em] text-black text-[clamp(1.2rem,4.6vw,3.75rem)]">
+            <CmsHeading
+              tag={section.headingTag}
+              fallback="h2"
+              className="max-w-3xl font-display uppercase leading-[0.95] tracking-[-0.02em] text-black text-[clamp(1.2rem,4.6vw,3.75rem)]"
+            >
               {headingLines.map((line, index) => (
                 <span key={`${line}-${index}`} className="block">
                   {line}
                 </span>
               ))}
-            </h2>
+            </CmsHeading>
           </Reveal>
           {section.subheading && (
             <Reveal delay={200} className="md:col-span-5 md:pt-1">

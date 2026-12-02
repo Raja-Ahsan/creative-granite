@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\Concerns\HandlesImageUpload;
 use App\Http\Controllers\Controller;
 use App\Models\Remnant;
 use App\Models\SiteSetting;
+use App\Support\HeadingTag;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -18,12 +19,15 @@ class RemnantController extends Controller
 
     private const SECTION_KEYS = [
         'remnants_cta_heading',
+        'remnants_cta_heading_tag',
         'remnants_cta_body',
         'remnants_cta_button_label',
         'remnants_cta_button_url',
         'remnants_page_heading',
+        'remnants_page_heading_tag',
         'remnants_page_subheading',
         'remnants_coming_soon_heading',
+        'remnants_coming_soon_heading_tag',
         'remnants_coming_soon_body',
     ];
 
@@ -83,12 +87,15 @@ class RemnantController extends Controller
     {
         $data = $request->validate([
             'remnants_cta_heading' => ['nullable', 'string', 'max:255'],
+            'remnants_cta_heading_tag' => HeadingTag::rule(),
             'remnants_cta_body' => ['nullable', 'string', 'max:5000'],
             'remnants_cta_button_label' => ['nullable', 'string', 'max:120'],
             'remnants_cta_button_url' => ['nullable', 'string', 'max:500'],
             'remnants_page_heading' => ['nullable', 'string', 'max:255'],
+            'remnants_page_heading_tag' => HeadingTag::rule(),
             'remnants_page_subheading' => ['nullable', 'string', 'max:5000'],
             'remnants_coming_soon_heading' => ['nullable', 'string', 'max:255'],
+            'remnants_coming_soon_heading_tag' => HeadingTag::rule(),
             'remnants_coming_soon_body' => ['nullable', 'string', 'max:5000'],
         ]);
 
@@ -179,12 +186,15 @@ class RemnantController extends Controller
     {
         $defaults = [
             'remnants_cta_heading' => 'Explore Available Remnants',
+            'remnants_cta_heading_tag' => 'h2',
             'remnants_cta_body' => 'Looking for a beautiful stone for a smaller project? Explore our available remnants and find the perfect piece for your project.',
             'remnants_cta_button_label' => 'Explore Remnants',
             'remnants_cta_button_url' => '/remnants',
             'remnants_page_heading' => 'Available Remnants',
+            'remnants_page_heading_tag' => 'h1',
             'remnants_page_subheading' => 'Explore our selection of available stone remnants for smaller projects and custom applications.',
             'remnants_coming_soon_heading' => 'Available Remnants — Coming Soon',
+            'remnants_coming_soon_heading_tag' => 'h2',
             'remnants_coming_soon_body' => "We're currently organizing our remnant inventory and photography. Please check back soon to explore available pieces.",
         ];
 

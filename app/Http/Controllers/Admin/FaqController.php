@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Faq;
 use App\Models\SiteSetting;
+use App\Support\HeadingTag;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -14,6 +15,7 @@ class FaqController extends Controller
     private const SECTION_KEYS = [
         'faq_eyebrow',
         'faq_heading',
+        'faq_heading_tag',
         'faq_subheading',
     ];
 
@@ -68,6 +70,7 @@ class FaqController extends Controller
         $data = $request->validate([
             'faq_eyebrow' => ['nullable', 'string', 'max:120'],
             'faq_heading' => ['nullable', 'string', 'max:255'],
+            'faq_heading_tag' => HeadingTag::rule(),
             'faq_subheading' => ['nullable', 'string', 'max:500'],
         ]);
 
@@ -92,6 +95,7 @@ class FaqController extends Controller
         $defaults = [
             'faq_eyebrow' => 'FAQ',
             'faq_heading' => 'Frequently asked questions',
+            'faq_heading_tag' => 'h2',
             'faq_subheading' => 'Answers to common questions about materials, timelines, and working with our team.',
         ];
 

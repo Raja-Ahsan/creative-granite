@@ -60,6 +60,7 @@
                     :rows="2"
                     placeholder="Countertop Installation Salt Lake City, UT —&#10;Custom Stone for Inspired Spaces"
                 />
+                <x-admin.heading-tag name="hero_intro_heading_tag" :value="old('hero_intro_heading_tag', $sectionValues['hero_intro_heading_tag'] ?? 'h1')" />
                 <p class="mt-1 text-xs text-ink-soft">Press Enter for a new line — each line shows separately on the homepage.</p>
 
                 <x-admin.textarea

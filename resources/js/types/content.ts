@@ -19,12 +19,14 @@ export type Material = {
   intro?: string | null;
   whyChoose?: string[];
   whyChooseHeading?: string | null;
+  whyChooseHeadingTag?: string | null;
   whatToKnow?: string | null;
   bestFor?: string | null;
   careGuideUrl?: string | null;
   careGuideLabel?: string | null;
   ctaEyebrow?: string | null;
   ctaHeading?: string | null;
+  ctaHeadingTag?: string | null;
   ctaBody?: string | null;
   ctaPrimaryLabel?: string | null;
   ctaSecondaryLabel?: string | null;
@@ -108,6 +110,7 @@ export type ServicePageSection = {
 export type ServicesPageContent = {
   eyebrow: string;
   heading: string;
+  headingTag?: string | null;
   body: string;
   heroImage: string;
   sections: ServicePageSection[];
@@ -115,6 +118,7 @@ export type ServicesPageContent = {
     number: string;
     eyebrow: string;
     heading: string;
+    headingTag?: string | null;
     body: string;
     image: string;
     warrantyTitle: string;
@@ -128,6 +132,7 @@ export type ServicesPageContent = {
   };
   cta: {
     heading: string;
+    headingTag?: string | null;
     body: string;
     button: string;
   };
@@ -162,9 +167,11 @@ export type SiteSettings = {
 export type SectionContent = {
   eyebrow?: string | null;
   heading?: string | null;
+  headingTag?: string | null;
   subheading?: string | null;
   body?: string | null;
   note?: string | null;
+  noteTag?: string | null;
   highlightText?: string | null;
   image?: string | null;
   secondaryImage?: string | null;
