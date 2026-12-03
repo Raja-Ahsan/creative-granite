@@ -81,9 +81,8 @@ class MaterialsPageController extends Controller
         ]);
 
         foreach (self::KEYS as $key) {
-            if (array_key_exists($key, $data)) {
-                $this->saveSetting($key, (string) ($data[$key] ?? ''));
-            }
+            // Always persist, including empty strings, so cleared eyebrow/heading stay blank on the site.
+            $this->saveSetting($key, (string) ($data[$key] ?? ''));
         }
 
         SiteContentService::clearCache();

@@ -2,6 +2,7 @@ import { CmsHeading } from "@/components/site/CmsHeading";
 import { Reveal } from "@/components/site/Reveal";
 import { PhotoMasonryCollage } from "@/components/site/PhotoMasonryCollage";
 import { useSection, useSiteContent } from "@/contexts/SiteContentContext";
+import { cmsText } from "@/utils/cmsText";
 import { sectionHeadingLight } from "@/utils/typography";
 import { useMemo } from "react";
 
@@ -9,6 +10,8 @@ export function InstagramSection() {
   const { instagramPosts, settings } = useSiteContent();
   const section = useSection("instagram");
   const instagramUrl = settings.instagramUrl || "#";
+  const eyebrow = cmsText(section.eyebrow);
+  const heading = cmsText(section.heading);
 
   const images = useMemo(
     () =>
@@ -27,15 +30,19 @@ export function InstagramSection() {
       <div className="mx-auto max-w-[1400px] px-6 md:px-10">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <Reveal>
-            <div className="flex items-center gap-3 text-foreground/60">
-              <span className="h-px w-12 bg-foreground/40" />
-              <CmsHeading tag={section.eyebrowTag} fallback="span" className="eyebrow">
-                {section.eyebrow}
+            {eyebrow && (
+              <div className="flex items-center gap-3 text-foreground/60">
+                <span className="h-px w-12 bg-foreground/40" />
+                <CmsHeading tag={section.eyebrowTag} fallback="span" className="eyebrow">
+                  {eyebrow}
+                </CmsHeading>
+              </div>
+            )}
+            {heading && (
+              <CmsHeading tag={section.headingTag} fallback="h2" className={`mt-6 max-w-3xl ${sectionHeadingLight}`}>
+                {heading}
               </CmsHeading>
-            </div>
-            <CmsHeading tag={section.headingTag} fallback="h2" className={`mt-6 max-w-3xl ${sectionHeadingLight}`}>
-              {section.heading}
-            </CmsHeading>
+            )}
           </Reveal>
         </div>
 

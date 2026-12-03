@@ -3,6 +3,7 @@ import { Reveal } from "@/components/site/Reveal";
 import { SplitText } from "@/components/site/SplitText";
 import { useEstimateModal } from "@/contexts/EstimateModalContext";
 import { useSection } from "@/contexts/SiteContentContext";
+import { cmsText } from "@/utils/cmsText";
 import { bodyCopyDark, bodyCopyLight, sectionHeadingDark, sectionHeadingLight } from "@/utils/typography";
 
 type HeroIntroProps = {
@@ -16,6 +17,10 @@ export function HeroIntro({ overlay = false }: HeroIntroProps) {
   const buttonLabel = section.buttonLabel || "Get an Estimate";
   const buttonUrl = section.buttonUrl || "#estimate";
   const isEstimate = buttonUrl === "#estimate" || buttonUrl.endsWith("#estimate");
+  const headingLines = cmsText(section.heading)
+    .split(/\n+/)
+    .map((line) => line.trim())
+    .filter(Boolean);
 
   const buttonClass = overlay
     ? "btn-magnetic btn-magnetic-inverse inline-flex items-center gap-3 rounded-full border border-cream px-8 py-4 text-xs font-medium tracking-[0.2em] text-cream md:px-10 md:py-5"
@@ -33,16 +38,13 @@ export function HeroIntro({ overlay = false }: HeroIntroProps) {
         </div>
       </Reveal>
 
-      <CmsHeading
-        tag={section.headingTag}
-        fallback="h1"
-        className={`mt-2 md:mt-3 ${overlay ? sectionHeadingDark : sectionHeadingLight} mx-auto max-w-full text-[clamp(1.05rem,2.2vw,2.1rem)] leading-[1.15] tracking-[-0.01em]`}
-      >
-        {(section.heading ?? "")
-          .split(/\n+/)
-          .map((line) => line.trim())
-          .filter(Boolean)
-          .map((line, index) => (
+      {headingLines.length > 0 && (
+        <CmsHeading
+          tag={section.headingTag}
+          fallback="h1"
+          className={`mt-2 md:mt-3 ${overlay ? sectionHeadingDark : sectionHeadingLight} mx-auto max-w-full text-[clamp(1.05rem,2.2vw,2.1rem)] leading-[1.15] tracking-[-0.01em]`}
+        >
+          {headingLines.map((line, index) => (
             <span
               key={`${line}-${index}`}
               className="block px-1 [&>span]:!overflow-visible md:whitespace-nowrap"
@@ -50,7 +52,8 @@ export function HeroIntro({ overlay = false }: HeroIntroProps) {
               <SplitText text={line} wrap dense />
             </span>
           ))}
-      </CmsHeading>
+        </CmsHeading>
+      )}
 
       {section.subheading && (
         <Reveal delay={300} className={`mt-4 ${overlay ? bodyCopyDark : bodyCopyLight}`}>

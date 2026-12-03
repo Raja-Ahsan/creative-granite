@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { CmsHeading } from "@/components/site/CmsHeading";
 import { Reveal } from "@/components/site/Reveal";
 import { useSection, useSiteContent } from "@/contexts/SiteContentContext";
+import { cmsText } from "@/utils/cmsText";
 
 export function Testimonial() {
   const { testimonials } = useSiteContent();
@@ -29,6 +30,7 @@ export function Testimonial() {
   if (!total) return null;
 
   const cur = testimonials[i];
+  const heading = cmsText(section.heading);
 
   return (
     <section className="testimonial-section relative overflow-hidden py-20 md:py-28">
@@ -42,13 +44,15 @@ export function Testimonial() {
                 <span className="text-[11px] font-light tracking-[0.18em]">Google reviews</span>
               </div>
 
-              <CmsHeading
-                tag={section.headingTag}
-                fallback="h2"
-                className="testimonial-heading mt-6 max-w-[14ch] text-[clamp(2rem,4vw,3.25rem)] font-normal uppercase leading-[0.95] tracking-[-0.02em] text-cream"
-              >
-                {section.heading || "Trusted across Utah"}
-              </CmsHeading>
+              {heading && (
+                <CmsHeading
+                  tag={section.headingTag}
+                  fallback="h2"
+                  className="testimonial-heading mt-6 max-w-[14ch] text-[clamp(2rem,4vw,3.25rem)] font-normal uppercase leading-[0.95] tracking-[-0.02em] text-cream"
+                >
+                  {heading}
+                </CmsHeading>
+              )}
 
               <p className="mt-6 max-w-xs text-sm font-light leading-relaxed tracking-[0.04em] text-cream/60">
                 Real feedback from homeowners, builders, and designers across Utah.

@@ -6,6 +6,7 @@ import { useWarrantyModal } from "@/contexts/WarrantyModalContext";
 import { useSiteContent } from "@/contexts/SiteContentContext";
 import { SiteLayout } from "@/layouts/SiteLayout";
 import { serviceSectionId } from "@/utils/serviceAnchors";
+import { cmsText } from "@/utils/cmsText";
 import { bodyCopyLight, sectionHeadingLight } from "@/utils/typography";
 
 export function ServicesPage() {
@@ -14,6 +15,11 @@ export function ServicesPage() {
   const { servicesPage } = useSiteContent();
   const { repairs, cta } = servicesPage;
   const isSingleRepairsCard = repairs.showWarrantyCard !== repairs.showRepairsCard;
+  const pageEyebrow = cmsText(servicesPage.eyebrow);
+  const pageHeading = cmsText(servicesPage.heading);
+  const repairsEyebrow = cmsText(repairs.eyebrow);
+  const repairsHeading = cmsText(repairs.heading);
+  const ctaHeading = cmsText(cta.heading);
 
   return (
     <SiteLayout>
@@ -25,19 +31,23 @@ export function ServicesPage() {
           <div className="pointer-events-none absolute inset-0 noise-overlay opacity-60" />
           <div className="relative mx-auto max-w-[1400px] px-6 md:px-10">
             <Reveal>
-              <div className="flex items-center gap-3 text-foreground/60">
-                <span className="h-px w-12 bg-foreground/40" />
-                <CmsHeading tag={servicesPage.eyebrowTag} fallback="span" className="eyebrow">
-                  {servicesPage.eyebrow}
+              {pageEyebrow && (
+                <div className="flex items-center gap-3 text-foreground/60">
+                  <span className="h-px w-12 bg-foreground/40" />
+                  <CmsHeading tag={servicesPage.eyebrowTag} fallback="span" className="eyebrow">
+                    {pageEyebrow}
+                  </CmsHeading>
+                </div>
+              )}
+              {pageHeading && (
+                <CmsHeading
+                  tag={servicesPage.headingTag}
+                  fallback="h1"
+                  className={`mt-6 max-w-4xl ${sectionHeadingLight}`}
+                >
+                  {pageHeading}
                 </CmsHeading>
-              </div>
-              <CmsHeading
-                tag={servicesPage.headingTag}
-                fallback="h1"
-                className={`mt-6 max-w-4xl ${sectionHeadingLight}`}
-              >
-                {servicesPage.heading}
-              </CmsHeading>
+              )}
               <p className={`mt-8 max-w-2xl ${bodyCopyLight}`}>{servicesPage.body}</p>
             </Reveal>
           </div>
@@ -46,7 +56,7 @@ export function ServicesPage() {
             <div className="aspect-[16/9] w-full overflow-hidden bg-bone md:aspect-[21/9]">
               <img
                 src={servicesPage.heroImage}
-                alt={servicesPage.heading}
+                alt={pageHeading || "Services"}
                 className="h-full w-full object-cover"
                 fetchPriority="high"
                 decoding="async"
@@ -135,16 +145,20 @@ export function ServicesPage() {
                   <span className="font-mono text-sm tracking-[0.16em] text-cream/45">{repairs.number}</span>
                 </div>
                 <div className="col-span-12 md:col-span-10">
-                  <CmsHeading tag={repairs.eyebrowTag} fallback="span" className="eyebrow text-cream/50">
-                    {repairs.eyebrow}
-                  </CmsHeading>
-                  <CmsHeading
-                    tag={repairs.headingTag}
-                    fallback="h2"
-                    className="mt-4 max-w-3xl font-display text-[clamp(1.75rem,3.8vw,3.25rem)] uppercase leading-[0.95] tracking-[-0.02em] text-cream"
-                  >
-                    {repairs.heading}
-                  </CmsHeading>
+                  {repairsEyebrow && (
+                    <CmsHeading tag={repairs.eyebrowTag} fallback="span" className="eyebrow text-cream/50">
+                      {repairsEyebrow}
+                    </CmsHeading>
+                  )}
+                  {repairsHeading && (
+                    <CmsHeading
+                      tag={repairs.headingTag}
+                      fallback="h2"
+                      className="mt-4 max-w-3xl font-display text-[clamp(1.75rem,3.8vw,3.25rem)] uppercase leading-[0.95] tracking-[-0.02em] text-cream"
+                    >
+                      {repairsHeading}
+                    </CmsHeading>
+                  )}
                   <p className="mt-6 max-w-2xl text-base leading-relaxed text-cream/70 md:text-lg">{repairs.body}</p>
                 </div>
               </div>
@@ -154,7 +168,7 @@ export function ServicesPage() {
               <div className="aspect-[16/10] w-full overflow-hidden bg-bone md:aspect-[21/9]">
                 <img
                   src={repairs.image}
-                  alt={repairs.heading}
+                  alt={repairsHeading || "Repairs and warranty"}
                   className="h-full w-full object-cover"
                   loading="lazy"
                   decoding="async"
@@ -245,9 +259,11 @@ export function ServicesPage() {
           <div className="pointer-events-none absolute inset-0 noise-overlay" />
           <div className="relative mx-auto max-w-[1400px] px-6 text-center md:px-10">
             <Reveal>
-              <CmsHeading tag={cta.headingTag} fallback="h2" className={`mx-auto max-w-4xl ${sectionHeadingLight}`}>
-                {cta.heading}
-              </CmsHeading>
+              {ctaHeading && (
+                <CmsHeading tag={cta.headingTag} fallback="h2" className={`mx-auto max-w-4xl ${sectionHeadingLight}`}>
+                  {ctaHeading}
+                </CmsHeading>
+              )}
               <p className={`mx-auto mt-8 max-w-[750px] text-lg ${bodyCopyLight}`}>{cta.body}</p>
               <div className="mt-12 flex justify-center">
                 <button

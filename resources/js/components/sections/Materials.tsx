@@ -5,6 +5,7 @@ import { RichHtml } from "@/components/site/RichHtml";
 import { useSection, useSiteContent } from "@/contexts/SiteContentContext";
 import { materialDetailHref } from "@/router/SiteRouter";
 import { cn } from "@/utils/cn";
+import { cmsText } from "@/utils/cmsText";
 import { bodyCopyLight, sectionHeadingLight } from "@/utils/typography";
 
 export function Materials({
@@ -26,8 +27,8 @@ export function Materials({
   const remnantsCta = useSection("remnants-cta");
   const [active, setActive] = useState(0);
 
-  const helpEyebrow = helpSection.eyebrow || "Need help choosing?";
-  const helpHeading = helpSection.heading || "Not sure which material is right for your project?";
+  const helpEyebrow = cmsText(helpSection.eyebrow);
+  const helpHeading = cmsText(helpSection.heading);
   const helpBody =
     helpSection.body ||
     "The right surface depends on more than appearance. How the space will be used, maintenance expectations, application, design direction, and the characteristics of the individual material all matter. Our team can help you explore your options, understand the differences, and select a surface that works beautifully for your project.";
@@ -39,16 +40,20 @@ export function Materials({
 
   const section = previewOnly
     ? {
-        eyebrow: productsSection.eyebrow || "Materials",
+        eyebrow: cmsText(productsSection.eyebrow),
         eyebrowTag: productsSection.eyebrowTag,
-        heading: productsSection.heading || "Explore Our Materials",
+        heading: cmsText(productsSection.heading),
         headingTag: productsSection.headingTag,
         subheading:
           productsSection.subheading ||
           homeSection.subheading ||
           "Explore our most requested natural and engineered surfaces.",
       }
-    : homeSection;
+    : {
+        ...homeSection,
+        eyebrow: cmsText(homeSection.eyebrow),
+        heading: cmsText(homeSection.heading),
+      };
 
   const { primaryMaterials, materialCallout } = useMemo(() => {
     const ordered = [...materials].sort((a, b) => {
@@ -65,21 +70,16 @@ export function Materials({
   }, [materials]);
 
   const calloutContent = useMemo(() => {
-    const eyebrow =
-      calloutSection.eyebrow || materialCallout?.name || "Additional Materials";
-    const heading =
-      calloutSection.heading ||
-      materialCallout?.tagline ||
-      "Beyond the Core Collection";
+    const eyebrow = cmsText(calloutSection.eyebrow);
+    const heading = cmsText(calloutSection.heading);
     const body =
-      calloutSection.body ||
-      materialCallout?.intro ||
-      materialCallout?.desc ||
-      "";
-    const buttonLabel = calloutSection.buttonLabel || "Contact Us";
+      cmsText(calloutSection.body) ||
+      cmsText(materialCallout?.intro) ||
+      cmsText(materialCallout?.desc);
+    const buttonLabel = cmsText(calloutSection.buttonLabel) || "Contact Us";
     const buttonUrl = calloutSection.buttonUrl || "/contact";
 
-    if (!heading && !body) return null;
+    if (!eyebrow && !heading && !body && !cmsText(calloutSection.buttonLabel)) return null;
 
     return {
       eyebrow,
@@ -105,12 +105,14 @@ export function Materials({
     >
       <div className="mx-auto max-w-[1400px] px-6 md:px-10">
         <Reveal>
-          <div className="flex items-center gap-3 text-foreground/60">
-            <span className="h-px w-12 bg-foreground/40" />
-            <CmsHeading tag={section.eyebrowTag ?? homeSection.eyebrowTag} fallback="span" className="eyebrow">
-              {section.eyebrow}
-            </CmsHeading>
-          </div>
+          {section.eyebrow && (
+            <div className="flex items-center gap-3 text-foreground/60">
+              <span className="h-px w-12 bg-foreground/40" />
+              <CmsHeading tag={section.eyebrowTag ?? homeSection.eyebrowTag} fallback="span" className="eyebrow">
+                {section.eyebrow}
+              </CmsHeading>
+            </div>
+          )}
           {section.heading && (
             <CmsHeading
               tag={section.headingTag}
@@ -188,19 +190,23 @@ export function Materials({
               <div className="relative mx-auto max-w-[1400px] px-6 py-16 md:px-10 md:py-24">
                 {calloutContent && (
                   <div className="border-b border-cream/15 pb-10 md:pb-12">
-                    <div className="flex items-center gap-3 text-cream/55">
-                      <span className="h-px w-12 bg-cream/40" />
-                      <CmsHeading tag={calloutContent.eyebrowTag} fallback="span" className="eyebrow text-cream/55">
-                        {calloutContent.eyebrow}
+                    {calloutContent.eyebrow && (
+                      <div className="flex items-center gap-3 text-cream/55">
+                        <span className="h-px w-12 bg-cream/40" />
+                        <CmsHeading tag={calloutContent.eyebrowTag} fallback="span" className="eyebrow text-cream/55">
+                          {calloutContent.eyebrow}
+                        </CmsHeading>
+                      </div>
+                    )}
+                    {calloutContent.heading && (
+                      <CmsHeading
+                        tag={calloutContent.headingTag}
+                        fallback="h3"
+                        className="mt-5 font-display text-3xl uppercase tracking-[-0.02em] text-cream md:text-5xl"
+                      >
+                        {calloutContent.heading}
                       </CmsHeading>
-                    </div>
-                    <CmsHeading
-                      tag={calloutContent.headingTag}
-                      fallback="h3"
-                      className="mt-5 font-display text-3xl uppercase tracking-[-0.02em] text-cream md:text-5xl"
-                    >
-                      {calloutContent.heading}
-                    </CmsHeading>
+                    )}
                     {calloutContent.body && (
                       <RichHtml
                         html={calloutContent.body}
@@ -282,19 +288,23 @@ export function Materials({
               <div className="rounded-sm border border-foreground/10 bg-cream px-8 py-10 md:px-12 md:py-12">
                 <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
                   <div className="max-w-3xl">
-                    <div className="flex items-center gap-3 text-foreground/60">
-                      <span className="h-px w-12 bg-foreground/40" />
-                      <CmsHeading tag={calloutContent.eyebrowTag} fallback="span" className="eyebrow">
-                        {calloutContent.eyebrow}
+                    {calloutContent.eyebrow && (
+                      <div className="flex items-center gap-3 text-foreground/60">
+                        <span className="h-px w-12 bg-foreground/40" />
+                        <CmsHeading tag={calloutContent.eyebrowTag} fallback="span" className="eyebrow">
+                          {calloutContent.eyebrow}
+                        </CmsHeading>
+                      </div>
+                    )}
+                    {calloutContent.heading && (
+                      <CmsHeading
+                        tag={calloutContent.headingTag}
+                        fallback="h3"
+                        className="mt-5 font-display text-3xl uppercase tracking-[-0.02em] text-black md:text-4xl"
+                      >
+                        {calloutContent.heading}
                       </CmsHeading>
-                    </div>
-                    <CmsHeading
-                      tag={calloutContent.headingTag}
-                      fallback="h3"
-                      className="mt-5 font-display text-3xl uppercase tracking-[-0.02em] text-black md:text-4xl"
-                    >
-                      {calloutContent.heading}
-                    </CmsHeading>
+                    )}
                     {calloutContent.body && (
                       <RichHtml html={calloutContent.body} className={`mt-5 ${bodyCopyLight}`} />
                     )}

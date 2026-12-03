@@ -2,6 +2,7 @@ import { CmsHeading } from "@/components/site/CmsHeading";
 import { ImageLightbox } from "@/components/site/ImageLightbox";
 import { Reveal } from "@/components/site/Reveal";
 import { useSection, useSiteContent } from "@/contexts/SiteContentContext";
+import { cmsText } from "@/utils/cmsText";
 import { bodyCopyLight } from "@/utils/typography";
 import { useMemo, useState } from "react";
 
@@ -19,9 +20,10 @@ export function Work() {
   const homeGallery = useMemo(() => featuredWork.slice(0, 5), [featuredWork]);
 
   // Keep each sentence on its own line (break after ".") on mobile and desktop.
+  const eyebrow = cmsText(section.eyebrow);
   const headingLines = useMemo(
     () =>
-      (section.heading ?? "")
+      cmsText(section.heading)
         .split(/(?<=\.)\s+/)
         .map((line) => line.trim())
         .filter(Boolean),
@@ -31,28 +33,32 @@ export function Work() {
   return (
     <section id="work" className="relative py-28 md:py-40">
       <div className="mx-auto max-w-[1400px] px-6 md:px-10">
-        <Reveal>
-          <div className="flex items-center gap-3 text-foreground/60">
-            <span className="h-px w-12 bg-foreground/40" />
-            <CmsHeading tag={section.eyebrowTag} fallback="span" className="eyebrow">
-              {section.eyebrow}
-            </CmsHeading>
-          </div>
-        </Reveal>
+        {eyebrow && (
+          <Reveal>
+            <div className="flex items-center gap-3 text-foreground/60">
+              <span className="h-px w-12 bg-foreground/40" />
+              <CmsHeading tag={section.eyebrowTag} fallback="span" className="eyebrow">
+                {eyebrow}
+              </CmsHeading>
+            </div>
+          </Reveal>
+        )}
 
-        <div className="mt-6 grid grid-cols-1 items-start gap-8 md:grid-cols-12 md:gap-10 lg:gap-14">
+        <div className={`grid grid-cols-1 items-start gap-8 md:grid-cols-12 md:gap-10 lg:gap-14 ${eyebrow ? "mt-6" : ""}`}>
           <Reveal className="md:col-span-7">
-            <CmsHeading
-              tag={section.headingTag}
-              fallback="h2"
-              className="max-w-3xl font-display uppercase leading-[0.95] tracking-[-0.02em] text-black text-[clamp(1.2rem,4.6vw,3.75rem)]"
-            >
-              {headingLines.map((line, index) => (
-                <span key={`${line}-${index}`} className="block">
-                  {line}
-                </span>
-              ))}
-            </CmsHeading>
+            {headingLines.length > 0 && (
+              <CmsHeading
+                tag={section.headingTag}
+                fallback="h2"
+                className="max-w-3xl font-display uppercase leading-[0.95] tracking-[-0.02em] text-black text-[clamp(1.2rem,4.6vw,3.75rem)]"
+              >
+                {headingLines.map((line, index) => (
+                  <span key={`${line}-${index}`} className="block">
+                    {line}
+                  </span>
+                ))}
+              </CmsHeading>
+            )}
           </Reveal>
           {section.subheading && (
             <Reveal delay={200} className="md:col-span-5 md:pt-1">

@@ -38,9 +38,8 @@ class ProductsPageController extends Controller
         ]);
 
         foreach (self::KEYS as $key) {
-            if (array_key_exists($key, $data)) {
-                $this->saveSetting($key, (string) ($data[$key] ?? ''));
-            }
+            // Always persist, including empty strings, so cleared eyebrow/heading stay blank on the site.
+            $this->saveSetting($key, (string) ($data[$key] ?? ''));
         }
 
         return redirect()->route('admin.products-page.edit')->with('success', 'Products page settings updated.');

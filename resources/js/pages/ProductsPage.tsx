@@ -5,6 +5,7 @@ import { Reveal } from "@/components/site/Reveal";
 import { useSection, useSiteContent } from "@/contexts/SiteContentContext";
 import { productDetailHref, useSiteRouter } from "@/router/SiteRouter";
 import type { Product, ProductCategory, ProductImage } from "@/types/content";
+import { cmsText } from "@/utils/cmsText";
 import { bodyCopyLight, sectionHeadingLight } from "@/utils/typography";
 import { SiteLayout } from "@/layouts/SiteLayout";
 
@@ -171,6 +172,8 @@ function ProductCard({
 
 export function ProductsPage() {
   const section = useSection("products");
+  const sectionEyebrow = cmsText(section.eyebrow);
+  const sectionHeading = cmsText(section.heading);
   const { products, productCategories } = useSiteContent();
   const { pathname, search, navigate } = useSiteRouter();
   const [activeFilter, setActiveFilter] = useState<string>(ALL_FILTER);
@@ -263,14 +266,18 @@ export function ProductsPage() {
           <div className="pointer-events-none absolute inset-0 noise-overlay opacity-60" />
           <div className="relative mx-auto max-w-[1400px] px-6 md:px-10">
             <Reveal>
-              <div className="flex items-center gap-3 text-foreground/60">
-                <span className="h-px w-12 bg-foreground/40" />
-                <CmsHeading tag={section.eyebrowTag} fallback="span" className="eyebrow">
-                  {section.eyebrow}
-                </CmsHeading>
-              </div>
-              <div className="mt-6">
-                <h2 className={`max-w-4xl ${sectionHeadingLight}`}>{section.heading}</h2>
+              {sectionEyebrow && (
+                <div className="flex items-center gap-3 text-foreground/60">
+                  <span className="h-px w-12 bg-foreground/40" />
+                  <CmsHeading tag={section.eyebrowTag} fallback="span" className="eyebrow">
+                    {sectionEyebrow}
+                  </CmsHeading>
+                </div>
+              )}
+              <div className={sectionEyebrow ? "mt-6" : ""}>
+                {sectionHeading && (
+                  <h2 className={`max-w-4xl ${sectionHeadingLight}`}>{sectionHeading}</h2>
+                )}
                 {section.subheading && (
                   <p className={`mt-8 max-w-2xl ${bodyCopyLight}`}>{section.subheading}</p>
                 )}

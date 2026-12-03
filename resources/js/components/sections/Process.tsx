@@ -1,11 +1,14 @@
 import { CmsHeading } from "@/components/site/CmsHeading";
 import { Reveal } from "@/components/site/Reveal";
 import { useSection, useSiteContent } from "@/contexts/SiteContentContext";
+import { cmsText } from "@/utils/cmsText";
 import { bodyCopySmall, sectionHeadingLight } from "@/utils/typography";
 
 export function Process() {
   const { processSteps } = useSiteContent();
   const section = useSection("process");
+  const eyebrow = cmsText(section.eyebrow);
+  const heading = cmsText(section.heading);
 
   if (!processSteps.length) return null;
 
@@ -13,15 +16,19 @@ export function Process() {
     <section id="process" className="relative py-28 md:py-40">
       <div className="mx-auto max-w-[1400px] px-6 md:px-10">
         <Reveal>
-          <div className="flex items-center gap-3 text-foreground/60">
-            <span className="h-px w-12 bg-foreground/40" />
-            <CmsHeading tag={section.eyebrowTag} fallback="span" className="eyebrow">
-              {section.eyebrow}
+          {eyebrow && (
+            <div className="flex items-center gap-3 text-foreground/60">
+              <span className="h-px w-12 bg-foreground/40" />
+              <CmsHeading tag={section.eyebrowTag} fallback="span" className="eyebrow">
+                {eyebrow}
+              </CmsHeading>
+            </div>
+          )}
+          {heading && (
+            <CmsHeading tag={section.headingTag} fallback="h2" className={`mt-6 max-w-3xl ${sectionHeadingLight}`}>
+              {heading}
             </CmsHeading>
-          </div>
-          <CmsHeading tag={section.headingTag} fallback="h2" className={`mt-6 max-w-3xl ${sectionHeadingLight}`}>
-            {section.heading}
-          </CmsHeading>
+          )}
         </Reveal>
 
         <div className="mt-20 grid grid-cols-1 gap-px overflow-hidden bg-foreground/15 sm:grid-cols-2 lg:grid-cols-3">

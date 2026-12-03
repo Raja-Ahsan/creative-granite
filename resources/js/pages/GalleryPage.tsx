@@ -5,6 +5,7 @@ import { Reveal } from "@/components/site/Reveal";
 import { useEstimateModal } from "@/contexts/EstimateModalContext";
 import { useSection, useSiteContent } from "@/contexts/SiteContentContext";
 import { SiteLayout } from "@/layouts/SiteLayout";
+import { cmsText } from "@/utils/cmsText";
 import { bodyCopyLight, sectionHeadingLight } from "@/utils/typography";
 
 export function GalleryPage() {
@@ -12,6 +13,10 @@ export function GalleryPage() {
   const { galleryAlbums } = useSiteContent();
   const intro = useSection("gallery");
   const featuredSection = useSection("gallery-featured");
+  const introEyebrow = cmsText(intro.eyebrow);
+  const introHeading = cmsText(intro.heading);
+  const featuredEyebrow = cmsText(featuredSection.eyebrow);
+  const featuredHeading = cmsText(featuredSection.heading);
 
   const categories = useMemo(
     () => galleryAlbums.filter((album) => album.kind === "category"),
@@ -32,13 +37,15 @@ export function GalleryPage() {
           <div className="pointer-events-none absolute inset-0 noise-overlay opacity-60" />
           <div className="relative mx-auto max-w-[1400px] px-6 md:px-10">
             <Reveal>
-              <div className="flex items-center gap-3 text-foreground/60">
-                <span className="h-px w-12 bg-foreground/40" />
-                <CmsHeading tag={intro.eyebrowTag} fallback="span" className="eyebrow">
-                  {intro.eyebrow}
-                </CmsHeading>
-              </div>
-              <h1 className={`mt-6 max-w-4xl ${sectionHeadingLight}`}>{intro.heading}</h1>
+              {introEyebrow && (
+                <div className="flex items-center gap-3 text-foreground/60">
+                  <span className="h-px w-12 bg-foreground/40" />
+                  <CmsHeading tag={intro.eyebrowTag} fallback="span" className="eyebrow">
+                    {introEyebrow}
+                  </CmsHeading>
+                </div>
+              )}
+              {introHeading && <h1 className={`mt-6 max-w-4xl ${sectionHeadingLight}`}>{introHeading}</h1>}
               {intro.body && <p className={`mt-8 max-w-2xl ${bodyCopyLight}`}>{intro.body}</p>}
             </Reveal>
           </div>
@@ -86,15 +93,19 @@ export function GalleryPage() {
             <div className="pointer-events-none absolute inset-0 grain opacity-40" />
             <div className="relative mx-auto max-w-[1400px] px-6 md:px-10">
               <Reveal>
-                <div className="flex items-center gap-3 text-cream/50">
-                  <span className="h-px w-12 bg-cream/30" />
-                  <CmsHeading tag={featuredSection.eyebrowTag} fallback="span" className="eyebrow text-cream/50">
-                    {featuredSection.eyebrow}
-                  </CmsHeading>
-                </div>
-                <h2 className="mt-6 max-w-3xl font-display text-[clamp(1.75rem,3.8vw,3.25rem)] uppercase leading-[0.95] tracking-[-0.02em] text-cream">
-                  {featuredSection.heading}
-                </h2>
+                {featuredEyebrow && (
+                  <div className="flex items-center gap-3 text-cream/50">
+                    <span className="h-px w-12 bg-cream/30" />
+                    <CmsHeading tag={featuredSection.eyebrowTag} fallback="span" className="eyebrow text-cream/50">
+                      {featuredEyebrow}
+                    </CmsHeading>
+                  </div>
+                )}
+                {featuredHeading && (
+                  <h2 className="mt-6 max-w-3xl font-display text-[clamp(1.75rem,3.8vw,3.25rem)] uppercase leading-[0.95] tracking-[-0.02em] text-cream">
+                    {featuredHeading}
+                  </h2>
+                )}
               </Reveal>
 
               <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 md:mt-16 md:gap-5">

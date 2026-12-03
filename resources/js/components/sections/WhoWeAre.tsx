@@ -1,13 +1,16 @@
 import { CmsHeading } from "@/components/site/CmsHeading";
 import { Reveal } from "@/components/site/Reveal";
 import { useSection, useSiteContent } from "@/contexts/SiteContentContext";
+import { cmsText } from "@/utils/cmsText";
 import { bodyCopyLight, sectionHeadingLight } from "@/utils/typography";
 
 export function WhoWeAre() {
   const { settings } = useSiteContent();
   const section = useSection("who-we-are");
   const image = section.image ?? settings.aboutStoneBath;
-  const founded = section.highlightText ?? settings.foundedYear;
+  const founded = cmsText(section.highlightText ?? settings.foundedYear);
+  const eyebrow = cmsText(section.eyebrow);
+  const heading = cmsText(section.heading);
 
   return (
     <section id="who-we-are" className="relative overflow-hidden bg-cream">
@@ -29,21 +32,28 @@ export function WhoWeAre() {
 
           <div className="order-1 flex flex-col justify-center lg:order-2 lg:col-span-7">
             <Reveal>
-              <div className="flex items-center gap-3 text-black/55">
-                <span className="h-px w-12 bg-black/35" />
-                <CmsHeading tag={section.eyebrowTag} fallback="span" className="eyebrow text-black/55">
-                  {section.eyebrow}
-                </CmsHeading>
-              </div>
+              {eyebrow && (
+                <div className="flex items-center gap-3 text-black/55">
+                  <span className="h-px w-12 bg-black/35" />
+                  <CmsHeading tag={section.eyebrowTag} fallback="span" className="eyebrow text-black/55">
+                    {eyebrow}
+                  </CmsHeading>
+                </div>
+              )}
             </Reveal>
 
             <Reveal delay={80}>
-              <CmsHeading tag={section.headingTag} fallback="h2" className={`mt-5 max-w-xl md:mt-6 ${sectionHeadingLight}`}>
-                {section.heading}{" "}
-                <span className="font-heading font-normal tracking-[-0.005em] text-black">
-                  {founded}
-                </span>
-              </CmsHeading>
+              {heading && (
+                <CmsHeading tag={section.headingTag} fallback="h2" className={`mt-5 max-w-xl md:mt-6 ${sectionHeadingLight}`}>
+                  {heading}
+                  {founded ? (
+                    <>
+                      {" "}
+                      <span className="font-heading font-normal tracking-[-0.005em] text-black">{founded}</span>
+                    </>
+                  ) : null}
+                </CmsHeading>
+              )}
             </Reveal>
 
             <Reveal delay={140}>

@@ -3,6 +3,7 @@ import { ContactForm } from "@/components/site/ContactForm";
 import { Reveal } from "@/components/site/Reveal";
 import { useSection, useSiteContent } from "@/contexts/SiteContentContext";
 import { SiteLayout } from "@/layouts/SiteLayout";
+import { cmsText } from "@/utils/cmsText";
 import { sectionHeadingLight } from "@/utils/typography";
 
 export function ContactPage() {
@@ -10,6 +11,7 @@ export function ContactPage() {
   const { settings } = useSiteContent();
   const bannerImage = settings.contactBannerImage?.trim() || "";
   const directionsImage = settings.contactDirectionsImage?.trim() || "";
+  const heading = cmsText(section.heading);
 
   return (
     <SiteLayout>
@@ -31,7 +33,7 @@ export function ContactPage() {
           <div className="relative mx-auto max-w-[1400px] px-6 md:px-10">
             <Reveal>
               <div className="mt-6 max-w-3xl bg-cream/55 px-6 py-8 backdrop-blur-[2px] md:px-10 md:py-10">
-                <h1 className={sectionHeadingLight}>{section.heading}</h1>
+                {heading && <h1 className={sectionHeadingLight}>{heading}</h1>}
                 {section.body && <p className="mt-6 max-w-2xl text-[#2a2622]/85">{section.body}</p>}
               </div>
             </Reveal>

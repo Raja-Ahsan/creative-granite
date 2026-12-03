@@ -5,6 +5,7 @@ import { useSection, useSiteContent } from "@/contexts/SiteContentContext";
 import { SiteLayout } from "@/layouts/SiteLayout";
 import type { Remnant } from "@/types/content";
 import { cn } from "@/utils/cn";
+import { cmsText } from "@/utils/cmsText";
 import { bodyCopyLight, sectionHeadingLight } from "@/utils/typography";
 
 function RemnantCard({ remnant }: { remnant: Remnant }) {
@@ -91,6 +92,9 @@ export function RemnantsPage() {
   const { remnants } = useSiteContent();
   const section = useSection("remnants");
   const hasListings = remnants.length > 0;
+  const eyebrow = cmsText(section.eyebrow);
+  const heading = cmsText(section.heading);
+  const note = cmsText(section.note);
 
   return (
     <SiteLayout>
@@ -101,20 +105,24 @@ export function RemnantsPage() {
           <div className="pointer-events-none absolute inset-0 noise-overlay opacity-40" />
           <div className="relative mx-auto max-w-[1400px] px-6 text-center md:px-10">
             <Reveal>
-              <div className="flex items-center justify-center gap-3 text-foreground/55">
-                <span className="h-px w-10 bg-foreground/35" />
-                <CmsHeading tag={section.eyebrowTag} fallback="span" className="eyebrow">
-                  {section.eyebrow || "Remnants"}
+              {eyebrow && (
+                <div className="flex items-center justify-center gap-3 text-foreground/55">
+                  <span className="h-px w-10 bg-foreground/35" />
+                  <CmsHeading tag={section.eyebrowTag} fallback="span" className="eyebrow">
+                    {eyebrow}
+                  </CmsHeading>
+                  <span className="h-px w-10 bg-foreground/35" />
+                </div>
+              )}
+              {heading && (
+                <CmsHeading
+                  tag={section.headingTag}
+                  fallback="h1"
+                  className={`mx-auto mt-5 max-w-4xl ${sectionHeadingLight}`}
+                >
+                  {heading}
                 </CmsHeading>
-                <span className="h-px w-10 bg-foreground/35" />
-              </div>
-              <CmsHeading
-                tag={section.headingTag}
-                fallback="h1"
-                className={`mx-auto mt-5 max-w-4xl ${sectionHeadingLight}`}
-              >
-                {section.heading}
-              </CmsHeading>
+              )}
               {section.subheading && (
                 <p className={`mx-auto mt-5 max-w-2xl ${bodyCopyLight}`}>{section.subheading}</p>
               )}
@@ -144,13 +152,15 @@ export function RemnantsPage() {
             ) : (
               <Reveal>
                 <div className="mx-auto flex max-w-3xl flex-col items-center border border-foreground/10 bg-cream px-8 py-12 text-center md:px-14 md:py-14">
-                  <CmsHeading
-                    tag={section.noteTag}
-                    fallback="h2"
-                    className="max-w-2xl font-display text-3xl uppercase leading-[1.1] tracking-[-0.02em] text-[#2a2622] md:text-4xl"
-                  >
-                    {section.note || "Available Remnants — Coming Soon"}
-                  </CmsHeading>
+                  {note && (
+                    <CmsHeading
+                      tag={section.noteTag}
+                      fallback="h2"
+                      className="max-w-2xl font-display text-3xl uppercase leading-[1.1] tracking-[-0.02em] text-[#2a2622] md:text-4xl"
+                    >
+                      {note}
+                    </CmsHeading>
+                  )}
                   {section.body && (
                     <p className="mx-auto mt-6 max-w-xl text-center text-sm font-light leading-relaxed text-[#2a2622]/75 md:text-base md:leading-7">
                       {section.body}
