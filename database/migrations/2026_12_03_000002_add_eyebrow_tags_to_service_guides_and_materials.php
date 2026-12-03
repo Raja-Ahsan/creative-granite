@@ -8,31 +8,52 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('service_guides', function (Blueprint $table) {
-            $table->string('process_eyebrow_tag', 10)->nullable()->default('span')->after('process_eyebrow');
-            $table->string('work_eyebrow_tag', 10)->nullable()->default('span')->after('work_eyebrow');
-            $table->string('materials_eyebrow_tag', 10)->nullable()->default('span')->after('materials_eyebrow');
-            $table->string('additional_eyebrow_tag', 10)->nullable()->default('span')->after('additional_eyebrow');
-        });
+        $guideColumns = [
+            'process_eyebrow_tag' => 'process_eyebrow',
+            'work_eyebrow_tag' => 'work_eyebrow',
+            'materials_eyebrow_tag' => 'materials_eyebrow',
+            'additional_eyebrow_tag' => 'additional_eyebrow',
+        ];
 
-        Schema::table('materials', function (Blueprint $table) {
-            $table->string('cta_eyebrow_tag', 10)->nullable()->default('span')->after('cta_eyebrow');
-        });
+        foreach ($guideColumns as $column => $after) {
+            if (Schema::hasColumn('service_guides', $column)) {
+                continue;
+            }
+
+            Schema::table('service_guides', function (Blueprint $table) use ($column, $after) {
+                $table->string($column, 10)->nullable()->default('span')->after($after);
+            });
+        }
+
+        if (! Schema::hasColumn('materials', 'cta_eyebrow_tag')) {
+            Schema::table('materials', function (Blueprint $table) {
+                $table->string('cta_eyebrow_tag', 10)->nullable()->default('span')->after('cta_eyebrow');
+            });
+        }
     }
 
     public function down(): void
     {
-        Schema::table('service_guides', function (Blueprint $table) {
-            $table->dropColumn([
-                'process_eyebrow_tag',
-                'work_eyebrow_tag',
-                'materials_eyebrow_tag',
-                'additional_eyebrow_tag',
-            ]);
-        });
+        $guideColumns = [
+            'process_eyebrow_tag',
+            'work_eyebrow_tag',
+            'materials_eyebrow_tag',
+            'additional_eyebrow_tag',
+        ];
+        $existingGuide = array_values(array_filter(
+            $guideColumns,
+            fn (string $column) => Schema::hasColumn('service_guides', $column)
+        ));
+        if ($existingGuide !== []) {
+            Schema::table('service_guides', function (Blueprint $table) use ($existingGuide) {
+                $table->dropColumn($existingGuide);
+            });
+        }
 
-        Schema::table('materials', function (Blueprint $table) {
-            $table->dropColumn('cta_eyebrow_tag');
-        });
+        if (Schema::hasColumn('materials', 'cta_eyebrow_tag')) {
+            Schema::table('materials', function (Blueprint $table) {
+                $table->dropColumn('cta_eyebrow_tag');
+            });
+        }
     }
 };
