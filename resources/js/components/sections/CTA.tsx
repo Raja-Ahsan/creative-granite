@@ -1,14 +1,15 @@
 import { CmsHeading } from "@/components/site/CmsHeading";
 import { Reveal } from "@/components/site/Reveal";
 import { useSection, useSiteContent } from "@/contexts/SiteContentContext";
+import { cmsText } from "@/utils/cmsText";
 import { bodyCopyCta, sectionHeadingLight } from "@/utils/typography";
 
 export function CTA({ showEstimate = true }: { showEstimate?: boolean }) {
   const { settings } = useSiteContent();
   const section = useSection("cta");
 
-  const heading = section.heading || "Start your project";
-  const body = section.body || "";
+  const heading = cmsText(section.heading);
+  const body = cmsText(section.body);
   const buttonLabel = section.buttonLabel || "Get an Estimate";
   const buttonUrl = section.buttonUrl || "#estimate";
   const showroomLabel = section.secondaryButtonLabel || "Visit our showroom";
@@ -20,9 +21,11 @@ export function CTA({ showEstimate = true }: { showEstimate?: boolean }) {
       <div className="pointer-events-none absolute inset-0 noise-overlay" />
       <div className="relative mx-auto max-w-[1400px] px-6 text-center md:px-10">
         <Reveal>
-          <CmsHeading tag={section.headingTag} fallback="h2" className={`mx-auto mt-8 max-w-4xl ${sectionHeadingLight}`}>
-            {heading}
-          </CmsHeading>
+          {heading && (
+            <CmsHeading tag={section.headingTag} fallback="h2" className={`mx-auto mt-8 max-w-4xl ${sectionHeadingLight}`}>
+              {heading}
+            </CmsHeading>
+          )}
           {body && <p className={`mx-auto mt-10 max-w-[750px] ${bodyCopyCta}`}>{body}</p>}
           <div className="mt-12 flex flex-col items-center gap-5">
             {showEstimate && buttonLabel && (

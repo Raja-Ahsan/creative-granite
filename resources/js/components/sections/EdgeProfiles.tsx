@@ -1,6 +1,7 @@
 import { CmsHeading } from "@/components/site/CmsHeading";
 import { Reveal } from "@/components/site/Reveal";
 import { useSection, useSiteContent } from "@/contexts/SiteContentContext";
+import { cmsText } from "@/utils/cmsText";
 import { bodyCopyLight, sectionHeadingLight } from "@/utils/typography";
 
 export function EdgeProfiles() {
@@ -8,8 +9,9 @@ export function EdgeProfiles() {
   const section = useSection("edge-profiles");
 
   const profiles = edgeProfiles ?? [];
-  const heading = section.heading || "Edge Profiles";
-  const eyebrow = section.eyebrow && section.eyebrow !== heading ? section.eyebrow : null;
+  const heading = cmsText(section.heading);
+  const eyebrowRaw = cmsText(section.eyebrow);
+  const eyebrow = eyebrowRaw && eyebrowRaw !== heading ? eyebrowRaw : "";
 
   if (!profiles.length) return null;
 
@@ -26,13 +28,15 @@ export function EdgeProfiles() {
               </CmsHeading>
             </div>
           )}
-          <CmsHeading
-            tag={section.headingTag}
-            fallback="h2"
-            className={`max-w-4xl ${eyebrow ? "mt-6" : ""} ${sectionHeadingLight}`}
-          >
-            {heading}
-          </CmsHeading>
+          {heading && (
+            <CmsHeading
+              tag={section.headingTag}
+              fallback="h2"
+              className={`max-w-4xl ${eyebrow ? "mt-6" : ""} ${sectionHeadingLight}`}
+            >
+              {heading}
+            </CmsHeading>
+          )}
           {section.body && (
             <p className={`mt-8 max-w-3xl ${bodyCopyLight}`}>{section.body}</p>
           )}

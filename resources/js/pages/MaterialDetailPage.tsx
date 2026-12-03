@@ -6,6 +6,7 @@ import { useSiteContent } from "@/contexts/SiteContentContext";
 import { SiteLayout } from "@/layouts/SiteLayout";
 import { materialDetailHref, useMaterialSlug } from "@/router/SiteRouter";
 import type { Material } from "@/types/content";
+import { cmsText } from "@/utils/cmsText";
 import { bodyCopyLight, sectionHeadingLight } from "@/utils/typography";
 
 type GalleryImage = { src: string; alt: string };
@@ -132,9 +133,7 @@ export function MaterialDetailPage() {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const activeImage = gallery[activeIndex] ?? gallery[0];
 
-  const whyChooseHeading =
-    material?.whyChooseHeading?.trim() ||
-    (material ? `Why choose ${material.name.toLowerCase()}` : "");
+  const whyChooseHeading = cmsText(material?.whyChooseHeading);
 
   const primaryMaterials = useMemo(
     () =>
@@ -393,13 +392,15 @@ export function MaterialDetailPage() {
             <div className="grid gap-16 lg:grid-cols-12 lg:gap-20">
               {(material.whyChoose?.length ?? 0) > 0 && (
                 <Reveal className="lg:col-span-7">
-                  <div className="flex items-center gap-3 text-foreground/60">
-                    <span className="h-px w-12 bg-foreground/40" />
-                    <CmsHeading tag={material.whyChooseHeadingTag} fallback="h2" className="eyebrow">
-                      {whyChooseHeading}
-                    </CmsHeading>
-                  </div>
-                  <ul className="mt-12">
+                  {whyChooseHeading && (
+                    <div className="flex items-center gap-3 text-foreground/60">
+                      <span className="h-px w-12 bg-foreground/40" />
+                      <CmsHeading tag={material.whyChooseHeadingTag} fallback="h2" className="eyebrow">
+                        {whyChooseHeading}
+                      </CmsHeading>
+                    </div>
+                  )}
+                  <ul className={whyChooseHeading ? "mt-12" : ""}>
                     {material.whyChoose?.map((point, index) => (
                       <li
                         key={point}
@@ -514,19 +515,20 @@ export function MaterialDetailPage() {
           <div className="pointer-events-none absolute inset-0 noise-overlay opacity-45" />
           <div className="relative mx-auto max-w-[1400px] px-6 text-center md:px-10">
             <Reveal>
-              {material.ctaEyebrow && (
+              {cmsText(material.ctaEyebrow) && (
                 <CmsHeading tag={material.ctaEyebrowTag} fallback="span" className="eyebrow text-foreground/50">
-                  {material.ctaEyebrow}
+                  {cmsText(material.ctaEyebrow)}
                 </CmsHeading>
               )}
-              {!material.ctaEyebrow && <p className="eyebrow text-foreground/50">Ready when you are</p>}
-              <CmsHeading
-                tag={material.ctaHeadingTag}
-                fallback="h2"
-                className="mt-5 font-display text-3xl uppercase tracking-[-0.02em] text-black md:text-5xl"
-              >
-                {material.ctaHeading || "Start Your Project"}
-              </CmsHeading>
+              {cmsText(material.ctaHeading) && (
+                <CmsHeading
+                  tag={material.ctaHeadingTag}
+                  fallback="h2"
+                  className="mt-5 font-display text-3xl uppercase tracking-[-0.02em] text-black md:text-5xl"
+                >
+                  {cmsText(material.ctaHeading)}
+                </CmsHeading>
+              )}
               <p className={`mx-auto mt-7 max-w-2xl ${bodyCopyLight}`}>
                 {material.ctaBody ||
                   "Share a few details about your space and our team will help you choose the right material, edge, and finish for the way you live."}

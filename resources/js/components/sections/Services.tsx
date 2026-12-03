@@ -2,27 +2,32 @@ import { CmsHeading } from "@/components/site/CmsHeading";
 import { Reveal } from "@/components/site/Reveal";
 import { useSection, useSiteContent } from "@/contexts/SiteContentContext";
 import { serviceSectionHref } from "@/utils/serviceAnchors";
+import { cmsText } from "@/utils/cmsText";
 import { sectionHeadingDark } from "@/utils/typography";
 
 export function Services() {
   const { services, servicesPage } = useSiteContent();
   const section = useSection("services");
   const pageSections = servicesPage?.sections ?? [];
+  const eyebrow = cmsText(section.eyebrow);
+  const heading = cmsText(section.heading);
 
   return (
     <section id="services" className="relative bg-ink py-28 text-cream md:py-40">
       <div className="pointer-events-none absolute inset-0 grain opacity-40" />
       <div className="relative mx-auto max-w-[1400px] px-6 md:px-10">
         <Reveal>
-          <div className="flex items-center gap-3 text-cream/60">
-            <span className="h-px w-12 bg-cream/40" />
-            <CmsHeading tag={section.eyebrowTag} fallback="span" className="eyebrow">
-              {section.eyebrow || "Services"}
-            </CmsHeading>
-          </div>
-          {section.heading && (
+          {eyebrow && (
+            <div className="flex items-center gap-3 text-cream/60">
+              <span className="h-px w-12 bg-cream/40" />
+              <CmsHeading tag={section.eyebrowTag} fallback="span" className="eyebrow">
+                {eyebrow}
+              </CmsHeading>
+            </div>
+          )}
+          {heading && (
             <CmsHeading tag={section.headingTag} fallback="h2" className={`mt-6 max-w-4xl ${sectionHeadingDark}`}>
-              {section.heading}
+              {heading}
             </CmsHeading>
           )}
         </Reveal>

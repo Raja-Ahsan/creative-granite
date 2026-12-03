@@ -2,12 +2,15 @@ import { useState } from "react";
 import { CmsHeading } from "@/components/site/CmsHeading";
 import { Reveal } from "@/components/site/Reveal";
 import { useSection, useSiteContent } from "@/contexts/SiteContentContext";
+import { cmsText } from "@/utils/cmsText";
 import { bodyCopyDark, sectionHeadingDark } from "@/utils/typography";
 
 export function Faq() {
   const { faqs } = useSiteContent();
   const section = useSection("faq");
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const eyebrow = cmsText(section.eyebrow);
+  const heading = cmsText(section.heading);
 
   if (!faqs.length) {
     return null;
@@ -26,20 +29,24 @@ export function Faq() {
 
       <div className="relative mx-auto max-w-[1200px] px-6 md:px-10">
         <Reveal>
-          <div className="flex items-center justify-center gap-3 text-cream/60">
-            <span className="h-px w-12 bg-cream/40" />
-            <CmsHeading tag={section.eyebrowTag} fallback="span" className="eyebrow text-cream/60">
-              {section.eyebrow}
+          {eyebrow && (
+            <div className="flex items-center justify-center gap-3 text-cream/60">
+              <span className="h-px w-12 bg-cream/40" />
+              <CmsHeading tag={section.eyebrowTag} fallback="span" className="eyebrow text-cream/60">
+                {eyebrow}
+              </CmsHeading>
+              <span className="h-px w-12 bg-cream/40" />
+            </div>
+          )}
+          {heading && (
+            <CmsHeading
+              tag={section.headingTag}
+              fallback="h2"
+              className={`mx-auto mt-6 max-w-3xl text-center ${sectionHeadingDark}`}
+            >
+              {heading}
             </CmsHeading>
-            <span className="h-px w-12 bg-cream/40" />
-          </div>
-          <CmsHeading
-            tag={section.headingTag}
-            fallback="h2"
-            className={`mx-auto mt-6 max-w-3xl text-center ${sectionHeadingDark}`}
-          >
-            {section.heading}
-          </CmsHeading>
+          )}
           {section.subheading && (
             <p className={`mx-auto mt-6 max-w-2xl text-center ${bodyCopyDark}`}>
               {section.subheading}

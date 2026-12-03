@@ -93,9 +93,8 @@ class ServicesPageController extends Controller
                 $this->saveSetting($key, $request->boolean($key) ? '1' : '0');
                 continue;
             }
-            if (array_key_exists($key, $data)) {
-                $this->saveSetting($key, (string) ($data[$key] ?? ''));
-            }
+            // Always persist, including empty strings, so cleared eyebrow/heading stay blank on the site.
+            $this->saveSetting($key, (string) ($data[$key] ?? ''));
         }
 
         if ($request->hasFile('hero_image')) {

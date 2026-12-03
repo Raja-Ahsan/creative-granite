@@ -4,6 +4,7 @@ import { CmsHeading } from "@/components/site/CmsHeading";
 import { Reveal } from "@/components/site/Reveal";
 import { useEstimateModal } from "@/contexts/EstimateModalContext";
 import { SiteLayout } from "@/layouts/SiteLayout";
+import { cmsText } from "@/utils/cmsText";
 import { bodyCopyDark, bodyCopyLight, sectionHeadingDark, sectionHeadingLight } from "@/utils/typography";
 
 type GuideButton = { label: string; url: string };
@@ -181,13 +182,15 @@ export function ServiceGuidePage() {
                 <span className="h-px w-12 bg-foreground/40" />
                 <span className="eyebrow">Services</span>
               </div>
-              <CmsHeading
-                tag={guide.titleHeadingTag}
-                fallback="h1"
-                className={`mt-6 max-w-4xl ${sectionHeadingLight}`}
-              >
-                {guide.title}
-              </CmsHeading>
+              {cmsText(guide.title) && (
+                <CmsHeading
+                  tag={guide.titleHeadingTag}
+                  fallback="h1"
+                  className={`mt-6 max-w-4xl ${sectionHeadingLight}`}
+                >
+                  {cmsText(guide.title)}
+                </CmsHeading>
+              )}
               {guide.heroBody && (
                 <p className={`mt-8 max-w-3xl whitespace-pre-line ${bodyCopyLight}`}>{guide.heroBody}</p>
               )}
@@ -217,19 +220,21 @@ export function ServiceGuidePage() {
             <div className="pointer-events-none absolute inset-0 grain opacity-40" />
             <div className="relative mx-auto max-w-[1400px] px-6 md:px-10">
               <Reveal>
-                <div className="flex items-center gap-3 text-cream/60">
-                  <span className="h-px w-12 bg-cream/40" />
-                  <CmsHeading tag={guide.processEyebrowTag} fallback="span" className="eyebrow text-cream/60">
-                    {guide.processEyebrow}
-                  </CmsHeading>
-                </div>
-                {guide.processHeading && (
+                {cmsText(guide.processEyebrow) && (
+                  <div className="flex items-center gap-3 text-cream/60">
+                    <span className="h-px w-12 bg-cream/40" />
+                    <CmsHeading tag={guide.processEyebrowTag} fallback="span" className="eyebrow text-cream/60">
+                      {cmsText(guide.processEyebrow)}
+                    </CmsHeading>
+                  </div>
+                )}
+                {cmsText(guide.processHeading) && (
                   <CmsHeading
                     tag={guide.processHeadingTag}
                     fallback="h2"
                     className={`mt-6 max-w-3xl ${sectionHeadingDark}`}
                   >
-                    {guide.processHeading}
+                    {cmsText(guide.processHeading)}
                   </CmsHeading>
                 )}
                 {guide.processBody && (
@@ -300,19 +305,21 @@ export function ServiceGuidePage() {
             <div className="relative mx-auto max-w-[1400px] px-6 md:px-10">
               <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
                 <Reveal className={guide.workImage ? "lg:col-span-6" : "lg:col-span-10"}>
-                  <div className="flex items-center gap-3 text-foreground/60">
-                    <span className="h-px w-12 bg-foreground/40" />
-                    <CmsHeading tag={guide.workEyebrowTag} fallback="span" className="eyebrow">
-                      {guide.workEyebrow}
-                    </CmsHeading>
-                  </div>
-                  {guide.workHeading && (
+                  {cmsText(guide.workEyebrow) && (
+                    <div className="flex items-center gap-3 text-foreground/60">
+                      <span className="h-px w-12 bg-foreground/40" />
+                      <CmsHeading tag={guide.workEyebrowTag} fallback="span" className="eyebrow">
+                        {cmsText(guide.workEyebrow)}
+                      </CmsHeading>
+                    </div>
+                  )}
+                  {cmsText(guide.workHeading) && (
                     <CmsHeading
                       tag={guide.workHeadingTag}
                       fallback="h2"
                       className={`mt-6 max-w-3xl ${sectionHeadingLight}`}
                     >
-                      {guide.workHeading}
+                      {cmsText(guide.workHeading)}
                     </CmsHeading>
                   )}
                   {guide.workBody && (
@@ -343,19 +350,23 @@ export function ServiceGuidePage() {
         <section className="relative bg-bone py-24 md:py-32">
           <div className="mx-auto max-w-[1400px] px-6 md:px-10">
             <Reveal>
-              <div className="flex items-center gap-3 text-foreground/60">
-                <span className="h-px w-12 bg-foreground/40" />
-                <CmsHeading tag={guide.materialsEyebrowTag} fallback="span" className="eyebrow">
-                  {guide.materialsEyebrow}
+              {cmsText(guide.materialsEyebrow) && (
+                <div className="flex items-center gap-3 text-foreground/60">
+                  <span className="h-px w-12 bg-foreground/40" />
+                  <CmsHeading tag={guide.materialsEyebrowTag} fallback="span" className="eyebrow">
+                    {cmsText(guide.materialsEyebrow)}
+                  </CmsHeading>
+                </div>
+              )}
+              {cmsText(guide.materialsHeading) && (
+                <CmsHeading
+                  tag={guide.materialsHeadingTag}
+                  fallback="h2"
+                  className={`mt-6 max-w-4xl ${sectionHeadingLight}`}
+                >
+                  {cmsText(guide.materialsHeading)}
                 </CmsHeading>
-              </div>
-              <CmsHeading
-                tag={guide.materialsHeadingTag}
-                fallback="h2"
-                className={`mt-6 max-w-4xl ${sectionHeadingLight}`}
-              >
-                {guide.materialsHeading}
-              </CmsHeading>
+              )}
               {guide.materialsIntro && (
                 <p className={`mt-8 max-w-3xl ${bodyCopyLight}`}>{guide.materialsIntro}</p>
               )}
@@ -412,19 +423,23 @@ export function ServiceGuidePage() {
           <div className="relative mx-auto max-w-[1400px] px-6 md:px-10">
             <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
               <Reveal className="lg:col-span-6">
-                <div className="flex items-center gap-3 text-cream/60">
-                  <span className="h-px w-12 bg-cream/40" />
-                  <CmsHeading tag={guide.additionalEyebrowTag} fallback="span" className="eyebrow text-cream/60">
-                    {guide.additionalEyebrow}
+                {cmsText(guide.additionalEyebrow) && (
+                  <div className="flex items-center gap-3 text-cream/60">
+                    <span className="h-px w-12 bg-cream/40" />
+                    <CmsHeading tag={guide.additionalEyebrowTag} fallback="span" className="eyebrow text-cream/60">
+                      {cmsText(guide.additionalEyebrow)}
+                    </CmsHeading>
+                  </div>
+                )}
+                {cmsText(guide.additionalHeading) && (
+                  <CmsHeading
+                    tag={guide.additionalHeadingTag}
+                    fallback="h2"
+                    className={`mt-6 max-w-3xl ${sectionHeadingDark}`}
+                  >
+                    {cmsText(guide.additionalHeading)}
                   </CmsHeading>
-                </div>
-                <CmsHeading
-                  tag={guide.additionalHeadingTag}
-                  fallback="h2"
-                  className={`mt-6 max-w-3xl ${sectionHeadingDark}`}
-                >
-                  {guide.additionalHeading}
-                </CmsHeading>
+                )}
                 {guide.additionalBody && (
                   <p className={`mt-8 max-w-2xl ${bodyCopyDark}`}>{guide.additionalBody}</p>
                 )}
@@ -470,13 +485,15 @@ export function ServiceGuidePage() {
                 </Reveal>
               )}
               <Reveal className={`order-1 lg:order-2 ${guide.advantagesImage ? "lg:col-span-7" : "lg:col-span-12"}`}>
-                <CmsHeading
-                  tag={guide.advantagesHeadingTag}
-                  fallback="h2"
-                  className={`max-w-3xl ${sectionHeadingLight}`}
-                >
-                  {guide.advantagesHeading}
-                </CmsHeading>
+                {cmsText(guide.advantagesHeading) && (
+                  <CmsHeading
+                    tag={guide.advantagesHeadingTag}
+                    fallback="h2"
+                    className={`max-w-3xl ${sectionHeadingLight}`}
+                  >
+                    {cmsText(guide.advantagesHeading)}
+                  </CmsHeading>
+                )}
                 {guide.advantagesBody && (
                   <p className={`mt-8 max-w-2xl ${bodyCopyLight}`}>{guide.advantagesBody}</p>
                 )}
@@ -492,15 +509,17 @@ export function ServiceGuidePage() {
           <section className="relative overflow-hidden bg-ink py-24 text-cream md:py-32">
             <div className="pointer-events-none absolute inset-0 grain opacity-40" />
             <div className="relative mx-auto max-w-[1200px] px-6 md:px-10">
-              <Reveal>
-                <CmsHeading
-                  tag={guide.faqHeadingTag}
-                  fallback="h2"
-                  className={`text-center ${sectionHeadingDark}`}
-                >
-                  {guide.faqHeading}
-                </CmsHeading>
-              </Reveal>
+              {cmsText(guide.faqHeading) && (
+                <Reveal>
+                  <CmsHeading
+                    tag={guide.faqHeadingTag}
+                    fallback="h2"
+                    className={`text-center ${sectionHeadingDark}`}
+                  >
+                    {cmsText(guide.faqHeading)}
+                  </CmsHeading>
+                </Reveal>
+              )}
               <div className="mt-14 divide-y divide-cream/15 border-y border-cream/15 bg-cream/[0.03]">
                 {guide.faqs.map((item, index) => {
                   const open = openFaq === index;
@@ -549,13 +568,15 @@ export function ServiceGuidePage() {
           <div className="pointer-events-none absolute inset-0 noise-overlay" />
           <div className="relative mx-auto max-w-[1400px] px-6 text-center md:px-10">
             <Reveal>
-              <CmsHeading
-                tag={guide.ctaHeadingTag}
-                fallback="h2"
-                className={`mx-auto max-w-4xl ${sectionHeadingLight}`}
-              >
-                {guide.ctaHeading}
-              </CmsHeading>
+              {cmsText(guide.ctaHeading) && (
+                <CmsHeading
+                  tag={guide.ctaHeadingTag}
+                  fallback="h2"
+                  className={`mx-auto max-w-4xl ${sectionHeadingLight}`}
+                >
+                  {cmsText(guide.ctaHeading)}
+                </CmsHeading>
+              )}
               {guide.ctaBody && (
                 <p className={`mx-auto mt-8 max-w-3xl whitespace-pre-line ${bodyCopyLight}`}>
                   {guide.ctaBody}

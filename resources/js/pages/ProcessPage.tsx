@@ -3,12 +3,15 @@ import { CmsHeading } from "@/components/site/CmsHeading";
 import { ProcessBanner } from "@/components/site/ProcessBanner";
 import { Reveal } from "@/components/site/Reveal";
 import { useSection, useSiteContent } from "@/contexts/SiteContentContext";
+import { cmsText } from "@/utils/cmsText";
 import { bodyCopyLight, bodyCopySmall, sectionHeadingLight } from "@/utils/typography";
 import { SiteLayout } from "@/layouts/SiteLayout";
 
 export function ProcessPage() {
   const section = useSection("process");
   const { processSteps } = useSiteContent();
+  const eyebrow = cmsText(section.eyebrow);
+  const heading = cmsText(section.heading);
 
   return (
     <SiteLayout>
@@ -19,13 +22,15 @@ export function ProcessPage() {
           <div className="pointer-events-none absolute inset-0 noise-overlay opacity-60" />
           <div className="relative mx-auto max-w-[1400px] px-6 md:px-10">
             <Reveal>
-              <div className="flex items-center gap-3 text-foreground/60">
-                <span className="h-px w-12 bg-foreground/40" />
-                <CmsHeading tag={section.eyebrowTag} fallback="span" className="eyebrow">
-                  {section.eyebrow}
-                </CmsHeading>
-              </div>
-              <h1 className={`mt-6 max-w-4xl ${sectionHeadingLight}`}>{section.heading}</h1>
+              {eyebrow && (
+                <div className="flex items-center gap-3 text-foreground/60">
+                  <span className="h-px w-12 bg-foreground/40" />
+                  <CmsHeading tag={section.eyebrowTag} fallback="span" className="eyebrow">
+                    {eyebrow}
+                  </CmsHeading>
+                </div>
+              )}
+              {heading && <h1 className={`mt-6 max-w-4xl ${sectionHeadingLight}`}>{heading}</h1>}
               {section.subheading && (
                 <p className={`mt-8 max-w-2xl ${bodyCopyLight}`}>{section.subheading}</p>
               )}
