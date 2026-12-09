@@ -6,7 +6,8 @@ import { cmsText } from "@/utils/cmsText";
 import { bodyCopyDark, sectionHeadingDark } from "@/utils/typography";
 
 export function Faq() {
-  const { faqs } = useSiteContent();
+  const { faqs: faqsRaw } = useSiteContent();
+  const faqs = faqsRaw ?? [];
   const section = useSection("faq");
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const eyebrow = cmsText(section.eyebrow);

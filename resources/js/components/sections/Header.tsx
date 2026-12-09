@@ -12,7 +12,8 @@ function isServicesLink(label: string, href: string): boolean {
 }
 
 export function Header() {
-  const { settings, navLeft, navRight, serviceGuides } = useSiteContent();
+  const { settings, navLeft, navRight, serviceGuides: serviceGuidesRaw } = useSiteContent();
+  const serviceGuides = serviceGuidesRaw ?? [];
   const { openEstimateModal } = useEstimateModal();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -50,10 +51,12 @@ export function Header() {
     return () => document.removeEventListener("mousedown", onPointerDown);
   }, []);
 
-  const textNavRight = navRight.filter(([, h]) => !isEstimateLink(h));
-  const estimateNav = navRight.find(([, h]) => isEstimateLink(h));
+  const leftNav = navLeft ?? [];
+  const rightNav = navRight ?? [];
+  const textNavRight = rightNav.filter(([, h]) => !isEstimateLink(h));
+  const estimateNav = rightNav.find(([, h]) => isEstimateLink(h));
   const estimateLabel = estimateNav?.[0] ?? "Get an Estimate";
-  const navMobile = [...navLeft, ...textNavRight] as const;
+  const navMobile = [...leftNav, ...textNavRight] as const;
   const hasServiceGuides = serviceGuides.length > 0;
 
   const renderNavItem = (label: string, href: string) => {
@@ -107,7 +110,7 @@ export function Header() {
     >
       <div className="mx-auto hidden max-w-[1400px] grid-cols-3 items-center px-6 py-4 md:grid md:px-10 md:py-5">
         <nav className="flex items-center gap-6 lg:gap-8">
-          {navLeft.map(([l, h]) => renderNavItem(l, h))}
+          {leftNav.map(([l, h]) => renderNavItem(l, h))}
         </nav>
 
         <a href="/" className="flex justify-center" data-cursor="home">

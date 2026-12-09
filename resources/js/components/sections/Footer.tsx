@@ -4,7 +4,9 @@ import { useEstimateModal } from "@/contexts/EstimateModalContext";
 import { useSiteContent } from "@/contexts/SiteContentContext";
 
 export function Footer() {
-  const { settings, footerNavLinks, footerSocialLinks } = useSiteContent();
+  const { settings, footerNavLinks: footerNavRaw, footerSocialLinks: footerSocialRaw } = useSiteContent();
+  const footerNavLinks = footerNavRaw ?? [];
+  const footerSocialLinks = footerSocialRaw ?? [];
   const { openEstimateModal } = useEstimateModal();
 
   return (

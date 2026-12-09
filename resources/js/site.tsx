@@ -20,4 +20,9 @@ if (rootEl) {
       </SiteContentProvider>
     </StrictMode>,
   );
+
+  // Remove the static LCP shell once React has mounted successfully.
+  requestAnimationFrame(() => {
+    document.getElementById("ssr-hero")?.remove();
+  });
 }

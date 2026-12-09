@@ -181,26 +181,25 @@
         <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T2V98GLP" height="0" width="0" style="display:none;visibility:hidden"></iframe>
     </noscript>
     <!-- End Google Tag Manager (noscript) -->
-    <div id="app" data-page="{{ $page ?? 'home' }}">
-        {{-- Static LCP shell: paints before React hydrates. Replaced when the SPA mounts. --}}
-        @if (($page ?? 'home') === 'home' && !empty($heroPreload))
-            <div
-                class="ssr-hero"
-                style="position:relative;height:86svh;min-height:28rem;overflow:hidden;background:#1a1814;"
-                aria-hidden="true"
+    {{-- Keep LCP shell OUTSIDE #app so a React boot error cannot wipe the first paint. --}}
+    @if (($page ?? 'home') === 'home' && !empty($heroPreload))
+        <div
+            id="ssr-hero"
+            style="position:relative;height:86svh;min-height:28rem;overflow:hidden;background:#1a1814;"
+            aria-hidden="true"
+        >
+            <img
+                src="{{ $heroPreload }}"
+                alt=""
+                width="800"
+                height="533"
+                fetchpriority="high"
+                decoding="async"
+                style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 70%;transform:scale(1.05);"
             >
-                <img
-                    src="{{ $heroPreload }}"
-                    alt=""
-                    width="800"
-                    height="533"
-                    fetchpriority="high"
-                    decoding="async"
-                    style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 70%;transform:scale(1.05);"
-                >
-                <div style="position:absolute;inset:0;background:linear-gradient(to bottom,rgba(26,24,20,.8),rgba(26,24,20,.55),rgba(26,24,20,.75));"></div>
-            </div>
-        @endif
-    </div>
+            <div style="position:absolute;inset:0;background:linear-gradient(to bottom,rgba(26,24,20,.8),rgba(26,24,20,.55),rgba(26,24,20,.75));"></div>
+        </div>
+    @endif
+    <div id="app" data-page="{{ $page ?? 'home' }}"></div>
 </body>
 </html>

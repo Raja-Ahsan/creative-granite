@@ -125,6 +125,48 @@ export const defaultSiteContent: SiteContentPayload = {
   sections: {},
 };
 
+function mergeSiteContent(partial?: Partial<SiteContentPayload> | null): SiteContentPayload {
+  const incoming = partial && typeof partial === "object" ? partial : {};
+  return {
+    ...defaultSiteContent,
+    ...incoming,
+    settings: { ...defaultSiteContent.settings, ...(incoming.settings ?? {}) },
+    servicesPage: {
+      ...defaultSiteContent.servicesPage,
+      ...(incoming.servicesPage ?? {}),
+      repairs: {
+        ...defaultSiteContent.servicesPage.repairs,
+        ...(incoming.servicesPage?.repairs ?? {}),
+      },
+      cta: {
+        ...defaultSiteContent.servicesPage.cta,
+        ...(incoming.servicesPage?.cta ?? {}),
+      },
+    },
+    // Always prefer arrays from defaults when staging/old payloads omit keys.
+    projectTypes: incoming.projectTypes ?? defaultSiteContent.projectTypes,
+    heroSlides: incoming.heroSlides ?? defaultSiteContent.heroSlides,
+    portfolio: incoming.portfolio ?? defaultSiteContent.portfolio,
+    galleryAlbums: incoming.galleryAlbums ?? defaultSiteContent.galleryAlbums,
+    instagramPosts: incoming.instagramPosts ?? defaultSiteContent.instagramPosts,
+    materials: incoming.materials ?? defaultSiteContent.materials,
+    edgeProfiles: incoming.edgeProfiles ?? defaultSiteContent.edgeProfiles,
+    remnants: incoming.remnants ?? defaultSiteContent.remnants,
+    productCategories: incoming.productCategories ?? defaultSiteContent.productCategories,
+    products: incoming.products ?? defaultSiteContent.products,
+    services: incoming.services ?? defaultSiteContent.services,
+    serviceGuides: incoming.serviceGuides ?? defaultSiteContent.serviceGuides,
+    processSteps: incoming.processSteps ?? defaultSiteContent.processSteps,
+    faqs: incoming.faqs ?? defaultSiteContent.faqs,
+    testimonials: incoming.testimonials ?? defaultSiteContent.testimonials,
+    navLeft: incoming.navLeft ?? defaultSiteContent.navLeft,
+    navRight: incoming.navRight ?? defaultSiteContent.navRight,
+    footerNavLinks: incoming.footerNavLinks ?? defaultSiteContent.footerNavLinks,
+    footerSocialLinks: incoming.footerSocialLinks ?? defaultSiteContent.footerSocialLinks,
+    sections: { ...defaultSiteContent.sections, ...(incoming.sections ?? {}) },
+  };
+}
+
 export function getInitialSiteContent(): SiteContentPayload {
-  return window.__SITE_CONTENT__ ?? defaultSiteContent;
+  return mergeSiteContent(window.__SITE_CONTENT__);
 }
