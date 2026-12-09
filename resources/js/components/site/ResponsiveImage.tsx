@@ -3,9 +3,8 @@ import {
   defaultAlt,
   loadImageVariantManifest,
   lookupVariantMeta,
-  webpSibling,
 } from "@/utils/responsiveImage";
-import { useEffect, useState, type ImgHTMLAttributes } from "react";
+import { useEffect, useState, type ImgHTMLAttributes, type SyntheticEvent } from "react";
 
 type ResponsiveImageProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "alt" | "srcSet" | "sizes"> & {
   src: string;
@@ -24,9 +23,22 @@ function isSizedDerivative(src: string): boolean {
   return /-\d+w\.(jpe?g|png|webp)(\?.*)?$/i.test(src);
 }
 
+/** Best-effort original when a sized/WebP delivery URL 404s on staging. */
+function fallbackOriginalSrc(src: string): string {
+  const withoutSize = src.replace(/-\d+w(?=\.(?:jpe?g|png|webp)(?:\?|$))/i, "");
+  if (/\.webp(?:\?|$)/i.test(withoutSize)) {
+    const asJpg = withoutSize.replace(/\.webp(?=\?|$)/i, ".jpg");
+    const asPng = withoutSize.replace(/\.webp(?=\?|$)/i, ".png");
+    // Prefer jpg for photos; callers still keep the failed src as last resort via img retry.
+    return asJpg !== withoutSize ? asJpg : asPng;
+  }
+  return withoutSize;
+}
+
 /**
- * Serves WebP when available. Adds responsive srcset only for variants listed in
- * /image-variants.json (written by `php artisan images:optimize`) — never invents missing -Nw files.
+ * Serves WebP only when an explicit webpSrcSet is known (caller or verified manifest).
+ * Never invents same-basename `.webp` URLs — staging often has originals without derivatives,
+ * and a 404 WebP <source> breaks the whole <picture> instead of falling back to <img>.
  */
 export function ResponsiveImage({
   src,
@@ -42,6 +54,7 @@ export function ResponsiveImage({
   srcSet: srcSetProp,
   webpSrcSet: webpSrcSetProp,
   style,
+  onError,
   ...rest
 }: ResponsiveImageProps) {
   const resolvedSrc = (src || "").trim();
@@ -50,27 +63,33 @@ export function ResponsiveImage({
   const [webpSrcSet, setWebpSrcSet] = useState<string | undefined>(webpSrcSetProp);
   const [intrinsicWidth, setIntrinsicWidth] = useState<number | undefined>(width);
   const [intrinsicHeight, setIntrinsicHeight] = useState<number | undefined>(height);
+  const [useOriginalOnly, setUseOriginalOnly] = useState(false);
+  const [fallbackSrc, setFallbackSrc] = useState<string | null>(null);
 
   useEffect(() => {
     setSrcSet(srcSetProp);
     setWebpSrcSet(webpSrcSetProp);
     setIntrinsicWidth(width);
     setIntrinsicHeight(height);
+    setUseOriginalOnly(false);
+    setFallbackSrc(null);
   }, [srcSetProp, webpSrcSetProp, width, height, resolvedSrc]);
 
   useEffect(() => {
     // Sized delivery URLs (e.g. hero -800w.webp) should not invent nested srcsets.
-    if (!resolvedSrc || srcSetProp || sized) {
+    if (!resolvedSrc || srcSetProp || sized || useOriginalOnly) {
       return;
     }
 
     let cancelled = false;
     loadImageVariantManifest().then((manifest) => {
-      if (cancelled) return;
+      if (cancelled || useOriginalOnly) return;
       const meta = lookupVariantMeta(resolvedSrc, manifest);
       if (!meta?.widths?.length) return;
+      // Only attach raster srcset from the original extension. WebP sources are applied
+      // only when the caller already provided a known-good webpSrcSet — a stale manifest
+      // listing widths does not prove -Nw.webp files exist on this host.
       setSrcSet(buildSrcSet(resolvedSrc, meta.widths, false));
-      setWebpSrcSet(buildSrcSet(resolvedSrc, meta.widths, true));
       if (!width && meta.width) setIntrinsicWidth(meta.width);
       if (!height && meta.height) setIntrinsicHeight(meta.height);
     });
@@ -78,24 +97,39 @@ export function ResponsiveImage({
     return () => {
       cancelled = true;
     };
-  }, [resolvedSrc, srcSetProp, width, height, sized]);
+  }, [resolvedSrc, srcSetProp, width, height, sized, useOriginalOnly]);
 
   if (!resolvedSrc) {
     return null;
   }
 
   const resolvedAlt = decorative ? "" : defaultAlt(alt, fallbackAlt);
-  const webpSrc = sized ? null : webpSibling(resolvedSrc);
+  const displaySrc = fallbackSrc || resolvedSrc;
+  const activeSrcSet = useOriginalOnly || sized ? undefined : srcSet;
+  const activeWebpSrcSet = useOriginalOnly ? undefined : webpSrcSet;
+
+  const handleError = (event: SyntheticEvent<HTMLImageElement>) => {
+    if (!useOriginalOnly) {
+      const next = fallbackOriginalSrc(resolvedSrc);
+      setUseOriginalOnly(true);
+      setSrcSet(undefined);
+      setWebpSrcSet(undefined);
+      if (next !== resolvedSrc) {
+        setFallbackSrc(next);
+      }
+    }
+    onError?.(event);
+  };
 
   return (
     <picture className="contents">
-      {webpSrc && (
-        <source type="image/webp" srcSet={webpSrcSet || webpSrc} sizes={sizes} />
+      {activeWebpSrcSet && (
+        <source type="image/webp" srcSet={activeWebpSrcSet} sizes={sizes} />
       )}
       <img
-        src={resolvedSrc}
-        srcSet={sized ? undefined : srcSet}
-        sizes={!sized && srcSet ? sizes : undefined}
+        src={displaySrc}
+        srcSet={activeSrcSet}
+        sizes={activeSrcSet ? sizes : undefined}
         alt={resolvedAlt}
         className={className}
         loading={loading}
@@ -103,6 +137,7 @@ export function ResponsiveImage({
         width={intrinsicWidth}
         height={intrinsicHeight}
         style={style}
+        onError={handleError}
         {...rest}
       />
     </picture>

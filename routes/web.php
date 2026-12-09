@@ -16,6 +16,7 @@ use App\Http\Controllers\ProductsController;
 use App\Http\Controllers\ServiceShowController;
 use App\Http\Controllers\ServicesController;
 use App\Http\Controllers\SitemapController;
+use App\Support\ServiceUrl;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
@@ -31,7 +32,9 @@ Route::get('/remnants', RemnantsController::class)->name('remnants');
 Route::get('/products/{product:slug}', ProductDetailController::class)->name('products.show');
 Route::get('/process', ProcessController::class)->name('process');
 Route::get('/services', ServicesController::class)->name('services');
-Route::get('/services/{slug}', ServiceShowController::class)->name('services.show');
+Route::get('/services/{slug}', function (string $slug) {
+    return redirect(ServiceUrl::path($slug), 301);
+})->where('slug', '[A-Za-z0-9\-]+')->name('services.show.legacy');
 Route::get('/contact', ContactController::class)->name('contact');
 Route::post('/contact', [ContactFormController::class, 'store'])
     ->middleware('throttle:5,1')
@@ -59,3 +62,8 @@ Route::get('/download-storage', function () {
     return response()->download($file);
 });
 require __DIR__.'/auth.php';
+
+// Root-level service pages — registered last so fixed app routes always win.
+Route::get('/{slug}', ServiceShowController::class)
+    ->where('slug', ServiceUrl::routeConstraint())
+    ->name('services.show');

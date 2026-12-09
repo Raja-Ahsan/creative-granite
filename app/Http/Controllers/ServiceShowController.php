@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Service;
 use App\Models\ServiceGuide;
 use App\Services\SiteContentService;
+use App\Support\ServiceUrl;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 
@@ -12,6 +13,10 @@ class ServiceShowController extends Controller
 {
     public function __invoke(string $slug, SiteContentService $siteContent): View
     {
+        abort_if(ServiceUrl::isReserved($slug), 404);
+
+        $canonicalUrl = ServiceUrl::url($slug);
+
         $guide = ServiceGuide::query()
             ->with(['materials', 'steps', 'faqs', 'buttons'])
             ->where('slug', $slug)
@@ -28,6 +33,7 @@ class ServiceShowController extends Controller
                 'metaTitle' => $guide->meta_title ?: ($guide->title.' — Creative Granite & Design'),
                 'metaDescription' => $guide->meta_description
                     ?: Str::limit(strip_tags((string) $guide->materials_intro), 160),
+                'canonicalUrl' => $canonicalUrl,
             ]);
         }
 
@@ -50,6 +56,7 @@ class ServiceShowController extends Controller
             ],
             'metaTitle' => ($service->meta_title ?: $service->title).' — Creative Granite & Design',
             'metaDescription' => $service->meta_description ?: $excerpt,
+            'canonicalUrl' => $canonicalUrl,
         ]);
     }
 }

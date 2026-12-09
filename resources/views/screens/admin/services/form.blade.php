@@ -28,7 +28,7 @@
                             class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
                         />
                         <p class="mt-1 text-xs text-gray-500">
-                            URL: /services/<span id="slug-preview">{{ old('slug', $item->slug ?: 'your-slug') }}</span>
+                            URL: /<span id="slug-preview">{{ old('slug', $item->slug ?: 'your-slug') }}</span>
                             — leave blank to auto-generate from title.
                         </p>
                     </div>

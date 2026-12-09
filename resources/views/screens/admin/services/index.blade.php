@@ -60,8 +60,8 @@
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ $item->sort_order }}</td>
                             <td class="px-6 py-4 text-sm text-gray-900">{{ $item->title }}</td>
                             <td class="px-6 py-4 text-sm text-gray-500">
-                                <a href="{{ route('services.show', $item) }}" target="_blank" class="text-indigo-600 hover:text-indigo-800">
-                                    /services/{{ $item->slug }}
+                                <a href="{{ route('services.show', $item->slug) }}" target="_blank" class="text-indigo-600 hover:text-indigo-800">
+                                    /{{ $item->slug }}
                                 </a>
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $item->is_active ? 'Yes' : 'No' }}</td>

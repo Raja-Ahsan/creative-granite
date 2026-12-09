@@ -31,7 +31,7 @@
                     <tr class="hover:bg-gray-50">
                         <td class="whitespace-nowrap px-6 py-4 text-sm text-gray-900">{{ $item->sort_order }}</td>
                         <td class="px-6 py-4 text-sm font-medium text-gray-900">{{ $item->title }}</td>
-                        <td class="px-6 py-4 text-sm text-gray-600">/services/{{ $item->slug }}</td>
+                        <td class="px-6 py-4 text-sm text-gray-600">/{{ $item->slug }}</td>
                         @unless ($isServiceArea)
                             <td class="whitespace-nowrap px-6 py-4 text-sm text-gray-500">{{ $item->show_in_nav ? 'Yes' : 'No' }}</td>
                         @endunless

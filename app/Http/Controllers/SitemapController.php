@@ -7,6 +7,7 @@ use App\Models\Material;
 use App\Models\Product;
 use App\Models\Service;
 use App\Models\ServiceGuide;
+use App\Support\ServiceUrl;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Schema;
 
@@ -42,7 +43,7 @@ class SitemapController extends Controller
                 ->get(['slug', 'updated_at'])
                 ->each(function (ServiceGuide $guide) use ($add) {
                     $add(
-                        '/services/'.$guide->slug,
+                        ServiceUrl::path($guide->slug),
                         optional($guide->updated_at)?->toDateString(),
                         'weekly',
                         '0.8'
@@ -68,7 +69,7 @@ class SitemapController extends Controller
                         return;
                     }
                     $add(
-                        '/services/'.$service->slug,
+                        ServiceUrl::path($service->slug),
                         optional($service->updated_at)?->toDateString(),
                         'weekly',
                         '0.7'

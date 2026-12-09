@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Support\HeadingTag;
+use App\Support\ServiceUrl;
 use App\Models\EdgeProfile;
 use App\Models\Faq;
 use App\Models\Remnant;
@@ -280,7 +281,7 @@ class SiteContentService
                     ->map(fn (ServiceGuide $guide) => [
                         'title' => $guide->title,
                         'slug' => $guide->slug,
-                        'href' => '/services/'.$guide->slug,
+                        'href' => ServiceUrl::path($guide->slug),
                     ])
                     ->values()
                     ->all()

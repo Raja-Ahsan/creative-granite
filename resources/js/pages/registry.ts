@@ -44,8 +44,23 @@ export function resolvePage(name: string | undefined): ComponentType {
     return WorkGalleryPage;
   }
 
-  if (path.startsWith("/services/") && path !== "/services") {
+  const isLegacyServicePath = path.startsWith("/services/") && path !== "/services";
+  const isRootServicePath =
+    /^\/[^/]+$/.test(path) &&
+    path !== "/services" &&
+    !pathPageMap[path] &&
+    path !== "/products" &&
+    path !== "/process" &&
+    (typeof window !== "undefined" &&
+      (window.__SITE_PAGE__ === "service-guide" ||
+        window.__SITE_PAGE__ === "service-detail" ||
+        Boolean(window.__SITE_SERVICE_GUIDE__)));
+
+  if (isLegacyServicePath || isRootServicePath) {
     if (typeof window !== "undefined" && window.__SITE_SERVICE_GUIDE__) {
+      return ServiceGuidePage;
+    }
+    if (typeof window !== "undefined" && window.__SITE_PAGE__ === "service-guide") {
       return ServiceGuidePage;
     }
     return ServiceDetailPage;

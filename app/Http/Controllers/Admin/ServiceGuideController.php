@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\Concerns\HandlesImageUpload;
 use App\Http\Controllers\Controller;
 use App\Models\ServiceGuide;
 use App\Support\HeadingTag;
+use App\Support\ServiceUrl;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -198,6 +199,7 @@ class ServiceGuideController extends Controller
                 'string',
                 'max:255',
                 'regex:/^[a-z0-9]+(?:-[a-z0-9]+)*$/',
+                Rule::notIn(ServiceUrl::reservedSegments()),
                 Rule::unique('service_guides', 'slug')->ignore($guide?->id),
             ],
             'meta_title' => ['nullable', 'string', 'max:255'],
@@ -396,14 +398,15 @@ class ServiceGuideController extends Controller
     private function resolveSlug(?string $slug, string $title, ?ServiceGuide $guide = null): string
     {
         $candidate = filled($slug) ? Str::slug($slug) : Str::slug($title);
-        if ($candidate === '') {
+        if ($candidate === '' || ServiceUrl::isReserved($candidate)) {
             $candidate = 'service-guide';
         }
 
         $base = $candidate;
         $i = 2;
         while (
-            ServiceGuide::query()
+            ServiceUrl::isReserved($candidate)
+            || ServiceGuide::query()
                 ->when($guide, fn ($q) => $q->where('id', '!=', $guide->id))
                 ->where('slug', $candidate)
                 ->exists()

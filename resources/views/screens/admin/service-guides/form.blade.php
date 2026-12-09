@@ -45,7 +45,7 @@
                 <div class="mb-4">
                     <label for="slug" class="block text-sm font-medium text-gray-700">Slug</label>
                     <input type="text" name="slug" id="slug" value="{{ old('slug', $item->slug) }}" pattern="[a-z0-9]+(-[a-z0-9]+)*" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
-                    <p class="mt-1 text-xs text-gray-500">URL: /services/<span id="slug-preview">{{ old('slug', $item->slug ?: 'your-slug') }}</span></p>
+                    <p class="mt-1 text-xs text-gray-500">URL: /<span id="slug-preview">{{ old('slug', $item->slug ?: 'your-slug') }}</span></p>
                 </div>
             </div>
             <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">

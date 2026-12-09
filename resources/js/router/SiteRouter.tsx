@@ -51,9 +51,68 @@ const SiteRouterContext = createContext<SiteRouterContextValue>({
   navigate: () => undefined,
 });
 
+const RESERVED_ROOT_SEGMENTS = new Set([
+  "admin",
+  "api",
+  "build",
+  "confirm-password",
+  "contact",
+  "dashboard",
+  "download-storage",
+  "email",
+  "estimate-request",
+  "forgot-password",
+  "gallery",
+  "login",
+  "logout",
+  "materials",
+  "password",
+  "process",
+  "products",
+  "profile",
+  "register",
+  "remnants",
+  "reset-password",
+  "services",
+  "storage",
+  "up",
+  "verify-email",
+  "warranty-request",
+  "work",
+]);
+
 function normalizePath(path: string): string {
   const clean = path.replace(/\/$/, "");
   return clean === "" ? "/" : clean;
+}
+
+function rootSegment(pathname: string): string | null {
+  const match = normalizePath(pathname).match(/^\/([^/]+)$/);
+  return match?.[1] ?? null;
+}
+
+function isKnownServiceSlug(slug: string): boolean {
+  if (RESERVED_ROOT_SEGMENTS.has(slug)) return false;
+  const content = typeof window !== "undefined" ? window.__SITE_CONTENT__ : undefined;
+  if (content?.serviceGuides?.some((guide) => guide.slug === slug)) return true;
+  if (content?.services?.some((service) => service.slug === slug)) return true;
+  return false;
+}
+
+function isServicePagePath(pathname: string): boolean {
+  const legacy = /^\/services\/[^/]+\/?$/.test(pathname);
+  if (legacy) return true;
+
+  const slug = rootSegment(pathname);
+  if (!slug) return false;
+
+  if (typeof window !== "undefined") {
+    if (window.__SITE_PAGE__ === "service-guide" || window.__SITE_PAGE__ === "service-detail") {
+      return !RESERVED_ROOT_SEGMENTS.has(slug);
+    }
+  }
+
+  return isKnownServiceSlug(slug);
 }
 
 function resolvePage(pathname: string): ComponentType {
@@ -69,8 +128,15 @@ function resolvePage(pathname: string): ComponentType {
   if (path === "/contact") return ContactPage;
   if (path.startsWith("/materials/")) return MaterialDetailPage;
   if (path.startsWith("/products/")) return ProductDetailPage;
-  if (path.startsWith("/services/")) {
+
+  if (isServicePagePath(path)) {
     if (typeof window !== "undefined" && window.__SITE_PAGE__ === "service-guide") {
+      return ServiceGuidePage;
+    }
+    if (typeof window !== "undefined" && window.__SITE_PAGE__ === "service-detail") {
+      return ServiceDetailPage;
+    }
+    if (typeof window !== "undefined" && window.__SITE_SERVICE_GUIDE__) {
       return ServiceGuidePage;
     }
     return ServiceDetailPage;
@@ -214,10 +280,9 @@ export function SiteRouterProvider({ children }: { children?: ReactNode }) {
         return;
       }
 
-      // Service guide pages are SSR-backed (__SITE_SERVICE_GUIDE__). A client-side
-      // route swap would change the URL but keep the previous guide payload.
-      // Allow a normal browser navigation so the correct slug always loads fresh.
-      if (/^\/services\/[^/]+\/?$/.test(url.pathname)) {
+      // Service pages are SSR-backed. A client-side route swap would change the URL
+      // but keep the previous guide/detail payload. Allow a full browser navigation.
+      if (isServicePagePath(url.pathname)) {
         return;
       }
 
@@ -253,8 +318,17 @@ export function useSiteRouter(): SiteRouterContextValue {
 
 export function useServiceSlug(): string | undefined {
   const { pathname } = useSiteRouter();
-  const match = pathname.match(/^\/services\/([^/]+)$/);
-  return match?.[1];
+  const path = normalizePath(pathname);
+  const legacy = path.match(/^\/services\/([^/]+)$/);
+  if (legacy) return legacy[1];
+
+  const slug = rootSegment(path);
+  if (!slug || RESERVED_ROOT_SEGMENTS.has(slug)) return undefined;
+  return slug;
+}
+
+export function servicePageHref(slug: string): string {
+  return `/${slug}`;
 }
 
 export function useWorkGallerySlug(): string | undefined {

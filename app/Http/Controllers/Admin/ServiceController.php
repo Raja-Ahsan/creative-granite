@@ -8,6 +8,7 @@ use App\Models\Service;
 use App\Models\SiteSetting;
 use App\Services\SiteContentService;
 use App\Support\HeadingTag;
+use App\Support\ServiceUrl;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -128,6 +129,7 @@ class ServiceController extends Controller
                 'string',
                 'max:255',
                 'regex:/^[a-z0-9]+(?:-[a-z0-9]+)*$/',
+                Rule::notIn(ServiceUrl::reservedSegments()),
                 Rule::unique('services', 'slug')->ignore($service?->id),
             ],
             'excerpt' => ['nullable', 'string', 'max:500'],
@@ -148,7 +150,7 @@ class ServiceController extends Controller
     {
         $candidate = filled($slug) ? Str::slug($slug) : Str::slug($title);
 
-        if ($candidate === '') {
+        if ($candidate === '' || ServiceUrl::isReserved($candidate)) {
             $candidate = 'service';
         }
 
@@ -156,7 +158,8 @@ class ServiceController extends Controller
         $counter = 1;
 
         while (
-            Service::query()
+            ServiceUrl::isReserved($candidate)
+            || Service::query()
                 ->when($service, fn ($query) => $query->whereKeyNot($service->getKey()))
                 ->where('slug', $candidate)
                 ->exists()
