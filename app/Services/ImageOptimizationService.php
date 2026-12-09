@@ -338,17 +338,21 @@ class ImageOptimizationService
         $target = $dir.DIRECTORY_SEPARATOR.$name.'-'.$maxWidth.'w.webp';
 
         if (! is_file($target) && function_exists('imagewebp')) {
-            $image = $this->loadImage($absolute);
-            if ($image) {
-                $srcW = imagesx($image);
-                $srcH = imagesy($image);
-                if ($srcW > $maxWidth) {
-                    $resized = $this->resize($image, $srcW, $srcH, $maxWidth);
+            try {
+                $image = $this->loadImage($absolute);
+                if ($image) {
+                    $srcW = imagesx($image);
+                    $srcH = imagesy($image);
+                    if ($srcW > $maxWidth) {
+                        $resized = $this->resize($image, $srcW, $srcH, $maxWidth);
+                        imagedestroy($image);
+                        $image = $resized;
+                    }
+                    @imagewebp($image, $target, self::WEBP_QUALITY);
                     imagedestroy($image);
-                    $image = $resized;
                 }
-                imagewebp($image, $target, self::WEBP_QUALITY);
-                imagedestroy($image);
+            } catch (Throwable) {
+                // Fall through to original / sibling URL if on-demand write fails.
             }
         }
 
@@ -504,23 +508,27 @@ class ImageOptimizationService
 
     public function rememberManifestEntry(string $publicUrl, array $widths, ?int $width = null, ?int $height = null): void
     {
-        $path = parse_url($publicUrl, PHP_URL_PATH);
-        if (! is_string($path) || $path === '') {
-            return;
-        }
+        try {
+            $path = parse_url($publicUrl, PHP_URL_PATH);
+            if (! is_string($path) || $path === '') {
+                return;
+            }
 
-        $manifest = $this->readManifest();
-        $entry = [
-            'widths' => array_values(array_unique(array_map('intval', $widths))),
-        ];
-        if ($width) {
-            $entry['width'] = $width;
+            $manifest = $this->readManifest();
+            $entry = [
+                'widths' => array_values(array_unique(array_map('intval', $widths))),
+            ];
+            if ($width) {
+                $entry['width'] = $width;
+            }
+            if ($height) {
+                $entry['height'] = $height;
+            }
+            $manifest[$path] = $entry;
+            $this->writeManifest($manifest);
+        } catch (Throwable) {
+            // Never break page renders if public/ is not writable on staging.
         }
-        if ($height) {
-            $entry['height'] = $height;
-        }
-        $manifest[$path] = $entry;
-        $this->writeManifest($manifest);
     }
 
     /**

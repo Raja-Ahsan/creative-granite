@@ -19,6 +19,11 @@ class GzipEncodeResponse
         /** @var Response $response */
         $response = $next($request);
 
+        // Staging/production should use Apache/Nginx compression — avoid double-gzip bugs.
+        if (! app()->environment(['local', 'development'])) {
+            return $response;
+        }
+
         if ($response instanceof BinaryFileResponse || $response instanceof StreamedResponse) {
             return $response;
         }

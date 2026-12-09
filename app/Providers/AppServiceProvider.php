@@ -52,7 +52,8 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         // Avoid speculative modulepreloads fighting the LCP image on the public site.
-        Vite::usePreloadTagAttributes(fn (string $src, string $url, array|null $chunk, array|null $manifest) => false);
+        // Do not type-hint $src as string — Laravel may pass null for some chunks (PHP 8 TypeError → 500).
+        Vite::usePreloadTagAttributes(fn ($src, $url, $chunk, $manifest) => false);
 
         $clearSiteContentCache = static fn () => SiteContentService::clearCache();
 
