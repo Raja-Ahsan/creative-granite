@@ -316,6 +316,47 @@ class ImageOptimizationService
     }
 
     /**
+     * Prefer an existing `{name}-{maxWidth}w.webp` for UI chrome (logo).
+     * Never invents or creates files during a page render — missing derivatives
+     * must be produced by `php artisan images:optimize` (or upload hooks).
+     */
+    public function existingCompactOrOriginal(string $publicUrl, int $maxWidth = 480): string
+    {
+        $publicUrl = trim($publicUrl);
+        if ($publicUrl === '') {
+            return $publicUrl;
+        }
+
+        // If a compact path was stored/returned already but the file is gone, recover.
+        if (preg_match('/-\d+w\.webp(?:\?.*)?$/i', $publicUrl)) {
+            $compactAbs = $this->absoluteFromPublicUrl($publicUrl);
+            if ($compactAbs && is_file($compactAbs)) {
+                return $publicUrl;
+            }
+
+            foreach (['.png', '.jpg', '.jpeg', '.webp'] as $ext) {
+                $candidate = (string) preg_replace('/-\d+w\.webp(?:\?.*)?$/i', $ext, $publicUrl);
+                $candidateAbs = $this->absoluteFromPublicUrl($candidate);
+                if ($candidateAbs && is_file($candidateAbs)) {
+                    return $candidate;
+                }
+            }
+
+            return $publicUrl;
+        }
+
+        $absolute = $this->absoluteFromPublicUrl($publicUrl);
+        if ($absolute && is_file($absolute)) {
+            $target = dirname($absolute).DIRECTORY_SEPARATOR.pathinfo($absolute, PATHINFO_FILENAME).'-'.$maxWidth.'w.webp';
+            if (is_file($target)) {
+                return $this->publicUrlFromAbsolute($target) ?? $publicUrl;
+            }
+        }
+
+        return $publicUrl;
+    }
+
+    /**
      * Return a compact WebP URL for UI chrome (logo, etc.) without changing the DB.
      * Creates `{name}-{maxWidth}w.webp` beside the original when missing.
      */
@@ -324,6 +365,11 @@ class ImageOptimizationService
         $publicUrl = trim($publicUrl);
         if ($publicUrl === '') {
             return $publicUrl;
+        }
+
+        $existing = $this->existingCompactOrOriginal($publicUrl, $maxWidth);
+        if ($existing !== $publicUrl || preg_match('/-\d+w\.webp(?:\?.*)?$/i', $existing)) {
+            return $existing;
         }
 
         $absolute = $this->absoluteFromPublicUrl($publicUrl);

@@ -56,8 +56,9 @@ class SiteContentService
 
         $payload = [
             'settings' => [
-                // Compact display URL only (filesystem WebP). DB logo_path unchanged.
-                'logo' => app(ImageOptimizationService::class)->compactWebpUrl(
+                // Prefer compact WebP only when the derivative exists on THIS host.
+                // Staging often has the original PNG without -480w.webp; never point at a missing file.
+                'logo' => app(ImageOptimizationService::class)->existingCompactOrOriginal(
                     $settings['logo_path'] ?? '/images/site/update-logo.png',
                     480
                 ),
