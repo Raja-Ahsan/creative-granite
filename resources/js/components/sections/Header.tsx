@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { ResponsiveImage } from "@/components/site/ResponsiveImage";
 import { useEstimateModal } from "@/contexts/EstimateModalContext";
 import { useSiteContent } from "@/contexts/SiteContentContext";
 
@@ -110,11 +111,14 @@ export function Header() {
         </nav>
 
         <a href="/" className="flex justify-center" data-cursor="home">
-          <img
+          <ResponsiveImage
             src={settings.logo}
             alt="Creative Granite & Design"
             loading="eager"
-            decoding="async"
+            fetchPriority="low"
+            sizes="240px"
+            width={480}
+            height={160}
             className="h-14 w-auto max-w-[240px] object-contain lg:h-[4.5rem]"
           />
         </a>
@@ -138,9 +142,14 @@ export function Header() {
 
       <div className="mx-auto flex min-w-0 max-w-[1400px] items-center justify-between gap-2 px-4 py-3 md:hidden">
         <a href="/" className="min-w-0 flex-1 overflow-hidden" data-cursor="home">
-          <img
+          <ResponsiveImage
             src={settings.logo}
             alt="Creative Granite & Design"
+            loading="eager"
+            fetchPriority="low"
+            sizes="180px"
+            width={360}
+            height={120}
             className="block h-11 w-auto max-w-full object-contain object-left sm:h-14"
           />
         </a>

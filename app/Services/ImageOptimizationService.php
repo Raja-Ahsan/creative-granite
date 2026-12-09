@@ -9,15 +9,17 @@ use Throwable;
 
 class ImageOptimizationService
 {
-    public const WIDTHS = [800, 1200, 1600, 2000];
+    public const WIDTHS = [400, 800, 1200, 1600];
 
-    public const WEBP_QUALITY = 85;
+    public const WEBP_QUALITY = 78;
 
-    public const JPEG_QUALITY = 85;
+    public const JPEG_QUALITY = 82;
 
-    public const PNG_COMPRESSION = 6;
+    public const PNG_COMPRESSION = 7;
 
     public const MAX_LONG_EDGE = 2400;
+
+    public const MANIFEST_RELATIVE = 'image-variants.json';
 
     /**
      * Store an uploaded image on the public disk and generate WebP + responsive variants.
@@ -77,6 +79,9 @@ class ImageOptimizationService
             $width = imagesx($image);
             $height = imagesy($image);
 
+            // Re-encode the original only when capping resizes it, or on first optimize
+            // (no WebP sibling yet) so EXIF/metadata is stripped without repeated JPEG loss.
+            $wroteOriginal = false;
             if ($capLongEdge) {
                 $capped = $this->capLongEdge($image, $width, $height, self::MAX_LONG_EDGE);
                 if ($capped !== $image) {
@@ -85,11 +90,18 @@ class ImageOptimizationService
                     $width = $capped['width'];
                     $height = $capped['height'];
                     $this->writeImage($image, $absolutePath);
+                    $wroteOriginal = true;
                 }
+            }
+
+            $webpSiblingPath = $this->webpPath($absolutePath);
+            if (! $wroteOriginal && ! is_file($webpSiblingPath)) {
+                $this->writeImage($image, $absolutePath);
             }
 
             $this->writeWebpSibling($image, $absolutePath);
 
+            $createdWidths = [];
             if ($createVariants) {
                 foreach (self::WIDTHS as $targetWidth) {
                     if ($width <= $targetWidth) {
@@ -101,10 +113,16 @@ class ImageOptimizationService
                     $this->writeImage($variant, $variantPath);
                     $this->writeWebpSibling($variant, $variantPath);
                     imagedestroy($variant);
+                    $createdWidths[] = $targetWidth;
                 }
             }
 
             imagedestroy($image);
+
+            $publicUrl = $this->publicUrlFromAbsolute($absolutePath);
+            if ($publicUrl) {
+                $this->rememberManifestEntry($publicUrl, $createdWidths, $width, $height);
+            }
 
             return true;
         } catch (Throwable $e) {
@@ -295,5 +313,277 @@ class ImageOptimizationService
         $ext = pathinfo($absolutePath, PATHINFO_EXTENSION);
 
         return $dir.DIRECTORY_SEPARATOR.$name.'-'.$width.'w.'.$ext;
+    }
+
+    /**
+     * Return a compact WebP URL for UI chrome (logo, etc.) without changing the DB.
+     * Creates `{name}-{maxWidth}w.webp` beside the original when missing.
+     */
+    public function compactWebpUrl(string $publicUrl, int $maxWidth = 480): string
+    {
+        $publicUrl = trim($publicUrl);
+        if ($publicUrl === '') {
+            return $publicUrl;
+        }
+
+        $absolute = $this->absoluteFromPublicUrl($publicUrl);
+        if (! $absolute || ! is_file($absolute) || ! $this->isSupportedImage($absolute)) {
+            $webp = $this->webpSiblingPublicUrl($publicUrl);
+
+            return $webp ?? $publicUrl;
+        }
+
+        $dir = dirname($absolute);
+        $name = pathinfo($absolute, PATHINFO_FILENAME);
+        $target = $dir.DIRECTORY_SEPARATOR.$name.'-'.$maxWidth.'w.webp';
+
+        if (! is_file($target) && function_exists('imagewebp')) {
+            $image = $this->loadImage($absolute);
+            if ($image) {
+                $srcW = imagesx($image);
+                $srcH = imagesy($image);
+                if ($srcW > $maxWidth) {
+                    $resized = $this->resize($image, $srcW, $srcH, $maxWidth);
+                    imagedestroy($image);
+                    $image = $resized;
+                }
+                imagewebp($image, $target, self::WEBP_QUALITY);
+                imagedestroy($image);
+            }
+        }
+
+        if (is_file($target)) {
+            $url = $this->publicUrlFromAbsolute($target);
+            if ($url) {
+                $this->rememberManifestEntry($publicUrl, array_values(array_unique(array_merge(
+                    $this->discoverExistingVariants($publicUrl)['widths'],
+                    [$maxWidth]
+                ))));
+
+                return $url;
+            }
+        }
+
+        $webp = $this->webpSiblingPublicUrl($publicUrl);
+
+        return $webp ?? $publicUrl;
+    }
+
+    public function webpSiblingPublicUrl(string $publicUrl): ?string
+    {
+        if (! preg_match('/\.(jpe?g|png)$/i', $publicUrl)) {
+            return null;
+        }
+
+        $webpUrl = (string) preg_replace('/\.(jpe?g|png)$/i', '.webp', $publicUrl);
+        $absolute = $this->absoluteFromPublicUrl($webpUrl);
+
+        return ($absolute && is_file($absolute)) ? $webpUrl : null;
+    }
+
+    /**
+     * Prefer an existing smaller WebP variant for LCP preload (hero).
+     */
+    public function preferredPreloadUrl(string $publicUrl, int $preferredWidth = 1200): string
+    {
+        $publicUrl = trim($publicUrl);
+        if ($publicUrl === '') {
+            return $publicUrl;
+        }
+
+        // Already a sized derivative — do not nest -800w-1200w paths.
+        if (preg_match('/-\d+w\.(jpe?g|png|webp)(\?.*)?$/i', $publicUrl)) {
+            if (str_ends_with(strtolower(parse_url($publicUrl, PHP_URL_PATH) ?: $publicUrl), '.webp')) {
+                return $publicUrl;
+            }
+
+            return $this->webpSiblingPublicUrl($publicUrl) ?? $publicUrl;
+        }
+
+        $absolute = $this->absoluteFromPublicUrl($publicUrl);
+        if (! $absolute || ! is_file($absolute)) {
+            return $this->webpSiblingPublicUrl($publicUrl) ?? $publicUrl;
+        }
+
+        $candidate = $this->variantPath($absolute, $preferredWidth);
+        $webpCandidate = $this->webpPath($candidate);
+        if (is_file($webpCandidate)) {
+            return $this->publicUrlFromAbsolute($webpCandidate) ?? $publicUrl;
+        }
+
+        // Prefer next-smaller existing WebP variant over a huge full-size sibling.
+        foreach (array_reverse(self::WIDTHS) as $width) {
+            if ($width > $preferredWidth) {
+                continue;
+            }
+            $alt = $this->webpPath($this->variantPath($absolute, $width));
+            if (is_file($alt)) {
+                return $this->publicUrlFromAbsolute($alt) ?? $publicUrl;
+            }
+        }
+
+        // Create the preferred WebP on demand (same as logo compact path) — never ship a 100KB+ full sibling for LCP.
+        return $this->compactWebpUrl($publicUrl, $preferredWidth);
+    }
+
+    /**
+     * Map an absolute filesystem path under public/ (or storage link) to a public URL path.
+     */
+    public function publicUrlFromAbsolute(string $absolutePath): ?string
+    {
+        $absolutePath = str_replace('\\', '/', $absolutePath);
+        $publicRoot = str_replace('\\', '/', public_path());
+        $storageRoot = str_replace('\\', '/', storage_path('app/public'));
+
+        if (str_starts_with($absolutePath, $publicRoot.'/')) {
+            return substr($absolutePath, strlen($publicRoot));
+        }
+
+        if (str_starts_with($absolutePath, $storageRoot.'/')) {
+            return '/storage/'.ltrim(substr($absolutePath, strlen($storageRoot.'/')), '/');
+        }
+
+        return null;
+    }
+
+    /**
+     * Discover existing width variants on disk for a public URL (no invented paths).
+     *
+     * @return array{widths: list<int>, width: ?int, height: ?int}
+     */
+    public function discoverExistingVariants(string $publicUrl): array
+    {
+        $absolute = $this->absoluteFromPublicUrl($publicUrl);
+        $widths = [];
+        $width = null;
+        $height = null;
+
+        if ($absolute && is_file($absolute)) {
+            $info = @getimagesize($absolute);
+            if (is_array($info)) {
+                $width = (int) $info[0];
+                $height = (int) $info[1];
+            }
+
+            foreach (self::WIDTHS as $targetWidth) {
+                if (is_file($this->variantPath($absolute, $targetWidth))) {
+                    $widths[] = $targetWidth;
+                }
+            }
+        }
+
+        return [
+            'widths' => $widths,
+            'width' => $width,
+            'height' => $height,
+        ];
+    }
+
+    public function absoluteFromPublicUrl(string $publicUrl): ?string
+    {
+        $path = parse_url($publicUrl, PHP_URL_PATH);
+        if (! is_string($path) || $path === '') {
+            return null;
+        }
+
+        $path = rawurldecode($path);
+
+        if (str_starts_with($path, '/storage/')) {
+            $relative = substr($path, strlen('/storage/'));
+
+            return storage_path('app/public/'.str_replace('/', DIRECTORY_SEPARATOR, $relative));
+        }
+
+        $publicFile = public_path(ltrim(str_replace('/', DIRECTORY_SEPARATOR, $path), DIRECTORY_SEPARATOR));
+        if (is_file($publicFile)) {
+            return $publicFile;
+        }
+
+        return null;
+    }
+
+    public function rememberManifestEntry(string $publicUrl, array $widths, ?int $width = null, ?int $height = null): void
+    {
+        $path = parse_url($publicUrl, PHP_URL_PATH);
+        if (! is_string($path) || $path === '') {
+            return;
+        }
+
+        $manifest = $this->readManifest();
+        $entry = [
+            'widths' => array_values(array_unique(array_map('intval', $widths))),
+        ];
+        if ($width) {
+            $entry['width'] = $width;
+        }
+        if ($height) {
+            $entry['height'] = $height;
+        }
+        $manifest[$path] = $entry;
+        $this->writeManifest($manifest);
+    }
+
+    /**
+     * Rebuild the public manifest from what currently exists on disk for known keys + freshly optimized files.
+     */
+    public function rebuildManifestFromDisk(array $publicUrls = []): int
+    {
+        $manifest = $this->readManifest();
+        $urls = array_unique(array_merge(array_keys($manifest), $publicUrls));
+        $count = 0;
+
+        foreach ($urls as $url) {
+            $meta = $this->discoverExistingVariants((string) $url);
+            $path = parse_url((string) $url, PHP_URL_PATH);
+            if (! is_string($path) || $path === '') {
+                continue;
+            }
+            if ($meta['widths'] === [] && ! $meta['width']) {
+                unset($manifest[$path]);
+                continue;
+            }
+            $manifest[$path] = array_filter([
+                'widths' => $meta['widths'],
+                'width' => $meta['width'],
+                'height' => $meta['height'],
+            ], static fn ($v) => $v !== null && $v !== []);
+            $count++;
+        }
+
+        $this->writeManifest($manifest);
+
+        return $count;
+    }
+
+    public function manifestPublicPath(): string
+    {
+        return public_path(self::MANIFEST_RELATIVE);
+    }
+
+    private function readManifest(): array
+    {
+        $file = $this->manifestPublicPath();
+        if (! is_file($file)) {
+            return [];
+        }
+
+        $decoded = json_decode((string) file_get_contents($file), true);
+
+        return is_array($decoded) ? $decoded : [];
+    }
+
+    private function writeManifest(array $manifest): void
+    {
+        ksort($manifest);
+        $file = $this->manifestPublicPath();
+        $dir = dirname($file);
+        if (! is_dir($dir)) {
+            mkdir($dir, 0755, true);
+        }
+
+        file_put_contents(
+            $file,
+            json_encode($manifest, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)."\n"
+        );
     }
 }

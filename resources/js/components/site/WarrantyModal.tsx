@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
-import Swal from "sweetalert2";
 import { useWarrantyModal } from "@/contexts/WarrantyModalContext";
 import {
   parseWarrantyFormErrors,
@@ -18,6 +17,11 @@ const swalTheme = {
   background: "#f5f0ea",
   color: "#2a2622",
 };
+
+async function fireSwal(options: Record<string, unknown>) {
+  const { default: Swal } = await import("sweetalert2");
+  return Swal.fire(options);
+}
 
 const initialForm: WarrantyFormData = {
   name: "",
@@ -58,7 +62,7 @@ export function WarrantyModal() {
     try {
       const message = await submitWarrantyForm(form);
       closeWarrantyModal();
-      await Swal.fire({
+      await fireSwal({
         icon: "success",
         title: "Request sent",
         text: message,
@@ -83,7 +87,7 @@ export function WarrantyModal() {
       }
 
       setStatus("idle");
-      await Swal.fire({
+      await fireSwal({
         icon: "error",
         title: "Could not send",
         text: warrantyFormErrorMessage(error),

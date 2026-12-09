@@ -11,35 +11,59 @@ function HeroSlider({
   slides: { src: string; alt: string }[];
 }) {
   const [active, setActive] = useState(0);
+  // Only mount the active slide (+ briefly the previous one while fading) so Lighthouse
+  // does not download every carousel image during the LCP window.
+  const [mounted, setMounted] = useState(() => new Set<number>([0]));
 
   useEffect(() => {
-    if (!slides.length) return;
-    const interval = window.setInterval(() => setActive((i) => (i + 1) % slides.length), 5500);
-    return () => window.clearInterval(interval);
-  }, [slides.length, active]);
+    setMounted((prev) => {
+      if (prev.has(active)) return prev;
+      const next = new Set(prev);
+      next.add(active);
+      return next;
+    });
+  }, [active]);
+
+  useEffect(() => {
+    if (slides.length <= 1) return;
+
+    let interval = 0;
+    // Delay autoplay so the first paint / LCP is not competing with slide 2+.
+    const start = window.setTimeout(() => {
+      interval = window.setInterval(() => setActive((i) => (i + 1) % slides.length), 5500);
+    }, 10000);
+
+    return () => {
+      window.clearTimeout(start);
+      if (interval) window.clearInterval(interval);
+    };
+  }, [slides.length]);
 
   if (!slides.length) return null;
 
   return (
     <>
       <div ref={parallaxRef} className="pointer-events-none absolute inset-0 will-change-transform">
-        {slides.map((slide, i) => (
-          <ResponsiveImage
-            key={`${slide.src}-${i}`}
-            src={slide.src}
-            alt={slide.alt}
-            fallbackAlt="Creative Granite countertop installation in Utah"
-            fetchPriority={i === 0 ? "high" : "low"}
-            loading={i === 0 ? "eager" : "lazy"}
-            sizes="100vw"
-            width={2000}
-            height={1333}
-            className={`absolute inset-0 h-full w-full object-cover object-[center_70%] transition-opacity duration-[1600ms] ease-in-out ${
-              i === active ? "opacity-100" : "opacity-0"
-            }`}
-            style={{ transform: "scale(1.05)" }}
-          />
-        ))}
+        {slides.map((slide, i) => {
+          if (!mounted.has(i)) return null;
+          return (
+            <ResponsiveImage
+              key={`${slide.src}-${i}`}
+              src={slide.src}
+              alt={slide.alt}
+              fallbackAlt="Creative Granite countertop installation in Utah"
+              fetchPriority={i === 0 ? "high" : "low"}
+              loading={i === 0 ? "eager" : "lazy"}
+              sizes="100vw"
+              width={800}
+              height={533}
+              className={`absolute inset-0 h-full w-full object-cover object-[center_70%] transition-opacity duration-[1600ms] ease-in-out ${
+                i === active ? "opacity-100" : "opacity-0"
+              }`}
+              style={{ transform: "scale(1.05)" }}
+            />
+          );
+        })}
       </div>
 
       <div className="absolute bottom-28 left-1/2 z-30 flex -translate-x-1/2 items-center gap-2.5 md:bottom-32">
@@ -52,9 +76,7 @@ function HeroSlider({
             aria-current={i === active ? "true" : undefined}
             data-cursor="view"
             className={`h-2 rounded-full transition-all duration-500 ${
-              i === active
-                ? "w-9 bg-cream"
-                : "w-2 bg-cream/45 hover:bg-cream/75"
+              i === active ? "w-9 bg-cream" : "w-2 bg-cream/45 hover:bg-cream/75"
             }`}
           />
         ))}
@@ -72,8 +94,10 @@ export function Hero() {
     const section = sectionRef.current;
     const layer = parallaxRef.current;
     if (!section || !layer) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let raf = 0;
+    let attached = false;
     const onScroll = () => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
@@ -83,11 +107,25 @@ export function Hero() {
       });
     };
 
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
+    const enable = () => {
+      if (attached) return;
+      attached = true;
+      onScroll();
+      window.addEventListener("scroll", onScroll, { passive: true });
+    };
+    const idle =
+      "requestIdleCallback" in window
+        ? window.requestIdleCallback(enable, { timeout: 2500 })
+        : window.setTimeout(enable, 1800);
+
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", onScroll);
+      if (typeof idle === "number" && "cancelIdleCallback" in window) {
+        window.cancelIdleCallback(idle);
+      } else {
+        window.clearTimeout(idle as number);
+      }
+      if (attached) window.removeEventListener("scroll", onScroll);
     };
   }, []);
 

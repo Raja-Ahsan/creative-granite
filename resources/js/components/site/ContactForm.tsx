@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
-import Swal from "sweetalert2";
 import { useSiteContent } from "@/contexts/SiteContentContext";
 import {
   contactFormErrorMessage,
@@ -19,8 +18,13 @@ const swalTheme = {
   color: "#2a2622",
 };
 
+async function fireSwal(options: Record<string, unknown>) {
+  const { default: Swal } = await import("sweetalert2");
+  return Swal.fire(options);
+}
+
 function showSuccessAlert(message: string) {
-  return Swal.fire({
+  return fireSwal({
     icon: "success",
     title: "Message sent",
     text: message,
@@ -35,7 +39,7 @@ function showSuccessAlert(message: string) {
 }
 
 function showErrorAlert(message: string) {
-  return Swal.fire({
+  return fireSwal({
     icon: "error",
     title: "Could not send",
     text: message,
@@ -99,7 +103,7 @@ export function ContactForm() {
             Object.entries(validationErrors).map(([key, messages]) => [key, messages?.[0] ?? ""]),
           ) as Partial<Record<keyof ContactFormData, string>>,
         );
-        await Swal.fire({
+        await fireSwal({
           icon: "warning",
           title: "Check your form",
           text: "Please fix the highlighted fields and try again.",

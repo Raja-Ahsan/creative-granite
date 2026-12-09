@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
-import { CTA, EdgeProfiles, Footer, Header, Materials } from "@/components/sections";
+import { CTA, EdgeProfiles, Footer, Header } from "@/components/sections";
+import { Materials } from "@/components/sections/Materials";
 import { CmsHeading } from "@/components/site/CmsHeading";
+import { ResponsiveImage } from "@/components/site/ResponsiveImage";
 import { Reveal } from "@/components/site/Reveal";
 import { useSection, useSiteContent } from "@/contexts/SiteContentContext";
 import { productDetailHref, useSiteRouter } from "@/router/SiteRouter";
@@ -92,12 +94,13 @@ function ProductCard({
               className="img-zoom mx-auto block aspect-[4/3] max-w-[320px] overflow-hidden"
               data-cursor="view"
             >
-              <img
+              <ResponsiveImage
                 key={activeVariant.src}
                 src={activeVariant.src}
                 alt={`${product.name}${activeVariant.label ? ` — ${activeVariant.label}` : ""}`}
+                fallbackAlt={product.name}
                 loading="lazy"
-                decoding="async"
+                sizes="(max-width: 768px) 90vw, 320px"
                 className="h-full w-full object-contain transition-all duration-500 group-hover:scale-[1.03]"
               />
             </a>
@@ -128,9 +131,12 @@ function ProductCard({
                   }`}
                   title={variant.label}
                 >
-                  <img
+                  <ResponsiveImage
                     src={variant.src}
                     alt={variant.label ?? product.name}
+                    fallbackAlt={product.name}
+                    decorative={!variant.label}
+                    sizes="40px"
                     className="pointer-events-none h-full w-full object-contain"
                   />
                 </div>

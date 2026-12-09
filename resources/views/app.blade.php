@@ -17,12 +17,24 @@
     <link rel="canonical" href="{{ $canonicalUrl }}">
     <meta name="google-site-verification" content="BvqtYPuCEWRIhWPWHyxMtZ-YyEurWXDA50VjT5ZT1ts" />
 
-    <!-- Google Tag Manager -->
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T2V98GLP"></script>
+    <!-- Google Tag Manager (idle + delayed — stays out of LCP / TBT window) -->
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
+        window.addEventListener('load', function () {
+            var boot = function () {
+                var s = document.createElement('script');
+                s.async = true;
+                s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-T2V98GLP';
+                document.head.appendChild(s);
+                gtag('js', new Date());
+            };
+            if ('requestIdleCallback' in window) {
+                requestIdleCallback(function () { setTimeout(boot, 4000); }, { timeout: 8000 });
+            } else {
+                setTimeout(boot, 5000);
+            }
+        });
     </script>
     <!-- End Google Tag Manager -->
 
@@ -58,14 +70,20 @@
     <link rel="icon" href="{{ $faviconUrl }}" type="{{ $faviconType }}">
     <link rel="shortcut icon" href="{{ $faviconUrl }}" type="{{ $faviconType }}">
     <link rel="apple-touch-icon" href="{{ $faviconUrl }}">
-    @if (!empty($siteContent['heroSlides'][0]['src']))
-        <link rel="preload" as="image" href="{{ $siteContent['heroSlides'][0]['src'] }}" fetchpriority="high">
+    @php
+        $heroSrc = $siteContent['heroSlides'][0]['src'] ?? null;
+        // Payload already points at compact WebP; prefer that exact URL for preload = LCP match.
+        $heroPreload = is_string($heroSrc) && $heroSrc !== ''
+            ? app(\App\Services\ImageOptimizationService::class)->preferredPreloadUrl($heroSrc, 800)
+            : null;
+    @endphp
+    @if (!empty($heroPreload))
+        <link rel="preload" as="image" href="{{ $heroPreload }}" fetchpriority="high"@if(str_ends_with(strtolower((string) $heroPreload), '.webp')) type="image/webp"@endif>
     @endif
-    @if (!empty($siteContent['settings']['logo']))
-        <link rel="preload" as="image" href="{{ $siteContent['settings']['logo'] }}">
-    @endif
+    {{-- Do not preload the logo: original can be ~1MB; header uses a compact WebP instead. --}}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="dns-prefetch" href="https://www.googletagmanager.com">
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
     @if (filled(config('services.adobe_fonts.kit')))
@@ -157,12 +175,32 @@
     </script>
     @endverbatim
 </head>
-<body>
+<body style="margin:0;background:#1a1814;">
     <!-- Google Tag Manager (noscript) -->
     <noscript>
         <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T2V98GLP" height="0" width="0" style="display:none;visibility:hidden"></iframe>
     </noscript>
     <!-- End Google Tag Manager (noscript) -->
-    <div id="app" data-page="{{ $page ?? 'home' }}"></div>
+    <div id="app" data-page="{{ $page ?? 'home' }}">
+        {{-- Static LCP shell: paints before React hydrates. Replaced when the SPA mounts. --}}
+        @if (($page ?? 'home') === 'home' && !empty($heroPreload))
+            <div
+                class="ssr-hero"
+                style="position:relative;height:86svh;min-height:28rem;overflow:hidden;background:#1a1814;"
+                aria-hidden="true"
+            >
+                <img
+                    src="{{ $heroPreload }}"
+                    alt=""
+                    width="800"
+                    height="533"
+                    fetchpriority="high"
+                    decoding="async"
+                    style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 70%;transform:scale(1.05);"
+                >
+                <div style="position:absolute;inset:0;background:linear-gradient(to bottom,rgba(26,24,20,.8),rgba(26,24,20,.55),rgba(26,24,20,.75));"></div>
+            </div>
+        @endif
+    </div>
 </body>
 </html>

@@ -1,4 +1,5 @@
 import { ObfuscatedEmail } from "@/components/site/ObfuscatedEmail";
+import { ResponsiveImage } from "@/components/site/ResponsiveImage";
 import { useEstimateModal } from "@/contexts/EstimateModalContext";
 import { useSiteContent } from "@/contexts/SiteContentContext";
 
@@ -12,9 +13,13 @@ export function Footer() {
         <div className="grid grid-cols-12 gap-8 border-b border-cream/15 pb-16">
           <div className="col-span-12 md:col-span-5">
             <a href="/" className="inline-block">
-              <img
+              <ResponsiveImage
                 src={settings.logo}
                 alt="Creative Granite & Design"
+                loading="lazy"
+                sizes="260px"
+                width={480}
+                height={160}
                 className="h-20 w-auto max-w-[260px] object-contain object-left sm:h-24 md:h-28"
               />
             </a>

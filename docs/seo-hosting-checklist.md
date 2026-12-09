@@ -1,25 +1,18 @@
 # SEO & performance — hosting checklist (Creative Granite)
 
-Code in this repo covers sitemap, robots, canonical, meta, 404, WebP/srcset, font deferral, and cache headers. The items below must be set on the **live host / CDN** — they cannot be fully fixed in Laravel alone.
+Code in this repo covers sitemap, robots, canonical, meta, 404, WebP + safe responsive srcset (via `/image-variants.json`), font deferral, email obfuscation, apex→www redirects in `.htaccess`, cache headers, and HSTS on HTTPS.
 
-Canonical / OG already use **`https://www.creativegranite.com`**. Keep www as the primary host.
+**Do not change titles/keywords/meta wording for audit “keyword” fails unless the business asks.** Those are content decisions, not speed fixes.
+
+Canonical / OG use **`https://www.creativegranite.com`**. Keep www as the primary host.
 
 ## 1. Apex → www 301
 
-Redirect all non-www traffic to www over HTTPS.
+Repo `public/.htaccess` already 301s `creativegranite.com` → `www.creativegranite.com` and forces HTTPS for that host.
 
-**Apache (vhost or `.htaccess` at the web root):**
+Confirm on the live vhost / Cloudflare that the same rule is active (some hosts ignore `.htaccess`).
 
-```apache
-RewriteEngine On
-RewriteCond %{HTTP_HOST} !^www\. [NC]
-RewriteRule ^ https://www.%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
-
-RewriteCond %{HTTPS} !=on
-RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
-```
-
-**Cloudflare:** SSL/TLS → Full (strict); Rules → Redirect Rule: `http.host ne "www.creativegranite.com"` → `https://www.creativegranite.com${uri}` (301).
+**Cloudflare:** SSL/TLS → Full (strict); Redirect Rule: apex → `https://www.creativegranite.com${uri}` (301).
 
 ## 2. HTTP/2
 
@@ -27,13 +20,11 @@ Enable HTTP/2 (or HTTP/3) on the TLS vhost / load balancer / Cloudflare. Most ma
 
 ## 3. HSTS
 
-After HTTPS + www redirects are confirmed working:
+`.htaccess` sends `Strict-Transport-Security` when HTTPS is on. Also enable in Cloudflare after redirects are verified:
 
 ```
 Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
 ```
-
-Cloudflare: SSL/TLS → Edge Certificates → HTTP Strict Transport Security (HSTS) → enable.
 
 ## 4. CDN
 
@@ -41,7 +32,7 @@ Put Cloudflare (or similar) in front of origin:
 
 - Proxy DNS (orange cloud) for `www` and apex
 - Caching level: Standard; cache static assets aggressively
-- Optional: Polish / Image Resizing for further edge compression (WebP already generated in-app)
+- Optional: Polish / Image Resizing (app already emits WebP + width variants)
 
 ## 5. Deploy reminders (app)
 
@@ -56,9 +47,17 @@ php artisan route:cache
 php artisan view:cache
 ```
 
+`images:optimize` will:
+
+- Re-encode originals (strips EXIF/metadata)
+- Cap very large long edges (disable with `--no-cap`)
+- Write WebP siblings + `-800w` / `-1200w` / … variants **only when the source is larger**
+- Refresh `/public/image-variants.json` so the frontend never invents missing srcset URLs
+
 Confirm:
 
 - `https://www.creativegranite.com/sitemap.xml`
-- `https://www.creativegranite.com/robots.txt` includes the Sitemap line
+- `robots.txt` includes the Sitemap line
 - Unknown path returns HTTP **404** (not the homepage)
 - Network tab shows WebP (or smaller variants) for hero/gallery images
+- `https://creativegranite.com/` 301 → `https://www.creativegranite.com/`

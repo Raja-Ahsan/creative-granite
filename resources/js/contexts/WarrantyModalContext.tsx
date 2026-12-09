@@ -1,5 +1,7 @@
 import {
   createContext,
+  lazy,
+  Suspense,
   useCallback,
   useContext,
   useEffect,
@@ -7,7 +9,10 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { WarrantyModal } from "@/components/site/WarrantyModal";
+
+const WarrantyModal = lazy(() =>
+  import("@/components/site/WarrantyModal").then((m) => ({ default: m.WarrantyModal })),
+);
 
 type WarrantyModalContextValue = {
   openWarrantyModal: () => void;
@@ -23,8 +28,12 @@ const WarrantyModalContext = createContext<WarrantyModalContextValue>({
 
 export function WarrantyModalProvider({ children }: { children: ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
+  const [shouldLoad, setShouldLoad] = useState(false);
 
-  const openWarrantyModal = useCallback(() => setIsOpen(true), []);
+  const openWarrantyModal = useCallback(() => {
+    setShouldLoad(true);
+    setIsOpen(true);
+  }, []);
   const closeWarrantyModal = useCallback(() => setIsOpen(false), []);
 
   useEffect(() => {
@@ -67,7 +76,11 @@ export function WarrantyModalProvider({ children }: { children: ReactNode }) {
   return (
     <WarrantyModalContext.Provider value={value}>
       {children}
-      <WarrantyModal />
+      {shouldLoad ? (
+        <Suspense fallback={null}>
+          <WarrantyModal />
+        </Suspense>
+      ) : null}
     </WarrantyModalContext.Provider>
   );
 }

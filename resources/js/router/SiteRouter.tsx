@@ -1,25 +1,39 @@
 import {
   createContext,
+  lazy,
+  Suspense,
   useCallback,
   useContext,
   useEffect,
   useMemo,
   useState,
+  type ComponentType,
   type ReactNode,
 } from "react";
-import { ContactPage } from "@/pages/ContactPage";
-import { GalleryPage } from "@/pages/GalleryPage";
 import { HomePage } from "@/pages/HomePage";
-import { MaterialDetailPage } from "@/pages/MaterialDetailPage";
-import { NotFoundPage } from "@/pages/NotFoundPage";
-import { ProcessPage } from "@/pages/ProcessPage";
-import { ProductDetailPage } from "@/pages/ProductDetailPage";
-import { ProductsPage } from "@/pages/ProductsPage";
-import { RemnantsPage } from "@/pages/RemnantsPage";
-import { ServiceDetailPage } from "@/pages/ServiceDetailPage";
-import { ServiceGuidePage } from "@/pages/ServiceGuidePage";
-import { ServicesPage } from "@/pages/ServicesPage";
-import { WorkGalleryPage } from "@/pages/WorkGalleryPage";
+
+const ContactPage = lazy(() => import("@/pages/ContactPage").then((m) => ({ default: m.ContactPage })));
+const GalleryPage = lazy(() => import("@/pages/GalleryPage").then((m) => ({ default: m.GalleryPage })));
+const MaterialDetailPage = lazy(() =>
+  import("@/pages/MaterialDetailPage").then((m) => ({ default: m.MaterialDetailPage })),
+);
+const NotFoundPage = lazy(() => import("@/pages/NotFoundPage").then((m) => ({ default: m.NotFoundPage })));
+const ProcessPage = lazy(() => import("@/pages/ProcessPage").then((m) => ({ default: m.ProcessPage })));
+const ProductDetailPage = lazy(() =>
+  import("@/pages/ProductDetailPage").then((m) => ({ default: m.ProductDetailPage })),
+);
+const ProductsPage = lazy(() => import("@/pages/ProductsPage").then((m) => ({ default: m.ProductsPage })));
+const RemnantsPage = lazy(() => import("@/pages/RemnantsPage").then((m) => ({ default: m.RemnantsPage })));
+const ServiceDetailPage = lazy(() =>
+  import("@/pages/ServiceDetailPage").then((m) => ({ default: m.ServiceDetailPage })),
+);
+const ServiceGuidePage = lazy(() =>
+  import("@/pages/ServiceGuidePage").then((m) => ({ default: m.ServiceGuidePage })),
+);
+const ServicesPage = lazy(() => import("@/pages/ServicesPage").then((m) => ({ default: m.ServicesPage })));
+const WorkGalleryPage = lazy(() =>
+  import("@/pages/WorkGalleryPage").then((m) => ({ default: m.WorkGalleryPage })),
+);
 
 type NavigateOptions = {
   scroll?: boolean;
@@ -42,7 +56,7 @@ function normalizePath(path: string): string {
   return clean === "" ? "/" : clean;
 }
 
-function resolvePage(pathname: string) {
+function resolvePage(pathname: string): ComponentType {
   const path = normalizePath(pathname);
 
   if (path === "/") return HomePage;
@@ -217,10 +231,17 @@ export function SiteRouterProvider({ children }: { children?: ReactNode }) {
 
   const value = useMemo(() => ({ pathname, search, navigate }), [pathname, search, navigate]);
   const Page = resolvePage(pathname);
+  const isHome = normalizePath(pathname) === "/";
 
   return (
     <SiteRouterContext.Provider value={value}>
-      <Page />
+      {isHome ? (
+        <Page />
+      ) : (
+        <Suspense fallback={<div className="min-h-[40vh] bg-cream" aria-hidden />}>
+          <Page />
+        </Suspense>
+      )}
       {children}
     </SiteRouterContext.Provider>
   );

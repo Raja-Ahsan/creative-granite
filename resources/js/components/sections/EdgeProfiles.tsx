@@ -1,4 +1,5 @@
 import { CmsHeading } from "@/components/site/CmsHeading";
+import { ResponsiveImage } from "@/components/site/ResponsiveImage";
 import { Reveal } from "@/components/site/Reveal";
 import { useSection, useSiteContent } from "@/contexts/SiteContentContext";
 import { cmsText } from "@/utils/cmsText";
@@ -51,12 +52,13 @@ export function EdgeProfiles() {
                 <article className="flex h-full flex-col overflow-hidden border border-foreground/10 bg-cream">
                   <div className="bg-[#f7f4ef]">
                     {profile.image ? (
-                      <img
+                      <ResponsiveImage
                         src={profile.image}
                         alt={`${profile.name} edge profile`}
+                        fallbackAlt={profile.name}
                         className="h-auto w-full object-contain"
                         loading="lazy"
-                        decoding="async"
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       />
                     ) : (
                       <div className="flex aspect-[4/5] w-full items-center justify-center border border-dashed border-foreground/15">
@@ -78,12 +80,13 @@ export function EdgeProfiles() {
                     )}
                     {hasSeparateDiagram && (
                       <div className="mt-4 max-w-[180px]">
-                        <img
+                        <ResponsiveImage
                           src={profile.diagram!}
                           alt={`${profile.name} diagram`}
+                          fallbackAlt={`${profile.name} diagram`}
                           className="w-full object-contain"
                           loading="lazy"
-                          decoding="async"
+                          sizes="180px"
                         />
                       </div>
                     )}
@@ -106,12 +109,13 @@ export function EdgeProfiles() {
           <Reveal delay={120}>
             <div className={`${section.note ? "mt-8 md:mt-10" : "mt-12 border-t border-foreground/10 pt-10 md:mt-14 md:pt-12"}`}>
               <div className="overflow-hidden">
-                <img
+                <ResponsiveImage
                   src={section.image}
                   alt="Custom edge profile detail"
+                  fallbackAlt="Custom edge profile detail"
                   className="h-auto w-full object-cover"
                   loading="lazy"
-                  decoding="async"
+                  sizes="100vw"
                 />
               </div>
             </div>

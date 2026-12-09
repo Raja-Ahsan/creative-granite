@@ -1,5 +1,7 @@
 import {
   createContext,
+  lazy,
+  Suspense,
   useCallback,
   useContext,
   useEffect,
@@ -7,7 +9,10 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { EstimateModal } from "@/components/site/EstimateModal";
+
+const EstimateModal = lazy(() =>
+  import("@/components/site/EstimateModal").then((m) => ({ default: m.EstimateModal })),
+);
 
 type EstimateModalContextValue = {
   openEstimateModal: () => void;
@@ -23,8 +28,12 @@ const EstimateModalContext = createContext<EstimateModalContextValue>({
 
 export function EstimateModalProvider({ children }: { children: ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
+  const [shouldLoad, setShouldLoad] = useState(false);
 
-  const openEstimateModal = useCallback(() => setIsOpen(true), []);
+  const openEstimateModal = useCallback(() => {
+    setShouldLoad(true);
+    setIsOpen(true);
+  }, []);
   const closeEstimateModal = useCallback(() => setIsOpen(false), []);
 
   useEffect(() => {
@@ -67,7 +76,11 @@ export function EstimateModalProvider({ children }: { children: ReactNode }) {
   return (
     <EstimateModalContext.Provider value={value}>
       {children}
-      <EstimateModal />
+      {shouldLoad ? (
+        <Suspense fallback={null}>
+          <EstimateModal />
+        </Suspense>
+      ) : null}
     </EstimateModalContext.Provider>
   );
 }

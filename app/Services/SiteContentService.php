@@ -33,12 +33,13 @@ class SiteContentService
 
     public function getPayload(): array
     {
-        // Local/dev: always rebuild so admin edits appear immediately on the website.
-        if (app()->environment(['local', 'development'])) {
-            return $this->buildPayload();
-        }
+        // Always cache — admin model observers already call clearCache() on save.
+        // Skipping cache on local made every Lighthouse/home hit rebuild a heavy payload (high TTFB).
+        $ttl = app()->environment(['local', 'development'])
+            ? now()->addMinutes(10)
+            : now()->addDay();
 
-        return Cache::remember(self::CACHE_KEY, now()->addDay(), fn () => $this->buildPayload());
+        return Cache::remember(self::CACHE_KEY, $ttl, fn () => $this->buildPayload());
     }
 
     public static function clearCache(): void
@@ -54,11 +55,18 @@ class SiteContentService
 
         $payload = [
             'settings' => [
-                'logo' => $settings['logo_path'] ?? '/images/site/update-logo.png',
+                // Compact display URL only (filesystem WebP). DB logo_path unchanged.
+                'logo' => app(ImageOptimizationService::class)->compactWebpUrl(
+                    $settings['logo_path'] ?? '/images/site/update-logo.png',
+                    480
+                ),
                 'favicon' => filled($settings['favicon_path'] ?? null)
                     ? $settings['favicon_path']
                     : '/favicon.png',
-                'aboutStoneBath' => $settings['about_image_path'] ?? '/images/site/LakeLine-20.jpg',
+                'aboutStoneBath' => app(ImageOptimizationService::class)->preferredPreloadUrl(
+                    $settings['about_image_path'] ?? '/images/site/LakeLine-20.jpg',
+                    1200
+                ),
                 'instagramUrl' => $settings['instagram_url']
                     ?: (config('services.instagram.profile_url') ?: 'https://www.instagram.com/creativegraniteanddesign/'),
                 'showroomMapsUrl' => $settings['showroom_maps_url'] ?? '',
@@ -353,7 +361,68 @@ class SiteContentService
             'sections' => $this->staticSections(),
         ];
 
-        return $this->normalizeImagePathsInPayload($payload);
+        return $this->optimizeDeliveryPayload(
+            $this->normalizeImagePathsInPayload($payload)
+        );
+    }
+
+    /**
+     * Shrink the inline SPA payload and point hero/LCP images at compact WebP variants.
+     * Does not change database rows — delivery URLs only.
+     */
+    private function optimizeDeliveryPayload(array $payload): array
+    {
+        $images = app(ImageOptimizationService::class);
+
+        $payload['heroSlides'] = array_map(static function (array $slide) use ($images): array {
+            $src = trim((string) ($slide['src'] ?? ''));
+            if ($src !== '') {
+                // ~viewport-width WebP for LCP (full-bleed via CSS object-cover).
+                $slide['src'] = $images->preferredPreloadUrl($src, 800);
+            }
+
+            return $slide;
+        }, $payload['heroSlides'] ?? []);
+
+        $payload['products'] = array_map(static function (array $product): array {
+            if (! empty($product['images']) && is_array($product['images'])) {
+                $product['images'] = array_slice(array_values($product['images']), 0, 1);
+            }
+            $product['relatedImages'] = [];
+            if (! empty($product['images'][0]['src'])) {
+                $product['image'] = $product['images'][0]['src'];
+            }
+
+            return $product;
+        }, $payload['products'] ?? []);
+
+        $payload['galleryAlbums'] = array_map(static function (array $album): array {
+            if (! empty($album['images']) && is_array($album['images'])) {
+                $album['images'] = array_slice(array_values($album['images']), 0, 1);
+            }
+
+            return $album;
+        }, $payload['galleryAlbums'] ?? []);
+
+        $payload['materials'] = array_map(static function (array $material): array {
+            if (! empty($material['images']) && is_array($material['images'])) {
+                $material['images'] = array_slice(array_values($material['images']), 0, 2);
+            }
+
+            return $material;
+        }, $payload['materials'] ?? []);
+
+        $payload['remnants'] = array_map(static function (array $remnant): array {
+            if (! empty($remnant['images']) && is_array($remnant['images'])) {
+                $remnant['images'] = array_slice(array_values($remnant['images']), 0, 1);
+            }
+
+            return $remnant;
+        }, $payload['remnants'] ?? []);
+
+        $payload['instagramPosts'] = array_slice(array_values($payload['instagramPosts'] ?? []), 0, 8);
+
+        return $payload;
     }
 
     private function resolveServicesPage(array $settings): array

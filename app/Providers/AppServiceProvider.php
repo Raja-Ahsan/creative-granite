@@ -33,6 +33,7 @@ use App\Services\MailSettingsService;
 use App\Services\SiteContentService;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\View;
+use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -50,6 +51,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // Avoid speculative modulepreloads fighting the LCP image on the public site.
+        Vite::usePreloadTagAttributes(fn (string $src, string $url, array|null $chunk, array|null $manifest) => false);
+
         $clearSiteContentCache = static fn () => SiteContentService::clearCache();
 
         foreach ([GalleryAlbum::class, GalleryAlbumImage::class, HeroSlide::class, InstagramPost::class, Material::class, MaterialImage::class, Product::class, ProductCategory::class, ProductImage::class, ProcessStep::class, ProjectType::class, PortfolioItem::class, Service::class, ServiceGuide::class, ServiceGuideMaterial::class, ServiceGuideStep::class, ServiceGuideFaq::class, ServiceGuideButton::class, ServicePageSection::class, ServicePageSectionImage::class, SiteSetting::class, EdgeProfile::class, Remnant::class, Faq::class] as $model) {

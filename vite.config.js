@@ -26,4 +26,23 @@ export default defineConfig({
             '@': path.resolve(__dirname, 'resources/js'),
         },
     },
+    build: {
+        cssCodeSplit: true,
+        rollupOptions: {
+            output: {
+                manualChunks(id) {
+                    if (!id.includes('node_modules')) return;
+                    if (id.includes('sweetalert2')) return 'sweetalert';
+                    if (
+                        id.includes('react-dom') ||
+                        id.includes('/react/') ||
+                        id.includes('\\react\\') ||
+                        id.includes('scheduler')
+                    ) {
+                        return 'react-vendor';
+                    }
+                },
+            },
+        },
+    },
 });

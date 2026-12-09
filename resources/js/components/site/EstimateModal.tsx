@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
-import Swal from "sweetalert2";
 import { useEstimateModal } from "@/contexts/EstimateModalContext";
 import { useSiteContent } from "@/contexts/SiteContentContext";
 import {
@@ -19,6 +18,11 @@ const swalTheme = {
   background: "#f5f0ea",
   color: "#2a2622",
 };
+
+async function fireSwal(options: Record<string, unknown>) {
+  const { default: Swal } = await import("sweetalert2");
+  return Swal.fire(options);
+}
 
 export function EstimateModal() {
   const { isOpen, closeEstimateModal } = useEstimateModal();
@@ -63,7 +67,7 @@ export function EstimateModal() {
     try {
       const message = await submitEstimateForm(form);
       closeEstimateModal();
-      await Swal.fire({
+      await fireSwal({
         icon: "success",
         title: "Request sent",
         text: message,
@@ -88,7 +92,7 @@ export function EstimateModal() {
       }
 
       setStatus("idle");
-      await Swal.fire({
+      await fireSwal({
         icon: "error",
         title: "Could not send",
         text: estimateFormErrorMessage(error),

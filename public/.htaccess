@@ -1,3 +1,9 @@
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript
+    AddOutputFilterByType DEFLATE application/javascript application/x-javascript application/json
+    AddOutputFilterByType DEFLATE application/xml application/xhtml+xml image/svg+xml
+</IfModule>
+
 <IfModule mod_expires.c>
     ExpiresActive On
     ExpiresByType image/jpeg "access plus 1 year"
@@ -13,21 +19,28 @@
     ExpiresByType font/otf "access plus 1 year"
     ExpiresByType text/css "access plus 1 year"
     ExpiresByType application/javascript "access plus 1 year"
+    ExpiresByType application/json "access plus 7 days"
 </IfModule>
 
 <IfModule mod_headers.c>
     <FilesMatch "\.(jpg|jpeg|png|gif|webp|avif|svg|ico|woff|woff2|ttf|otf)$">
-        Header set Cache-Control "public, max-age=31536000"
+        Header set Cache-Control "public, max-age=31536000, immutable"
     </FilesMatch>
     <FilesMatch "\.(css|js)$">
         Header set Cache-Control "public, max-age=31536000, immutable"
     </FilesMatch>
+    <FilesMatch "image-variants\.json$">
+        Header set Cache-Control "public, max-age=604800"
+    </FilesMatch>
+
+    # HSTS only on HTTPS (hosting may also set this; harmless if duplicated carefully)
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" env=HTTPS
 </IfModule>
 
 # Long-lived cache for public storage images (symlink target may bypass FilesMatch on some hosts)
 <IfModule mod_headers.c>
     <If "%{REQUEST_URI} =~ m#^/storage/#">
-        Header set Cache-Control "public, max-age=31536000"
+        Header set Cache-Control "public, max-age=31536000, immutable"
     </If>
 </IfModule>
 
@@ -37,6 +50,16 @@
     </IfModule>
 
     RewriteEngine On
+
+    # Apex → www (production host only; leave localhost / 127.0.0.1 alone)
+    RewriteCond %{HTTP_HOST} ^creativegranite\.com$ [NC]
+    RewriteRule ^ https://www.creativegranite.com%{REQUEST_URI} [L,R=301]
+
+    # HTTP → HTTPS for www (when not already HTTPS; some hosts terminate TLS earlier)
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+    RewriteCond %{HTTP_HOST} ^(www\.)?creativegranite\.com$ [NC]
+    RewriteRule ^ https://www.creativegranite.com%{REQUEST_URI} [L,R=301]
 
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .

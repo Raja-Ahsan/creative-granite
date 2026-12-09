@@ -1,0 +1,921 @@
+{
+    "/images/edges/dupont-edge.jpg": {
+        "width": 576,
+        "height": 1024
+    },
+    "/images/edges/note-feature.jpg": {
+        "widths": [
+            800
+        ],
+        "width": 1024,
+        "height": 681
+    },
+    "/images/products/1000 Beige.png": {
+        "widths": [
+            800,
+            1200,
+            1600,
+            2000
+        ],
+        "width": 2400,
+        "height": 2400
+    },
+    "/images/products/1000 Black.png": {
+        "widths": [
+            800,
+            1200,
+            1600,
+            2000
+        ],
+        "width": 2400,
+        "height": 2400
+    },
+    "/images/products/1000 Concrete.png": {
+        "widths": [
+            800,
+            1200,
+            1600,
+            2000
+        ],
+        "width": 2400,
+        "height": 2400
+    },
+    "/images/products/1000 Mocha.png": {
+        "widths": [
+            800,
+            1200,
+            1600,
+            2000
+        ],
+        "width": 2400,
+        "height": 2400
+    },
+    "/images/products/1000 White.png": {
+        "widths": [
+            800,
+            1200,
+            1600,
+            2000
+        ],
+        "width": 2400,
+        "height": 2400
+    },
+    "/images/products/1005 Beige.png": {
+        "widths": [
+            800,
+            1200
+        ],
+        "width": 1500,
+        "height": 1500
+    },
+    "/images/products/1005 Black.png": {
+        "widths": [
+            800,
+            1200
+        ],
+        "width": 1500,
+        "height": 1500
+    },
+    "/images/products/1005 Concrete.png": {
+        "widths": [
+            800,
+            1200
+        ],
+        "width": 1500,
+        "height": 1500
+    },
+    "/images/products/1005 Mocha.png": {
+        "widths": [
+            800,
+            1200
+        ],
+        "width": 1500,
+        "height": 1500
+    },
+    "/images/products/1005 White.png": {
+        "widths": [
+            800,
+            1200
+        ],
+        "width": 1500,
+        "height": 1500
+    },
+    "/images/products/2318 Beige.png": {
+        "widths": [
+            800,
+            1200,
+            1600,
+            2000
+        ],
+        "width": 2400,
+        "height": 2400
+    },
+    "/images/products/2318 Black.png": {
+        "widths": [
+            800,
+            1200,
+            1600,
+            2000
+        ],
+        "width": 2400,
+        "height": 2400
+    },
+    "/images/products/2318 Concrete.png": {
+        "widths": [
+            800,
+            1200,
+            1600,
+            2000
+        ],
+        "width": 2400,
+        "height": 2400
+    },
+    "/images/products/2318 Mocha.png": {
+        "widths": [
+            800,
+            1200,
+            1600,
+            2000
+        ],
+        "width": 2400,
+        "height": 2400
+    },
+    "/images/products/2318 White.png": {
+        "widths": [
+            800,
+            1200,
+            1600,
+            2000
+        ],
+        "width": 2400,
+        "height": 2400
+    },
+    "/images/products/6040 Beige.png": {
+        "widths": [
+            800,
+            1200,
+            1600,
+            2000
+        ],
+        "width": 2400,
+        "height": 2400
+    },
+    "/images/products/6040 Black.png": {
+        "widths": [
+            800,
+            1200,
+            1600,
+            2000
+        ],
+        "width": 2400,
+        "height": 2400
+    },
+    "/images/products/6040 Concrete.png": {
+        "widths": [
+            800,
+            1200,
+            1600,
+            2000
+        ],
+        "width": 2400,
+        "height": 2400
+    },
+    "/images/products/6040 Mocha.png": {
+        "widths": [
+            800,
+            1200,
+            1600,
+            2000
+        ],
+        "width": 2400,
+        "height": 2400
+    },
+    "/images/products/Apron 3320 Beige.png": {
+        "widths": [
+            800,
+            1200,
+            1600,
+            2000
+        ],
+        "width": 2400,
+        "height": 1800
+    },
+    "/images/products/FC-CL-30-MATTEGRAY11380200120.PT00.png": {
+        "widths": [
+            800,
+            1200,
+            1600
+        ],
+        "width": 1800,
+        "height": 1200
+    },
+    "/images/products/FC-CL-30-WHITE1138-001-0120.png": {
+        "widths": [
+            800,
+            1200,
+            1600
+        ],
+        "width": 1800,
+        "height": 1200
+    },
+    "/images/products/FC-CL-332-DBL-MATTEGRAY11390200120.PT03.jpg": {
+        "widths": [
+            800,
+            1200,
+            1600
+        ],
+        "width": 1800,
+        "height": 1200
+    },
+    "/images/products/FC-CL-332-DBL-WHITE1139-001-0120.png": {
+        "widths": [
+            800,
+            1200,
+            1600
+        ],
+        "width": 1800,
+        "height": 1200
+    },
+    "/images/products/FC-MOD-27-MATTEGRAY.PT00.png": {
+        "widths": [
+            800,
+            1200,
+            1600
+        ],
+        "width": 1800,
+        "height": 1200
+    },
+    "/images/products/FC-MOD-27-WHITE.PT00.png": {
+        "widths": [
+            800,
+            1200,
+            1600
+        ],
+        "width": 1800,
+        "height": 1200
+    },
+    "/images/products/FC-MOD-27-WHITE1356-001-0120.png": {
+        "widths": [
+            800,
+            1200,
+            1600
+        ],
+        "width": 1800,
+        "height": 1200
+    },
+    "/images/products/FC-MOD-33-MATTEGRAY13520200120.PT00.png": {
+        "widths": [
+            800,
+            1200,
+            1600
+        ],
+        "width": 1800,
+        "height": 1200
+    },
+    "/images/products/FC-MOD-33-WHITE13520010120.PT00.png": {
+        "widths": [
+            800,
+            1200,
+            1600
+        ],
+        "width": 1800,
+        "height": 1200
+    },
+    "/images/products/FC-MOD-33-WHITE13520010120.PT04.png": {
+        "widths": [
+            800,
+            1200,
+            1600
+        ],
+        "width": 1800,
+        "height": 1200
+    },
+    "/images/products/FC-MOD-36-MATTEGRAY13540200120.PT00.png": {
+        "widths": [
+            800,
+            1200,
+            1600
+        ],
+        "width": 1800,
+        "height": 1200
+    },
+    "/images/products/FC-MOD-36-WHITE.PT00.png": {
+        "widths": [
+            800,
+            1200,
+            1600
+        ],
+        "width": 1800,
+        "height": 1200
+    },
+    "/images/products/FC-MOD-36-WHITE1354-001-0120.png": {
+        "widths": [
+            800,
+            1200,
+            1600
+        ],
+        "width": 1800,
+        "height": 1200
+    },
+    "/images/products/FC-MOD-362-DBL-MATTEGRAY13500200120.PT00.png": {
+        "widths": [
+            800,
+            1200,
+            1600
+        ],
+        "width": 1800,
+        "height": 1200
+    },
+    "/images/products/FC-MOD-362-DBL-WHITE13500010120.PT00.png": {
+        "widths": [
+            800,
+            1200,
+            1600
+        ],
+        "width": 1800,
+        "height": 1200
+    },
+    "/images/products/VC10.png": {
+        "widths": [
+            800,
+            1200,
+            1600,
+            2000
+        ],
+        "width": 2400,
+        "height": 1966
+    },
+    "/images/products/VC12.png": {
+        "widths": [
+            800,
+            1200,
+            1600,
+            2000
+        ],
+        "width": 2400,
+        "height": 1966
+    },
+    "/images/products/VC50.png": {
+        "widths": [
+            800,
+            1200,
+            1600,
+            2000
+        ],
+        "width": 2400,
+        "height": 1717
+    },
+    "/images/products/VC60.png": {
+        "widths": [
+            800,
+            1200,
+            1600,
+            2000
+        ],
+        "width": 2400,
+        "height": 1739
+    },
+    "/images/site/LakeLine-20.jpeg": {
+        "widths": [
+            800,
+            1200,
+            1600,
+            2000
+        ],
+        "width": 2400,
+        "height": 1597
+    },
+    "/images/site/LakeLine-20.jpg": {
+        "widths": [
+            800,
+            1200
+        ],
+        "width": 1308,
+        "height": 870
+    },
+    "/images/site/slider1.jpg": {
+        "widths": [
+            800,
+            1200,
+            1600
+        ],
+        "width": 1744,
+        "height": 1162
+    },
+    "/images/site/slider2.jpg": {
+        "widths": [
+            800,
+            1200,
+            1600
+        ],
+        "width": 1744,
+        "height": 1162
+    },
+    "/images/site/slider3.jpg": {
+        "widths": [
+            800,
+            1200,
+            1600
+        ],
+        "width": 1744,
+        "height": 1162
+    },
+    "/images/site/update-logo.jpg": {
+        "widths": [
+            800,
+            1200
+        ],
+        "width": 1489,
+        "height": 435
+    },
+    "/images/site/update-logo.png": {
+        "widths": [
+            800,
+            1200
+        ],
+        "width": 1489,
+        "height": 435
+    },
+    "/materials/JPEG/granite.jpg": {
+        "width": 704,
+        "height": 384
+    },
+    "/materials/JPEG/marble.jpg": {
+        "widths": [
+            800,
+            1200,
+            1600,
+            2000
+        ],
+        "width": 2048,
+        "height": 1366
+    },
+    "/materials/JPEG/quartz.jpg": {
+        "width": 638,
+        "height": 319
+    },
+    "/materials/JPEG/quartzite.jpg": {
+        "widths": [
+            800,
+            1200,
+            1600,
+            2000
+        ],
+        "width": 2048,
+        "height": 1366
+    },
+    "/materials/granite.png": {
+        "widths": [
+            800,
+            1200
+        ],
+        "width": 1408,
+        "height": 768
+    },
+    "/materials/marble.jpg": {
+        "widths": [
+            800,
+            1200,
+            1600,
+            2000
+        ],
+        "width": 2048,
+        "height": 1366
+    },
+    "/materials/quartz.png": {
+        "widths": [
+            800,
+            1200
+        ],
+        "width": 1275,
+        "height": 637
+    },
+    "/materials/quartzite.jpg": {
+        "widths": [
+            800,
+            1200,
+            1600,
+            2000
+        ],
+        "width": 2048,
+        "height": 1366
+    },
+    "/storage/edges/2qUiheJzM2wiSfKOkw7a4Va40ka9wlPQLLUwaeUE.jpg": {
+        "width": 428,
+        "height": 760
+    },
+    "/storage/edges/9m07pe62IBbvlOdXJJN3v0tgZxTgNrpbwGtaxQxO.png": {
+        "width": 428,
+        "height": 760
+    },
+    "/storage/edges/GmuH9Xev6FnYQFWqQ6X6M4mhHzTCfNi9jrRXXHhC.jpg": {
+        "width": 428,
+        "height": 760
+    },
+    "/storage/edges/GuE4bTQHhYfp7C7PfHZAvlZw4GldnzM9yRggcUhh.png": {
+        "width": 428,
+        "height": 760
+    },
+    "/storage/edges/IrJQSkWEqatxARgu8LeEQxwPciqfKkA8ypOsCN3z.jpg": {
+        "width": 428,
+        "height": 760
+    },
+    "/storage/edges/M2fNZ7durVLo4KZqFWYESBFv4PSeAX855icSnB7l.png": {
+        "width": 428,
+        "height": 760
+    },
+    "/storage/edges/NFXgD6rGKshRfXILj7H6wGE6hmztrvGICV6V3Wc9.jpg": {
+        "width": 428,
+        "height": 760
+    },
+    "/storage/edges/b13spE8KtMx68e2ueUamacuoTrboInyCxtDtTs6x.jpg": {
+        "width": 428,
+        "height": 760
+    },
+    "/storage/edges/omvWcMNfpAg5DPZtt2KpVBtbl6utrCawPMKWFgoL.jpg": {
+        "width": 428,
+        "height": 760
+    },
+    "/storage/materials/bXKemQjFWmar0RCabLlJIGrV20LQSDaNox3Z3WxR.jpg": {
+        "widths": [
+            800,
+            1200
+        ],
+        "width": 1206,
+        "height": 928
+    },
+    "/storage/materials/dYBLAJS9ebIwHXBl8oLYMIedmyq7BBNooBai5MMa.png": {
+        "width": 670,
+        "height": 896
+    },
+    "/storage/materials/gallery/1IpYT5HQhHBSYpcjeqYKArlLHg8PHxinzNkF2jFb.jpg": {
+        "widths": [
+            800,
+            1200
+        ],
+        "width": 1600,
+        "height": 2400
+    },
+    "/storage/materials/gallery/5jTo4dFejD6bIXC1Eg7Z0nxCMStkhP6qJ0trXvrU.png": {
+        "width": 673,
+        "height": 901
+    },
+    "/storage/materials/gallery/9Ju75SxPyUyYnkwSZqBsuhEIqFCfcHJzTVN8VhFS.jpg": {
+        "widths": [
+            800,
+            1200,
+            1600,
+            2000
+        ],
+        "width": 2400,
+        "height": 1600
+    },
+    "/storage/materials/gallery/BquCuQrXjBQgNNebzV1KLlUYZVQbrtTWaoCxhNpE.png": {
+        "width": 741,
+        "height": 897
+    },
+    "/storage/materials/gallery/K6qoqLtXHRr1XI2md7Uu1CLfIMvNK4BWGOYhpeNK.jpg": {
+        "widths": [
+            800
+        ],
+        "width": 1178,
+        "height": 660
+    },
+    "/storage/materials/gallery/OZdRbjTzIWp79sX9zIvKUfwKHrqkgUKCvPTtPnp6.jpg": {
+        "widths": [
+            800
+        ],
+        "width": 1024,
+        "height": 818
+    },
+    "/storage/materials/gallery/XPrGMahFGABgvYVlCcN4Q65UiENP2P4XE6qoE3N1.jpg": {
+        "widths": [
+            800,
+            1200
+        ],
+        "width": 1600,
+        "height": 2400
+    },
+    "/storage/materials/gallery/aWyLb2GItDF8DoNxgvEWBsNdf3Z1PcMTR5wPHeNS.jpg": {
+        "widths": [
+            800,
+            1200,
+            1600
+        ],
+        "width": 1648,
+        "height": 1099
+    },
+    "/storage/materials/gallery/d6pJ7ea4ro7qFskHBAEj6LsYzZh3OuClC2Pmc8Zn.jpg": {
+        "widths": [
+            800,
+            1200
+        ],
+        "width": 1597,
+        "height": 2400
+    },
+    "/storage/materials/gallery/lysGYKNer9UWRrETSRVVuSnV0eJuDvt7iZ0FKShf.png": {
+        "width": 665,
+        "height": 896
+    },
+    "/storage/materials/gallery/sdl1crobrWr0B9hvhpEHiZYDn4vIRNhrNkCc3lGu.jpg": {
+        "widths": [
+            800,
+            1200,
+            1600,
+            2000
+        ],
+        "width": 2400,
+        "height": 1597
+    },
+    "/storage/materials/gallery/vPJFunmPehvtjhGSfHEbXpl0tOAQUkBgbKXX4poz.jpg": {
+        "widths": [
+            800
+        ],
+        "width": 1000,
+        "height": 667
+    },
+    "/storage/materials/gallery/w2sF5K7mxmfrpldbgW5SHuxWxyQBIIsb3Xq7nRSz.png": {
+        "width": 670,
+        "height": 893
+    },
+    "/storage/products/5o1YKQ441JepOhXf65SNRzPBk99WOKyClrbf2Ckz.png": {
+        "widths": [
+            800,
+            1200
+        ],
+        "width": 1500,
+        "height": 1055
+    },
+    "/storage/products/CtxYuACm6IkWTe7RD5hAzbtzEwEtDc8kZXMXodML.png": {
+        "widths": [
+            800
+        ],
+        "width": 1000,
+        "height": 1000
+    },
+    "/storage/products/D3zwJQwzuttH9tNMjun4Z9sl1vj4WW3qXABNTRtH.png": {
+        "widths": [
+            800,
+            1200
+        ],
+        "width": 1500,
+        "height": 1500
+    },
+    "/storage/products/FgKbp6e8OVEqzZsb5grxBp4PcmL7e9AOQWSFxrAq.png": {
+        "widths": [
+            800,
+            1200
+        ],
+        "width": 1500,
+        "height": 1055
+    },
+    "/storage/products/IPlatQDFAweCddRphfGgujkXp4fpPtVjX6NDcaJD.png": {
+        "width": 628,
+        "height": 397
+    },
+    "/storage/products/JcsvidqQqnY0nWwNt9cjFX41BmLukytLrMAmorqv.png": {
+        "widths": [
+            800,
+            1200,
+            1600,
+            2000
+        ],
+        "width": 2400,
+        "height": 2400
+    },
+    "/storage/products/KvmK8RtkePVt1o0afLPgfuKNNePOsoET9XgW8vBY.png": {
+        "widths": [
+            800,
+            1200
+        ],
+        "width": 1500,
+        "height": 1055
+    },
+    "/storage/products/M7CFK0rnKJWmPLpyQ0uPSkBrYJKL0GyeqHe2yjwH.png": {
+        "widths": [
+            800,
+            1200
+        ],
+        "width": 1500,
+        "height": 1500
+    },
+    "/storage/products/Mtz3C7gvmIBJHcVpKOfJHuNYyfh5Yq5XzFC1xkyV.png": {
+        "width": 772,
+        "height": 637
+    },
+    "/storage/products/UPmE1wRTu3m9YfdAf2deqRowVSVLw32ZiHhNASsm.png": {
+        "widths": [
+            800,
+            1200
+        ],
+        "width": 1500,
+        "height": 892
+    },
+    "/storage/products/nS5cuL3evBxXs5GA4o8VKlrZRvUUmLvxSNA4xidK.png": {
+        "widths": [
+            800,
+            1200
+        ],
+        "width": 1500,
+        "height": 1500
+    },
+    "/storage/products/o2SgJi9ex5Ih0ln4qhjdTe203TDJWnt5SEZPYQ3o.png": {
+        "widths": [
+            800,
+            1200
+        ],
+        "width": 1500,
+        "height": 1055
+    },
+    "/storage/products/t6i8t7BEMICU0okzVOJMtUZMxRgRJXoqBZ7AZmwj.png": {
+        "widths": [
+            800,
+            1200
+        ],
+        "width": 1500,
+        "height": 1055
+    },
+    "/storage/products/variants/5MMo4glZyJSKnBmGg1xBTxmWALGhQOyZb4BjjUmh.png": {
+        "widths": [
+            800,
+            1200,
+            1600,
+            2000
+        ],
+        "width": 2400,
+        "height": 2400
+    },
+    "/storage/products/variants/AWBkAZPZaXA3dqLJp2q2MwVODu6DGSZTQs18eebE.png": {
+        "widths": [
+            800
+        ],
+        "width": 1000,
+        "height": 1000
+    },
+    "/storage/products/variants/Dp2GCucjnFQYDF7xCgDdW1vja0UxexZH8W4jKx4F.png": {
+        "widths": [
+            800
+        ],
+        "width": 1000,
+        "height": 1000
+    },
+    "/storage/products/variants/F3aha3IhBZuNrDMUQrInwTKM1RrltENTMmC6RKVY.png": {
+        "widths": [
+            800
+        ],
+        "width": 1000,
+        "height": 1000
+    },
+    "/storage/products/variants/KBS9jIrwZ1Cv5cjjaDOfuHNihbF3xvotscTMRm0s.png": {
+        "widths": [
+            800
+        ],
+        "width": 1000,
+        "height": 1000
+    },
+    "/storage/products/variants/gbyScX9ScOjOToNNHfXAJc30Cl8Xg2eYJjrhTixA.png": {
+        "widths": [
+            800
+        ],
+        "width": 1000,
+        "height": 1001
+    },
+    "/storage/products/variants/nGKwJKUI2IXpfFnrUqgPXampRsghyaWNxIqMhJvt.png": {
+        "widths": [
+            800
+        ],
+        "width": 1000,
+        "height": 1000
+    },
+    "/storage/products/variants/tGbnmtYqlg9ruLu7nIWXYYjd8DYBQaNJspRYjn03.png": {
+        "widths": [
+            800
+        ],
+        "width": 1000,
+        "height": 1000
+    },
+    "/storage/products/variants/u4vgLhmLNiFN7OQvKLxX0I0eQrYQj3N0JC6bH23Z.png": {
+        "widths": [
+            800,
+            1200,
+            1600,
+            2000
+        ],
+        "width": 2400,
+        "height": 2400
+    },
+    "/storage/products/variants/vusUBfNDVjEdVLilDLQGc8GLPzxitUFCJWQocjnV.png": {
+        "widths": [
+            800
+        ],
+        "width": 1000,
+        "height": 1000
+    },
+    "/storage/products/variants/yBTDT4Gnh3jptmrHQkeve9kgpUTOoDSMBQCpt7TP.png": {
+        "widths": [
+            800,
+            1200,
+            1600,
+            2000
+        ],
+        "width": 2400,
+        "height": 2400
+    },
+    "/storage/products/wjyhnGGV1PDTiL4fIx6tRyJjb1U6CNUJFVOsb3W5.png": {
+        "widths": [
+            800,
+            1200
+        ],
+        "width": 1500,
+        "height": 1055
+    },
+    "/storage/site/17sCIu13C8hxHt6VXmfyBFCrwgGKp76eTtRhQGdF.png": {
+        "widths": [
+            800,
+            1200,
+            1600,
+            480
+        ]
+    },
+    "/storage/site/9M3QVnLQTnfSQZX6oc7hLGj5G8PZvyjAAQdPa3S1.jpg": {
+        "widths": [
+            800,
+            1200
+        ],
+        "width": 1536,
+        "height": 1024
+    },
+    "/storage/site/9onv38JXN3SQL4CL0ZtiI6JL7rokSqRaj9oJxfvx.jpg": {
+        "widths": [
+            800,
+            1200
+        ],
+        "width": 1539,
+        "height": 1024
+    },
+    "/storage/site/BX7TND4Gdti47fFHSB3muk7JZMdgF9xCQ6Ssv6h0.webp": {
+        "widths": [
+            800
+        ]
+    },
+    "/storage/site/FRJVfeJ3WrCJR3UJ8hyz8tHB2X2OXGxvcrPoKN6B.jpg": {
+        "width": 681,
+        "height": 1024
+    },
+    "/storage/site/FmaKo6ApneFmWjsKfLTCffiP7qdBXDno1NQkqOgy.jpg": {
+        "widths": [
+            800,
+            1200
+        ],
+        "width": 1536,
+        "height": 1024
+    },
+    "/storage/site/SlwkAaqN2B83bobmzWZeVgUFoDgjf2VUO1pqj6zE.jpg": {
+        "widths": [
+            800,
+            1200
+        ],
+        "width": 1539,
+        "height": 1024
+    },
+    "/storage/site/TE953FCmWdMddcxp5cOHGAblwgGYjcJ1ANujsI3s.jpg": {
+        "widths": [
+            800,
+            1200
+        ],
+        "width": 1538,
+        "height": 1024
+    },
+    "/storage/site/VyyxduB7lxQ8bDkI20SSyCeJS4LxBV5MJpxmGs1y.png": {
+        "width": 96,
+        "height": 96
+    },
+    "/storage/site/f1rwlM74JFNbhYR2F5DfoJThicdfdwcA4yse6dsE.jpg": {
+        "widths": [
+            800,
+            1200
+        ],
+        "width": 1536,
+        "height": 1024
+    },
+    "/storage/site/iYVvFBg8Y6mvPpJZXYWeXBhYPlq3DZ5hf84SVycR.png": {
+        "widths": [
+            800
+        ],
+        "width": 818,
+        "height": 897
+    },
+    "/storage/site/vmd8wqEDPWvXh2W92J1xlCYGbyYTcaB2j75sRxWh.jpg": {
+        "widths": [
+            800,
+            1200,
+            1600
+        ],
+        "width": 1748,
+        "height": 1200
+    },
+    "/storage/site/xTF9G3dEHg4l4yLhd3CFWe9TNYQgA5fs9OUAsuRk.jpg": {
+        "width": 683,
+        "height": 1024
+    }
+}

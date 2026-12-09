@@ -23,8 +23,7 @@ export function WhoWeAre() {
               <ResponsiveImage
                 src={image}
                 alt="Natural stone powder room with marble vanity crafted by Creative Granite + Design"
-                loading="eager"
-                fetchPriority="low"
+                loading="lazy"
                 sizes="(max-width: 1024px) 100vw, 40vw"
                 width={1200}
                 height={1500}
