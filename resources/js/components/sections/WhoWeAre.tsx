@@ -1,4 +1,5 @@
 import { CmsHeading } from "@/components/site/CmsHeading";
+import { ResponsiveImage } from "@/components/site/ResponsiveImage";
 import { Reveal } from "@/components/site/Reveal";
 import { useSection, useSiteContent } from "@/contexts/SiteContentContext";
 import { cmsText } from "@/utils/cmsText";
@@ -19,12 +20,14 @@ export function WhoWeAre() {
         <div className="grid grid-cols-1 items-center gap-10 md:gap-12 lg:grid-cols-12 lg:gap-16">
           <Reveal className="order-2 lg:order-1 lg:col-span-5">
             <div className="group relative overflow-hidden bg-bone">
-              <img
+              <ResponsiveImage
                 src={image}
                 alt="Natural stone powder room with marble vanity crafted by Creative Granite + Design"
                 loading="eager"
-                decoding="async"
                 fetchPriority="low"
+                sizes="(max-width: 1024px) 100vw, 40vw"
+                width={1200}
+                height={1500}
                 className="block h-auto w-full max-w-full object-contain transition-transform duration-[1400ms] ease-out group-hover:scale-[1.02]"
               />
             </div>

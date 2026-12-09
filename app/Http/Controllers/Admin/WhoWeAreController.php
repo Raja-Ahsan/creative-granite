@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Http\Controllers\Admin\Concerns\HandlesImageUpload;
 use App\Http\Controllers\Controller;
 use App\Models\SiteSetting;
 use App\Support\HeadingTag;
@@ -11,6 +12,8 @@ use Illuminate\View\View;
 
 class WhoWeAreController extends Controller
 {
+    use HandlesImageUpload;
+
     private const SETTING_KEYS = [
         'who_we_are_eyebrow',
         'who_we_are_eyebrow_tag',
@@ -58,8 +61,12 @@ class WhoWeAreController extends Controller
         }
 
         if ($request->hasFile('image')) {
-            $path = $request->file('image')->store('site', 'public');
-            $this->saveSetting('about_image_path', '/storage/'.$path, 'image', 'assets');
+            $this->saveSetting(
+                'about_image_path',
+                $this->storeOptimizedImage($request->file('image'), 'site'),
+                'image',
+                'assets'
+            );
         }
 
         return redirect()->route('admin.who-we-are.edit')->with('success', 'Who We Are section updated.');

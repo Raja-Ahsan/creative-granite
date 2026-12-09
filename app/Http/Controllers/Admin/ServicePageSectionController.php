@@ -111,10 +111,10 @@ class ServicePageSectionController extends Controller
             if (! $file instanceof UploadedFile || ! $file->isValid()) {
                 continue;
             }
-            $path = $file->store('services-page/supporting', 'public');
+            $imagePath = $this->storeOptimizedImage($file, 'services-page/supporting');
             ServicePageSectionImage::create([
                 'service_page_section_id' => $section->id,
-                'image_path' => '/storage/'.$path,
+                'image_path' => $imagePath,
                 'sort_order' => $start + $index + 1,
             ]);
         }

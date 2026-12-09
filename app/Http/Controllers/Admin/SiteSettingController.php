@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Http\Controllers\Admin\Concerns\HandlesImageUpload;
 use App\Http\Controllers\Controller;
 use App\Models\SiteSetting;
 use App\Services\SiteContentService;
@@ -11,6 +12,8 @@ use Illuminate\View\View;
 
 class SiteSettingController extends Controller
 {
+    use HandlesImageUpload;
+
     private const SETTING_KEYS = [
         'logo_path',
         'footer_logo_path',
@@ -92,8 +95,6 @@ class SiteSettingController extends Controller
             return null;
         }
 
-        $path = $request->file($input)->store('site', 'public');
-
-        return '/storage/'.$path;
+        return $this->storeOptimizedImage($request->file($input), 'site');
     }
 }

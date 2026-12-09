@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { Footer, Header, InstagramSection } from "@/components/sections";
 import { CmsHeading } from "@/components/site/CmsHeading";
+import { ResponsiveImage } from "@/components/site/ResponsiveImage";
 import { Reveal } from "@/components/site/Reveal";
 import { useEstimateModal } from "@/contexts/EstimateModalContext";
 import { useSection, useSiteContent } from "@/contexts/SiteContentContext";
@@ -63,12 +64,14 @@ export function GalleryPage() {
                       data-cursor="view"
                       className="img-zoom group relative block aspect-[4/3] overflow-hidden bg-bone md:aspect-[16/11]"
                     >
-                      <img
+                      <ResponsiveImage
                         src={category.cover}
                         alt={category.title}
                         className="h-full w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.04]"
                         loading={i < 2 ? "eager" : "lazy"}
-                        decoding="async"
+                        sizes="(max-width: 640px) 100vw, 50vw"
+                        width={1600}
+                        height={1100}
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/15 to-transparent" />
                       <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 md:p-8">
@@ -116,12 +119,13 @@ export function GalleryPage() {
                       data-cursor="view"
                       className="img-zoom group relative block aspect-[4/3] overflow-hidden bg-bone md:aspect-[16/11]"
                     >
-                      <img
+                      <ResponsiveImage
                         src={project.cover}
                         alt={project.title}
                         className="h-full w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.04]"
-                        loading="lazy"
-                        decoding="async"
+                        sizes="(max-width: 640px) 100vw, 50vw"
+                        width={1600}
+                        height={1100}
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-ink/75 via-ink/20 to-transparent" />
                       <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 md:p-8">

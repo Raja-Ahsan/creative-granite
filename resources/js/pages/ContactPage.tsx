@@ -1,5 +1,7 @@
 import { Footer, Header } from "@/components/sections";
 import { ContactForm } from "@/components/site/ContactForm";
+import { ObfuscatedEmail } from "@/components/site/ObfuscatedEmail";
+import { ResponsiveImage } from "@/components/site/ResponsiveImage";
 import { Reveal } from "@/components/site/Reveal";
 import { useSection, useSiteContent } from "@/contexts/SiteContentContext";
 import { SiteLayout } from "@/layouts/SiteLayout";
@@ -20,12 +22,14 @@ export function ContactPage() {
         <section className="relative overflow-hidden pb-28 pt-[calc(4.25rem+7rem)] md:pb-40 md:pt-[calc(6.5rem+10rem)]">
           {bannerImage ? (
             <div className="absolute inset-0">
-              <img
+              <ResponsiveImage
                 src={bannerImage}
-                alt=""
+                decorative
                 className="h-full w-full object-cover object-center"
                 fetchPriority="high"
-                decoding="async"
+                sizes="100vw"
+                width={2000}
+                height={1200}
               />
             </div>
           ) : null}
@@ -47,12 +51,13 @@ export function ContactPage() {
               <Reveal className="min-w-0 md:col-span-6 md:h-full">
                 {directionsImage ? (
                   <div className="relative h-full min-h-[28rem] overflow-hidden sm:min-h-[34rem] md:min-h-0">
-                    <img
+                    <ResponsiveImage
                       src={directionsImage}
                       alt="Creative Granite showroom and project detail"
                       className="absolute inset-0 h-full w-full object-cover"
-                      loading="lazy"
-                      decoding="async"
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                      width={1200}
+                      height={1500}
                     />
                   </div>
                 ) : null}
@@ -82,9 +87,10 @@ export function ContactPage() {
                   )}
                   {settings.email && (
                     <div>
-                      <a href={`mailto:${settings.email}`} className="footer-sans link-underline font-light text-[#2a2622]">
-                        {settings.email}
-                      </a>
+                      <ObfuscatedEmail
+                        email={settings.email}
+                        className="footer-sans link-underline font-light text-[#2a2622]"
+                      />
                     </div>
                   )}
                 </div>

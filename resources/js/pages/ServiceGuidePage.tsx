@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Footer, Header } from "@/components/sections";
 import { CmsHeading } from "@/components/site/CmsHeading";
+import { ResponsiveImage } from "@/components/site/ResponsiveImage";
 import { Reveal } from "@/components/site/Reveal";
 import { useEstimateModal } from "@/contexts/EstimateModalContext";
 import { SiteLayout } from "@/layouts/SiteLayout";
@@ -203,12 +204,14 @@ export function ServiceGuidePage() {
           {guide.heroImage && (
             <Reveal delay={120} className="relative mt-12 md:mt-16">
               <div className="aspect-[16/9] w-full overflow-hidden bg-bone md:aspect-[21/9]">
-                <img
+                <ResponsiveImage
                   src={guide.heroImage}
                   alt={guide.title}
                   className="h-full w-full object-cover"
                   fetchPriority="high"
-                  decoding="async"
+                  sizes="100vw"
+                  width={2000}
+                  height={857}
                 />
               </div>
             </Reveal>
@@ -250,12 +253,13 @@ export function ServiceGuidePage() {
                         processSteps.length > 0 ? "lg:col-span-5" : "lg:col-span-7"
                       }`}
                     >
-                      <img
+                      <ResponsiveImage
                         src={guide.processImage}
                         alt={guide.processHeading || guide.title}
                         className="absolute inset-0 h-full w-full object-cover"
-                        loading="lazy"
-                        decoding="async"
+                        sizes="(max-width: 1024px) 100vw, 40vw"
+                        width={1200}
+                        height={900}
                       />
                     </Reveal>
                   )}
@@ -332,12 +336,13 @@ export function ServiceGuidePage() {
                 {guide.workImage && (
                   <Reveal delay={120} className="lg:col-span-6">
                     <div className="aspect-[4/5] overflow-hidden bg-bone md:aspect-[5/6]">
-                      <img
+                      <ResponsiveImage
                         src={guide.workImage}
                         alt={guide.workHeading || guide.title}
                         className="h-full w-full object-cover"
-                        loading="lazy"
-                        decoding="async"
+                        sizes="(max-width: 1024px) 100vw, 50vw"
+                        width={1200}
+                        height={1500}
                       />
                     </div>
                   </Reveal>
@@ -384,11 +389,12 @@ export function ServiceGuidePage() {
                   >
                     {material.image && (
                       <div className="img-zoom relative mb-8 aspect-[4/3] w-full overflow-hidden rounded-sm">
-                        <img
+                        <ResponsiveImage
                           src={material.image}
                           alt={`${material.name} surface`}
-                          loading="lazy"
-                          decoding="async"
+                          sizes="(max-width: 768px) 100vw, 50vw"
+                          width={1200}
+                          height={900}
                           className="h-full w-full object-cover"
                         />
                       </div>
@@ -453,12 +459,13 @@ export function ServiceGuidePage() {
               {guide.additionalImage && (
                 <Reveal delay={120} className="lg:col-span-6">
                   <div className="aspect-[4/5] overflow-hidden bg-bone md:aspect-[5/6]">
-                    <img
+                    <ResponsiveImage
                       src={guide.additionalImage}
                       alt={guide.additionalHeading || guide.title}
                       className="h-full w-full object-cover"
-                      loading="lazy"
-                      decoding="async"
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      width={1200}
+                      height={1500}
                     />
                   </div>
                 </Reveal>
@@ -474,12 +481,13 @@ export function ServiceGuidePage() {
               {guide.advantagesImage && (
                 <Reveal className="order-2 lg:order-1 lg:col-span-5">
                   <div className="overflow-hidden bg-bone">
-                    <img
+                    <ResponsiveImage
                       src={guide.advantagesImage}
                       alt={guide.advantagesHeading || guide.title}
                       className="h-auto w-full object-cover"
-                      loading="lazy"
-                      decoding="async"
+                      sizes="(max-width: 1024px) 100vw, 40vw"
+                      width={1200}
+                      height={1500}
                     />
                   </div>
                 </Reveal>

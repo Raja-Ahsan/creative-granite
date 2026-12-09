@@ -1,3 +1,4 @@
+import { ObfuscatedEmail } from "@/components/site/ObfuscatedEmail";
 import { useEstimateModal } from "@/contexts/EstimateModalContext";
 import { useSiteContent } from "@/contexts/SiteContentContext";
 
@@ -75,9 +76,10 @@ export function Footer() {
                 )}
                 {settings.email && (
                   <div>
-                    <a href={`mailto:${settings.email}`} className="link-underline font-light text-cream/85">
-                      {settings.email}
-                    </a>
+                    <ObfuscatedEmail
+                      email={settings.email}
+                      className="link-underline font-light text-cream/85"
+                    />
                   </div>
                 )}
               </div>

@@ -52,7 +52,7 @@ class SiteContentService
             ->pluck('value', 'key')
             ->all();
 
-        return [
+        $payload = [
             'settings' => [
                 'logo' => $settings['logo_path'] ?? '/images/site/update-logo.png',
                 'favicon' => filled($settings['favicon_path'] ?? null)
@@ -352,6 +352,8 @@ class SiteContentService
             'footerSocialLinks' => $this->staticFooterSocialLinks(),
             'sections' => $this->staticSections(),
         ];
+
+        return $this->normalizeImagePathsInPayload($payload);
     }
 
     private function resolveServicesPage(array $settings): array
@@ -431,7 +433,7 @@ class SiteContentService
             ->limit(12)
             ->get()
             ->map(fn (InstagramPost $post) => [
-                'src' => $post->image_path,
+                'src' => $this->publicImageSrc($post->image_path),
                 'alt' => $post->alt_text ?: ($post->title ?: 'Creative Granite & Design on Instagram'),
                 'url' => $post->external_url ?: $profile,
             ])
@@ -474,7 +476,7 @@ class SiteContentService
             $label = pathinfo($file, PATHINFO_FILENAME);
 
             return [
-                'src' => '/portfolio/instagram/'.rawurlencode($file),
+                'src' => '/portfolio/instagram/'.$file,
                 'alt' => 'Creative Granite stone fabrication — '.$label,
                 'url' => $profile,
             ];
@@ -563,6 +565,48 @@ natasha “Natasha”'],
      * CMS eyebrow/heading text: if the setting key exists (even as empty), use it.
      * Defaults apply only when the key has never been saved.
      */
+    /**
+     * Normalize public image paths (decode accidental URL-encoding from seeds/imports).
+     */
+    private function publicImageSrc(?string $path): string
+    {
+        if ($path === null || $path === '') {
+            return '';
+        }
+
+        return urldecode($path);
+    }
+
+    /**
+     * Recursively decode image-like paths so the SPA never receives broken encoded filenames.
+     */
+    private function normalizeImagePathsInPayload(array $payload): array
+    {
+        foreach ($payload as $key => $value) {
+            if (is_array($value)) {
+                $payload[$key] = $this->normalizeImagePathsInPayload($value);
+                continue;
+            }
+
+            if (! is_string($value) || $value === '') {
+                continue;
+            }
+
+            if (
+                str_starts_with($value, '/storage/')
+                || str_starts_with($value, '/images/')
+                || str_starts_with($value, '/portfolio/')
+                || str_starts_with($value, '/materials/')
+                || str_starts_with($value, '/products/')
+                || preg_match('/\.(jpe?g|png|webp|gif|svg)(\?.*)?$/i', $value)
+            ) {
+                $payload[$key] = $this->publicImageSrc($value);
+            }
+        }
+
+        return $payload;
+    }
+
     private function cmsText(array $settings, string $key, string $default = ''): string
     {
         if (! array_key_exists($key, $settings)) {

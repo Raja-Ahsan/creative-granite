@@ -98,13 +98,19 @@ class ServicesPageController extends Controller
         }
 
         if ($request->hasFile('hero_image')) {
-            $path = $request->file('hero_image')->store('services-page', 'public');
-            $this->saveSetting('services_page_hero_path', '/storage/'.$path, 'image');
+            $this->saveSetting(
+                'services_page_hero_path',
+                $this->storeOptimizedImage($request->file('hero_image'), 'services-page'),
+                'image'
+            );
         }
 
         if ($request->hasFile('repairs_image')) {
-            $path = $request->file('repairs_image')->store('services-page', 'public');
-            $this->saveSetting('services_page_repairs_image_path', '/storage/'.$path, 'image');
+            $this->saveSetting(
+                'services_page_repairs_image_path',
+                $this->storeOptimizedImage($request->file('repairs_image'), 'services-page'),
+                'image'
+            );
         }
 
         return redirect()->route('admin.services-page.edit')->with('success', 'Services page settings updated.');

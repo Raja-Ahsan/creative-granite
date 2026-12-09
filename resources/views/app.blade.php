@@ -4,9 +4,17 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>{{ $metaTitle ?? 'Creative Granite & Design — Stone, shaped with intention.' }}</title>
-    <meta name="description" content="{{ $metaDescription ?? 'Premium granite, quartz, marble &amp; quartzite countertops in Utah. Precision fabrication and thoughtful design for kitchens, baths, fireplaces and beyond.' }}">
+    @php
+        $defaultMetaTitle = 'Utah Countertops | Creative Granite & Design';
+        $defaultMetaDescription = 'Premium granite, quartz, marble & quartzite countertops in Utah. Precision fabrication and thoughtful design for kitchens, baths, fireplaces and beyond.';
+        $resolvedTitle = $metaTitle ?? $defaultMetaTitle;
+        $resolvedDescription = $metaDescription ?? $defaultMetaDescription;
+        $canonicalUrl = $canonicalUrl ?? url()->current();
+    @endphp
+    <title>{{ $resolvedTitle }}</title>
+    <meta name="description" content="{{ $resolvedDescription }}">
     <meta name="author" content="Creative Granite & Design">
+    <link rel="canonical" href="{{ $canonicalUrl }}">
     <meta name="google-site-verification" content="BvqtYPuCEWRIhWPWHyxMtZ-YyEurWXDA50VjT5ZT1ts" />
 
     <!-- Google Tag Manager -->
@@ -19,10 +27,10 @@
     <!-- End Google Tag Manager -->
 
     <!-- Open Graph / Facebook -->
-    <meta property="og:title" content="Creative Granite &amp; Design — Stone, shaped with intention.">
-    <meta property="og:description" content="Premium granite, quartz, marble &amp; quartzite countertops in Utah. Precision fabrication and thoughtful design for kitchens, baths, fireplaces and beyond.">
+    <meta property="og:title" content="{{ $resolvedTitle }}">
+    <meta property="og:description" content="{{ $resolvedDescription }}">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://www.creativegranite.com/">
+    <meta property="og:url" content="{{ $canonicalUrl }}">
     <meta property="og:site_name" content="Creative Granite">
 
     <!-- Facebook Share Image -->
@@ -38,8 +46,8 @@
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Creative Granite &amp; Design — Stone, shaped with intention.">
-    <meta name="twitter:description" content="Premium granite, quartz, marble &amp; quartzite countertops in Utah. Precision fabrication and thoughtful design for kitchens, baths, fireplaces and beyond.">
+    <meta name="twitter:title" content="{{ $resolvedTitle }}">
+    <meta name="twitter:description" content="{{ $resolvedDescription }}">
     <meta name="twitter:image" content="https://www.creativegranite.com/storage/site/9M3QVnLQTnfSQZX6oc7hLGj5G8PZvyjAAQdPa3S1.jpg">
     <meta name="twitter:image:alt" content="Creative Granite &amp; Design countertops">
 
@@ -58,9 +66,11 @@
     @endif
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
     @if (filled(config('services.adobe_fonts.kit')))
-        <link rel="stylesheet" href="https://use.typekit.net/{{ config('services.adobe_fonts.kit') }}.css">
+        <link rel="preload" as="style" href="https://use.typekit.net/{{ config('services.adobe_fonts.kit') }}.css" onload="this.onload=null;this.rel='stylesheet'">
+        <noscript><link rel="stylesheet" href="https://use.typekit.net/{{ config('services.adobe_fonts.kit') }}.css"></noscript>
     @endif
     @viteReactRefresh
     @vite(['resources/css/site.css', 'resources/js/site.tsx'])

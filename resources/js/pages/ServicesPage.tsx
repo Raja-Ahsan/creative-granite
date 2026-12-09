@@ -1,5 +1,6 @@
 import { Footer, Header } from "@/components/sections";
 import { CmsHeading } from "@/components/site/CmsHeading";
+import { ResponsiveImage } from "@/components/site/ResponsiveImage";
 import { Reveal } from "@/components/site/Reveal";
 import { useEstimateModal } from "@/contexts/EstimateModalContext";
 import { useWarrantyModal } from "@/contexts/WarrantyModalContext";
@@ -54,12 +55,14 @@ export function ServicesPage() {
 
           <Reveal delay={120} className="relative mt-12 md:mt-16">
             <div className="aspect-[16/9] w-full overflow-hidden bg-bone md:aspect-[21/9]">
-              <img
+              <ResponsiveImage
                 src={servicesPage.heroImage}
                 alt={pageHeading || "Services"}
                 className="h-full w-full object-cover"
                 fetchPriority="high"
-                decoding="async"
+                sizes="100vw"
+                width={2000}
+                height={857}
               />
             </div>
           </Reveal>
@@ -105,12 +108,13 @@ export function ServicesPage() {
 
               <Reveal delay={100} className="mt-10 md:mt-14">
                 <div className="aspect-[16/10] w-full overflow-hidden bg-bone md:aspect-[21/9]">
-                  <img
+                  <ResponsiveImage
                     src={service.hero}
                     alt={service.title}
                     className="h-full w-full object-cover"
-                    loading="lazy"
-                    decoding="async"
+                    sizes="100vw"
+                    width={2000}
+                    height={857}
                   />
                 </div>
               </Reveal>
@@ -119,12 +123,13 @@ export function ServicesPage() {
                 {service.supporting.map((src, i) => (
                   <Reveal key={`${src}-${i}`} delay={140 + i * 60}>
                     <div className="aspect-[4/3] overflow-hidden bg-bone">
-                      <img
+                      <ResponsiveImage
                         src={src}
                         alt={`${service.title} project ${i + 1}`}
                         className="h-full w-full object-cover"
-                        loading="lazy"
-                        decoding="async"
+                        sizes="(max-width: 640px) 100vw, 33vw"
+                        width={1200}
+                        height={900}
                       />
                     </div>
                   </Reveal>
@@ -166,12 +171,13 @@ export function ServicesPage() {
 
             <Reveal delay={100} className="mt-10 md:mt-14">
               <div className="aspect-[16/10] w-full overflow-hidden bg-bone md:aspect-[21/9]">
-                <img
+                <ResponsiveImage
                   src={repairs.image}
                   alt={repairsHeading || "Repairs and warranty"}
                   className="h-full w-full object-cover"
-                  loading="lazy"
-                  decoding="async"
+                  sizes="100vw"
+                  width={2000}
+                  height={857}
                 />
               </div>
             </Reveal>

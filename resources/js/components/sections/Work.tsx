@@ -1,5 +1,6 @@
 import { CmsHeading } from "@/components/site/CmsHeading";
 import { ImageLightbox } from "@/components/site/ImageLightbox";
+import { ResponsiveImage } from "@/components/site/ResponsiveImage";
 import { Reveal } from "@/components/site/Reveal";
 import { useSection, useSiteContent } from "@/contexts/SiteContentContext";
 import { cmsText } from "@/utils/cmsText";
@@ -86,11 +87,13 @@ export function Work() {
                   data-cursor="view"
                   aria-label="View image fullscreen"
                 >
-                  <img
+                  <ResponsiveImage
                     src={item.src}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
+                    alt={item.title ? `${item.title} — Creative Granite project` : undefined}
+                    fallbackAlt="Creative Granite stone project"
+                    sizes="(max-width: 768px) 50vw, 33vw"
+                    width={1200}
+                    height={900}
                     className="h-full w-full object-cover"
                   />
                 </button>

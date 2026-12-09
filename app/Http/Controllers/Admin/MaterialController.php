@@ -279,12 +279,12 @@ class MaterialController extends Controller
                     continue;
                 }
 
-                $path = $file->store('materials/gallery', 'public');
+                $imagePath = $this->storeOptimizedImage($file, 'materials/gallery');
                 $alt = trim((string) ($row['alt_text'] ?? ''));
 
                 MaterialImage::create([
                     'material_id' => $material->id,
-                    'image_path' => '/storage/'.$path,
+                    'image_path' => $imagePath,
                     'alt_text' => $alt !== '' ? $alt : $material->name,
                     'sort_order' => ++$startOrder,
                 ]);

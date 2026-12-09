@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
+import { ResponsiveImage } from "@/components/site/ResponsiveImage";
 import { useSiteContent } from "@/contexts/SiteContentContext";
 import { HeroIntro } from "./HeroIntro";
 
@@ -23,13 +24,16 @@ function HeroSlider({
     <>
       <div ref={parallaxRef} className="pointer-events-none absolute inset-0 will-change-transform">
         {slides.map((slide, i) => (
-          <img
+          <ResponsiveImage
             key={`${slide.src}-${i}`}
             src={slide.src}
             alt={slide.alt}
+            fallbackAlt="Creative Granite countertop installation in Utah"
             fetchPriority={i === 0 ? "high" : "low"}
             loading={i === 0 ? "eager" : "lazy"}
-            decoding="async"
+            sizes="100vw"
+            width={2000}
+            height={1333}
             className={`absolute inset-0 h-full w-full object-cover object-[center_70%] transition-opacity duration-[1600ms] ease-in-out ${
               i === active ? "opacity-100" : "opacity-0"
             }`}

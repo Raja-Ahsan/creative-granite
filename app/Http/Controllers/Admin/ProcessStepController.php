@@ -2,17 +2,19 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Http\Controllers\Admin\Concerns\HandlesImageUpload;
 use App\Http\Controllers\Controller;
 use App\Models\ProcessStep;
 use App\Models\SiteSetting;
 use App\Support\HeadingTag;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 class ProcessStepController extends Controller
 {
+    use HandlesImageUpload;
+
     private const SECTION_KEYS = [
         'process_eyebrow',
         'process_eyebrow_tag',
@@ -136,18 +138,7 @@ class ProcessStepController extends Controller
             return null;
         }
 
-        $path = $request->file($input)->store('process', 'public');
-
-        return '/storage/'.$path;
-    }
-
-    private function deleteStoredImage(?string $path): void
-    {
-        if (! $path || ! str_starts_with($path, '/storage/')) {
-            return;
-        }
-
-        Storage::disk('public')->delete(substr($path, strlen('/storage/')));
+        return $this->storeOptimizedImage($request->file($input), 'process');
     }
 
     private function validated(Request $request, ?ProcessStep $processStep = null): array

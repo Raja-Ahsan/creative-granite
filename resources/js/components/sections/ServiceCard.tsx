@@ -1,3 +1,4 @@
+import { ResponsiveImage } from "@/components/site/ResponsiveImage";
 import { Reveal } from "@/components/site/Reveal";
 import { bodyCopyDark, sectionHeadingDark } from "@/utils/typography";
 import { serviceSectionId } from "@/utils/serviceAnchors";
@@ -32,11 +33,12 @@ export function ServiceCard({
       >
         <div className={`img-zoom relative aspect-[4/3] overflow-hidden md:aspect-auto md:min-h-[22rem] ${reversed ? "md:[direction:ltr]" : ""}`}>
           {mainImage ? (
-            <img
+            <ResponsiveImage
               src={mainImage}
               alt={title}
-              loading="lazy"
-              decoding="async"
+              sizes="(max-width: 768px) 100vw, 50vw"
+              width={1200}
+              height={900}
               className="h-full w-full object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-[1.04]"
             />
           ) : (

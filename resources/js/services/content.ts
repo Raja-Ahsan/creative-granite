@@ -57,15 +57,15 @@ export const portfolio: PortfolioItem[] = [
 
 export const instagramPosts: InstagramPost[] = [
   { src: "/portfolio/instagram/DSC_3969.jpg", alt: "Creative Granite stone fabrication — DSC_3969" },
-  { src: "/portfolio/instagram/DSC_3986%20(1).jpg", alt: "Creative Granite stone fabrication — DSC_3986 (1)" },
+  { src: "/portfolio/instagram/DSC_3986 (1).jpg", alt: "Creative Granite stone fabrication — DSC_3986 (1)" },
   { src: "/portfolio/instagram/DSC_4008.jpg", alt: "Creative Granite stone fabrication — DSC_4008" },
   { src: "/portfolio/instagram/DSC_4011.jpg", alt: "Creative Granite stone fabrication — DSC_4011" },
   { src: "/portfolio/instagram/DSC_4068.jpg", alt: "Creative Granite stone fabrication — DSC_4068" },
   { src: "/portfolio/instagram/DSC_4165.jpg", alt: "Creative Granite stone fabrication — DSC_4165" },
-  { src: "/portfolio/instagram/DSC_4181%20(1).jpg", alt: "Creative Granite stone fabrication — DSC_4181 (1)" },
+  { src: "/portfolio/instagram/DSC_4181 (1).jpg", alt: "Creative Granite stone fabrication — DSC_4181 (1)" },
   { src: "/portfolio/instagram/DSC_4192.jpg", alt: "Creative Granite stone fabrication — DSC_4192" },
-  { src: "/portfolio/instagram/DSC_4204%20(1).jpg", alt: "Creative Granite stone fabrication — DSC_4204 (1)" },
-  { src: "/portfolio/instagram/Journeys%20End-12.jpg", alt: "Creative Granite stone fabrication — Journeys End-12" },
+  { src: "/portfolio/instagram/DSC_4204 (1).jpg", alt: "Creative Granite stone fabrication — DSC_4204 (1)" },
+  { src: "/portfolio/instagram/Journeys End-12.jpg", alt: "Creative Granite stone fabrication — Journeys End-12" },
   { src: "/portfolio/instagram/LakeLine-20.jpg", alt: "Creative Granite stone fabrication — LakeLine-20" },
   { src: "/portfolio/instagram/Sabal-24.jpg", alt: "Creative Granite stone fabrication — Sabal-24" },
 ];

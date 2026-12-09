@@ -245,11 +245,11 @@ class GalleryAlbumController extends Controller
                 continue;
             }
 
-            $path = $file->store('gallery/collage', 'public');
+            $imagePath = $this->storeOptimizedImage($file, 'gallery/collage');
 
             GalleryAlbumImage::create([
                 'gallery_album_id' => $album->id,
-                'image_path' => '/storage/'.$path,
+                'image_path' => $imagePath,
                 'alt_text' => $album->title,
                 'sort_order' => $startOrder + $index + 1,
             ]);

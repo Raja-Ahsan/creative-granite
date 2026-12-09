@@ -301,11 +301,11 @@ class ProductController extends Controller
                 $file = $request->file("new_variants.{$index}.file");
 
                 if ($file instanceof UploadedFile && $file->isValid()) {
-                    $storedPath = $file->store('products/variants', 'public');
+                    $imagePath = $this->storeOptimizedImage($file, 'products/variants');
 
                     ProductImage::create([
                         'product_id' => $product->id,
-                        'image_path' => '/storage/'.$storedPath,
+                        'image_path' => $imagePath,
                         'alt_text' => $label !== '' ? $label : $this->labelFromPath($file->getClientOriginalName()),
                         'sort_order' => ++$startOrder,
                     ]);

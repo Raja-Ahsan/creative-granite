@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { CmsHeading } from "@/components/site/CmsHeading";
+import { ResponsiveImage } from "@/components/site/ResponsiveImage";
 import { Reveal } from "@/components/site/Reveal";
 import { RichHtml } from "@/components/site/RichHtml";
 import { useSection, useSiteContent } from "@/contexts/SiteContentContext";
@@ -144,11 +145,12 @@ export function Materials({
                   )}
                 >
                   <div className="img-zoom relative mb-8 aspect-[4/3] w-full overflow-hidden rounded-sm">
-                    <img
+                    <ResponsiveImage
                       src={material.image}
                       alt={`${material.name} surface`}
-                      loading="lazy"
-                      decoding="async"
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                      width={1200}
+                      height={900}
                       className="h-full w-full object-cover"
                     />
                   </div>

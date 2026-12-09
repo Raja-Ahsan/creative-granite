@@ -179,8 +179,7 @@ class ServiceGuideController extends Controller
                 $data[$field] = null;
             } elseif ($request->hasFile($fileInput)) {
                 $this->deleteStoredImage($guide?->{$field});
-                $path = $request->file($fileInput)->store('service-guides', 'public');
-                $data[$field] = '/storage/'.$path;
+                $data[$field] = $this->storeOptimizedImage($request->file($fileInput), 'service-guides');
             } else {
                 unset($data[$field]);
             }
@@ -315,8 +314,10 @@ class ServiceGuideController extends Controller
             $imagePath = $row['image_path'] ?? null;
             if ($request->hasFile("materials.$index.image")) {
                 $this->deleteStoredImage($imagePath);
-                $stored = $request->file("materials.$index.image")->store('service-guides/materials', 'public');
-                $imagePath = '/storage/'.$stored;
+                $imagePath = $this->storeOptimizedImage(
+                    $request->file("materials.$index.image"),
+                    'service-guides/materials'
+                );
             }
 
             if ($imagePath) {

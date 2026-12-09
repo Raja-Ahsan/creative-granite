@@ -2,8 +2,9 @@
 
 namespace App\Http\Controllers\Admin\Concerns;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Services\ImageOptimizationService;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 
 trait HandlesImageUpload
@@ -11,11 +12,15 @@ trait HandlesImageUpload
     protected function mergeImagePath(Request $request, array $data, string $field = 'image_path', string $disk = 'public', string $directory = 'site', string $fileInput = 'image'): array
     {
         if ($request->hasFile($fileInput)) {
-            $path = $request->file($fileInput)->store($directory, $disk);
-            $data[$field] = '/storage/'.$path;
+            $data[$field] = $this->storeOptimizedImage($request->file($fileInput), $directory);
         }
 
         return $data;
+    }
+
+    protected function storeOptimizedImage(UploadedFile $file, string $directory): string
+    {
+        return app(ImageOptimizationService::class)->storePublicImage($file, $directory);
     }
 
     protected function deleteStoredImage(?string $path): void
@@ -25,6 +30,7 @@ trait HandlesImageUpload
         }
 
         $relative = str_replace('/storage/', '', $path);
+        app(ImageOptimizationService::class)->deleteDerivatives($relative);
         Storage::disk('public')->delete($relative);
     }
 }

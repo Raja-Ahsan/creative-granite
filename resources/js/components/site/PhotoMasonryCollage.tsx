@@ -1,5 +1,6 @@
 import { Instagram } from "lucide-react";
 import { useMemo, type ReactNode } from "react";
+import { ResponsiveImage } from "@/components/site/ResponsiveImage";
 
 /** Flex-grow ratios matching the homepage Instagram collage (4 cols × 3 tiles). */
 export const COLLAGE_DESKTOP_RATIOS = [
@@ -35,11 +36,13 @@ function Tile({ image, flex, onClick, href, showInstagramIcon = false }: TilePro
 
   const content = (
     <>
-      <img
+      <ResponsiveImage
         src={image.src}
         alt={image.alt}
-        loading="lazy"
-        decoding="async"
+        fallbackAlt="Creative Granite project photo"
+        sizes="(max-width: 768px) 50vw, 25vw"
+        width={800}
+        height={1000}
         className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.04]"
       />
       <div className="pointer-events-none absolute inset-0 bg-ink/0 transition-colors duration-300 group-hover:bg-ink/35" />

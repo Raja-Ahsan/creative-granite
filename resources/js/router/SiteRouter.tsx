@@ -11,6 +11,7 @@ import { ContactPage } from "@/pages/ContactPage";
 import { GalleryPage } from "@/pages/GalleryPage";
 import { HomePage } from "@/pages/HomePage";
 import { MaterialDetailPage } from "@/pages/MaterialDetailPage";
+import { NotFoundPage } from "@/pages/NotFoundPage";
 import { ProcessPage } from "@/pages/ProcessPage";
 import { ProductDetailPage } from "@/pages/ProductDetailPage";
 import { ProductsPage } from "@/pages/ProductsPage";
@@ -44,6 +45,7 @@ function normalizePath(path: string): string {
 function resolvePage(pathname: string) {
   const path = normalizePath(pathname);
 
+  if (path === "/") return HomePage;
   if (path === "/work") return GalleryPage;
   if (path.startsWith("/work/")) return WorkGalleryPage;
   if (path === "/products") return ProductsPage;
@@ -60,7 +62,7 @@ function resolvePage(pathname: string) {
     return ServiceDetailPage;
   }
 
-  return HomePage;
+  return NotFoundPage;
 }
 
 function scrollToHash(hash: string | null, behavior: ScrollBehavior = "smooth") {
