@@ -29,7 +29,13 @@ function buildFallbackCandidates(src: string): string[] {
 
   const base = match[1];
   const query = match[3] ?? "";
-  const candidates = [`${base}.png${query}`, `${base}.jpg${query}`, `${base}.jpeg${query}`, `${base}.webp${query}`];
+  // Photos usually ship as JPG; logos as PNG — try both before giving up.
+  const candidates = [
+    `${base}.jpg${query}`,
+    `${base}.jpeg${query}`,
+    `${base}.png${query}`,
+    `${base}.webp${query}`,
+  ];
 
   return [...new Set(candidates.filter((candidate) => candidate !== src))];
 }

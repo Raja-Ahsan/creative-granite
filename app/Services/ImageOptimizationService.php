@@ -328,21 +328,13 @@ class ImageOptimizationService
         }
 
         // If a compact path was stored/returned already but the file is gone, recover.
-        if (preg_match('/-\d+w\.webp(?:\?.*)?$/i', $publicUrl)) {
+        if (preg_match('/-\d+w\.(jpe?g|png|webp)(?:\?.*)?$/i', $publicUrl)) {
             $compactAbs = $this->absoluteFromPublicUrl($publicUrl);
             if ($compactAbs && is_file($compactAbs)) {
                 return $publicUrl;
             }
 
-            foreach (['.png', '.jpg', '.jpeg', '.webp'] as $ext) {
-                $candidate = (string) preg_replace('/-\d+w\.webp(?:\?.*)?$/i', $ext, $publicUrl);
-                $candidateAbs = $this->absoluteFromPublicUrl($candidate);
-                if ($candidateAbs && is_file($candidateAbs)) {
-                    return $candidate;
-                }
-            }
-
-            return $publicUrl;
+            return $this->recoverOriginalFromDerivative($publicUrl) ?? $publicUrl;
         }
 
         $absolute = $this->absoluteFromPublicUrl($publicUrl);
@@ -433,6 +425,10 @@ class ImageOptimizationService
 
     /**
      * Prefer an existing smaller WebP variant for LCP preload (hero).
+     *
+     * Never returns a URL unless the file exists on THIS host. Missing
+     * `-800w.webp` derivatives fall back to the original JPEG/PNG so staging
+     * without optimized assets still renders. Production keeps WebP when present.
      */
     public function preferredPreloadUrl(string $publicUrl, int $preferredWidth = 1200): string
     {
@@ -441,13 +437,14 @@ class ImageOptimizationService
             return $publicUrl;
         }
 
-        // Already a sized derivative — do not nest -800w-1200w paths.
-        if (preg_match('/-\d+w\.(jpe?g|png|webp)(\?.*)?$/i', $publicUrl)) {
-            if (str_ends_with(strtolower(parse_url($publicUrl, PHP_URL_PATH) ?: $publicUrl), '.webp')) {
+        // Already a sized derivative — keep only when the file exists; otherwise recover.
+        if (preg_match('/-\d+w\.(jpe?g|png|webp)(?:\?.*)?$/i', $publicUrl)) {
+            $absolute = $this->absoluteFromPublicUrl($publicUrl);
+            if ($absolute && is_file($absolute)) {
                 return $publicUrl;
             }
 
-            return $this->webpSiblingPublicUrl($publicUrl) ?? $publicUrl;
+            return $this->recoverOriginalFromDerivative($publicUrl) ?? $publicUrl;
         }
 
         $absolute = $this->absoluteFromPublicUrl($publicUrl);
@@ -455,8 +452,8 @@ class ImageOptimizationService
             return $this->webpSiblingPublicUrl($publicUrl) ?? $publicUrl;
         }
 
-        $candidate = $this->variantPath($absolute, $preferredWidth);
-        $webpCandidate = $this->webpPath($candidate);
+        // Prefer existing sized WebP at the requested width.
+        $webpCandidate = $this->webpPath($this->variantPath($absolute, $preferredWidth));
         if (is_file($webpCandidate)) {
             return $this->publicUrlFromAbsolute($webpCandidate) ?? $publicUrl;
         }
@@ -472,8 +469,44 @@ class ImageOptimizationService
             }
         }
 
-        // Create the preferred WebP on demand (same as logo compact path) — never ship a 100KB+ full sibling for LCP.
-        return $this->compactWebpUrl($publicUrl, $preferredWidth);
+        // Full-size WebP sibling if present (still smaller than many originals).
+        $sibling = $this->webpSiblingPublicUrl($publicUrl);
+        if ($sibling) {
+            return $sibling;
+        }
+
+        // Last resort: create the compact WebP when GD is available, but only
+        // return it after confirming the file was written to disk.
+        $created = $this->compactWebpUrl($publicUrl, $preferredWidth);
+        if ($created !== $publicUrl) {
+            $createdAbs = $this->absoluteFromPublicUrl($created);
+            if ($createdAbs && is_file($createdAbs)) {
+                return $created;
+            }
+        }
+
+        return $publicUrl;
+    }
+
+    /**
+     * Map a missing `-800w.webp` (etc.) back to the original upload when present.
+     */
+    public function recoverOriginalFromDerivative(string $publicUrl): ?string
+    {
+        $publicUrl = trim($publicUrl);
+        if ($publicUrl === '' || ! preg_match('/-\d+w\.(jpe?g|png|webp)(?:\?.*)?$/i', $publicUrl)) {
+            return null;
+        }
+
+        foreach (['.jpg', '.jpeg', '.png', '.webp'] as $ext) {
+            $candidate = (string) preg_replace('/-\d+w\.(jpe?g|png|webp)(?:\?.*)?$/i', $ext, $publicUrl);
+            $absolute = $this->absoluteFromPublicUrl($candidate);
+            if ($absolute && is_file($absolute)) {
+                return $candidate;
+            }
+        }
+
+        return null;
     }
 
     /**
